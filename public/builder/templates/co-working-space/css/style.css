@@ -412,6 +412,18 @@
 }
 .creative-minds__image-wrap {
   width: 100%;
+  aspect-ratio: 3/2;
+  overflow: hidden;
+  border-radius: 10px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.creative-minds__image-wrap--team {
+  background-image: url("../assets/images/co-working-space-1.webp");
+}
+.creative-minds__image-wrap--office {
+  background-image: url("../assets/images/co-working-space-2.webp");
 }
 .creative-minds__image-box {
   text-align: center;
@@ -568,6 +580,30 @@
 }
 .gallery__item {
   width: 100%;
+  aspect-ratio: 6/4;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.gallery__item--one {
+  background-image: url("../assets/images/co-working-gallery-1.webp");
+}
+.gallery__item--two {
+  background-image: url("../assets/images/co-working-gallery-5.webp");
+}
+.gallery__item--three {
+  background-image: url("../assets/images/co-working-gallery-3.webp");
+}
+.gallery__item--four {
+  background-image: url("../assets/images/co-working-gallery-4.webp");
+}
+.gallery__item--five {
+  background-image: url("../assets/images/co-working-gallery-2.webp");
+}
+.gallery__item--six {
+  background-image: url("../assets/images/co-working-gallery-6.webp");
 }
 .gallery__image-wrap {
   width: 100%;
@@ -617,7 +653,7 @@
   margin: 1rem auto 0;
 }
 .membership__card {
-  background: var(--light-colors) url("../assets/image/card-bg.png") center/cover no-repeat;
+  background: var(--light-colors);
   border-radius: 10px;
   height: 100%;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);

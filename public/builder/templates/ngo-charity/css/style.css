@@ -645,6 +645,12 @@ form[data-zigrow-form] > button[type="submit"]:focus-visible {
   font-family: "Quicksand", sans-serif;
   vertical-align: middle;
 }
+@media (max-width: 339.98px) {
+  .scroll-container .scroll-content span {
+    margin-right: 12px;
+    margin-left: 12px;
+  }
+}
 .scroll-container .scroll-content img {
   vertical-align: middle;
   max-width: 100%;

@@ -596,6 +596,13 @@ nav {
       vertical-align: middle;
     }
 
+    @media (max-width: 339.98px) {
+      span {
+        margin-right: 12px;
+        margin-left: 12px;
+      }
+    }
+
     img {
       vertical-align: middle;
       max-width: 100%;

@@ -401,6 +401,10 @@ body {
   padding-right: 1rem;
   margin-bottom: 1.25rem;
 }
+.section-education__contact-col.clonable-card {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
 .section-education .contact-card {
   display: flex;
   gap: 0.75rem;
@@ -454,6 +458,10 @@ body {
   padding-left: 1.6rem;
   padding-right: 1.6rem;
   margin-bottom: 3rem;
+}
+.section-education__item-col.clonable-card {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
 }
 .section-education .edu-item__title {
   margin: 0;
@@ -1117,7 +1125,16 @@ body {
 }
 .section-footer .footer-social {
   display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
   gap: 1rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.section-footer .footer-social__icon {
+  flex: 0 0 auto;
 }
 .section-footer .footer-social__icon i {
   font-size: 1rem;

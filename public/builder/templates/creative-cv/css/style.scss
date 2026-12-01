@@ -668,6 +668,11 @@ textarea:focus-visible {
       padding-right: 1rem;
       margin-bottom: 1.25rem;
     }
+
+    &-col.clonable-card {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
   }
 
   .contact-card {
@@ -739,6 +744,11 @@ textarea:focus-visible {
     padding-left: 1.6rem;
     padding-right: 1.6rem;
     margin-bottom: 3rem;
+  }
+
+  &__item-col.clonable-card {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
   }
 
   .edu-item {
@@ -1577,8 +1587,18 @@ textarea:focus-visible {
 
   .footer-social {
     display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
     gap: 1rem;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
     // margin-bottom: 1.5rem;
+
+    &__icon {
+      flex: 0 0 auto;
+    }
 
     &__icon i {
       font-size: 1rem;

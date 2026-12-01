@@ -1031,6 +1031,7 @@ html {
   align-items: center;
   justify-content: center;
   text-align: center;
+  text-decoration: none;
 }
 .social-follow-row a {
   color: var(--territory-colors, #34a853);

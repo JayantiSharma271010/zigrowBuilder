@@ -112,10 +112,6 @@ $para-font: 0.9rem;
 
 // Buttons Ends Here
 
-a {
-    text-decoration: none !important;
-}
-
 .ls-1 {
     letter-spacing: 1px;
 }
@@ -768,6 +764,7 @@ nav,
 
     .social-follow-row a {
         color: $primary-color;
+        text-decoration: none;
     }
 
     .social-follow-row a > .bi {
