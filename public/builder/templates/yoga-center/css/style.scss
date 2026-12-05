@@ -1,0 +1,1501 @@
+// SattvaYoga - yoga center template
+// Fonts: Prata (serif headings), Lato (body, buttons) and Poppins (text logo), loaded in index.html.
+
+:root {
+  --primary-colors: #a46246;
+  --secondary-colors: #555555;
+  --territory-colors: #f5f3f0;
+}
+
+$font-serif: "Prata", Georgia, "Times New Roman", serif;
+$font-body: "Lato", "Helvetica Neue", Arial, sans-serif;
+$font-logo: "Poppins", "Helvetica Neue", Arial, sans-serif;
+$ink: #1d1d1d;
+$terracotta: #cd9173;
+$accent-text: #9c5c40;
+$line: #e6e1db;
+
+// ---------- Foundation ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--secondary-colors, #555555);
+  background-color: var(--territory-colors, #f5f3f0);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+blockquote {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-serif;
+  font-weight: 400;
+  color: $ink;
+}
+
+img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    --bs-gutter-x: 30px;
+    max-width: 1096px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 1100;
+  padding: 10px 16px;
+  background-color: #ffffff;
+  color: $ink;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:focus {
+    top: 16px;
+  }
+}
+
+main {
+  display: block;
+}
+
+main > section {
+  position: relative;
+}
+
+.section-header h2 {
+  margin-bottom: 0;
+  font-size: 44px;
+  line-height: 1.15;
+}
+
+.eyebrow {
+  margin-bottom: 26px;
+  font-family: $font-serif;
+  font-size: 15px;
+  line-height: 1.4;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: $accent-text;
+}
+
+// ---------- Buttons and links ----------
+.pill-btn {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  max-width: 100%;
+  padding: 9px 28px;
+  box-sizing: border-box;
+  border: 1px solid $terracotta;
+  border-radius: 999px;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.pill-btn-solid {
+  border-color: var(--primary-colors, #a46246);
+  background-color: var(--primary-colors, #a46246);
+  color: #ffffff;
+
+  &:visited {
+    color: #ffffff;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: $ink;
+    background-color: $ink;
+    color: #ffffff;
+  }
+}
+
+.pill-btn-outline {
+  background-color: transparent;
+  color: #333333;
+
+  &:visited {
+    color: #333333;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--primary-colors, #a46246);
+    background-color: var(--primary-colors, #a46246);
+    color: #ffffff;
+  }
+}
+
+[data-btn],
+[data-btn]:hover,
+[data-btn]:focus,
+[data-btn]:active,
+[data-btn]:visited {
+  text-decoration: none;
+}
+
+.zg-align-center {
+  align-items: center;
+}
+
+.header-actions,
+.hero-actions,
+.styles-actions,
+.classes-actions {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.arrow-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: $accent-text;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.arrow-link-dark {
+  color: $ink;
+}
+
+.arrow-link-icon,
+.map-link-icon,
+.studio-address-icon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  line-height: 1;
+}
+
+// ---------- Header ----------
+.site-header {
+  position: relative;
+  z-index: 100;
+  padding-block: 10px;
+  background-color: var(--territory-colors, #f5f3f0);
+}
+
+.header-row {
+  align-items: center;
+}
+
+.brand-logo {
+  display: inline-block;
+  font-family: $font-logo;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: $ink;
+  text-decoration: none;
+
+  &:visited,
+  &:hover,
+  &:focus-visible {
+    color: $ink;
+  }
+}
+
+.header-nav-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.site-menu {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 32px;
+  min-width: 0;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px 28px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: #555555;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent-text;
+    }
+  }
+
+  li:first-child a {
+    color: $ink;
+  }
+}
+
+.header-actions .pill-btn {
+  min-height: 41px;
+  padding-inline: 27px;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid $ink;
+  border-radius: 50%;
+  background-color: transparent;
+  color: $ink;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .site-menu {
+    gap: 20px;
+  }
+
+  .nav-links {
+    column-gap: 18px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 24px 24px;
+    background-color: var(--territory-colors, #f5f3f0);
+    border-top: 1px solid $line;
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .site-header.menu-open .site-menu {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+
+    li {
+      width: 100%;
+    }
+
+    a {
+      width: 100%;
+      min-height: 40px;
+    }
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+}
+
+// ---------- Hero ----------
+.hero-section {
+  overflow: hidden;
+  background-color: var(--territory-colors, #f5f3f0);
+  isolation: isolate;
+}
+
+.hero-container {
+  position: relative;
+  min-height: 938px;
+}
+
+.hero-row {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-content {
+  max-width: 340px;
+  padding-top: 262px;
+}
+
+.hero-header h1 {
+  margin-bottom: 36px;
+  font-size: 100px;
+  line-height: 0.96;
+  letter-spacing: -0.5px;
+}
+
+.hero-text {
+  margin-bottom: 44px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.hero-actions {
+  column-gap: 34px;
+}
+
+.hero-actions .pill-btn {
+  min-height: 44px;
+  padding-inline: 29px;
+}
+
+// The hero artwork (a supplied image) already contains the white circle and the figure breaking out of it;
+// its background was matched to the page colour so it blends without a visible edge.
+.hero-media-col {
+  position: static;
+}
+
+.hero-media {
+  position: absolute;
+  top: 0;
+  left: -156px;
+  z-index: -1;
+  width: 1178px;
+  text-align: center;
+
+  img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+.hero-social {
+  position: absolute;
+  top: 518px;
+  right: calc(var(--bs-gutter-x) * 0.5);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  // Generic anchor grows with Builder-added text; icon-only links stay compact.
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 26px;
+    min-height: 26px;
+    max-width: 100%;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    font-size: 13px;
+    line-height: 1.4;
+    color: $ink;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent-text;
+    }
+
+    .bi {
+      font-size: 14px;
+      line-height: 1;
+    }
+  }
+}
+
+.hero-line {
+  position: absolute;
+  left: calc(var(--bs-gutter-x) * 0.5);
+  bottom: 37px;
+  width: 50px;
+  height: 1px;
+  background-color: $terracotta;
+}
+
+// ---------- Styles of yoga ----------
+.styles-section {
+  overflow: hidden;
+  padding-block: 62px 120px;
+}
+
+.styles-mandala {
+  position: absolute;
+  left: -70px;
+  bottom: -150px;
+  z-index: -1;
+  width: 560px;
+  height: 560px;
+  color: #e7e1da;
+  pointer-events: none;
+}
+
+.styles-row {
+  row-gap: 56px;
+}
+
+.styles-header {
+  max-width: 340px;
+  margin-bottom: 42px;
+
+  h2 {
+    margin-bottom: 30px;
+    font-size: 34px;
+    line-height: 1.02;
+  }
+
+  p {
+    margin-bottom: 0;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+.style-grid {
+  --bs-gutter-x: 120px;
+  row-gap: 30px;
+  padding-left: 62px;
+}
+
+.style-item {
+  max-width: 290px;
+  padding: 8px;
+
+  h3 {
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: 3.5px;
+    text-transform: uppercase;
+    color: #333333;
+  }
+
+  p {
+    margin-bottom: 0;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+// ---------- Video ----------
+.video-section {
+  display: flex;
+  align-items: center;
+  min-height: 646px;
+  background-color: #b9b2aa;
+  background-image: url("https://images.unsplash.com/photo-1758599878236-47f6a918aed2?auto=format&fit=crop&w=1920&q=80");
+  background-position: center 40%;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.video-container {
+  display: flex;
+  justify-content: center;
+}
+
+.video-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background-color: $ink;
+  color: #ffffff;
+  text-decoration: none;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--primary-colors, #a46246);
+    transform: scale(1.06);
+  }
+}
+
+.video-play-icon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  margin-left: 4px;
+  font-size: 34px;
+  line-height: 1;
+}
+
+// ---------- Studio ----------
+.studio-section {
+  padding-block: 104px 94px;
+}
+
+.studio-row {
+  row-gap: 44px;
+}
+
+.studio-header {
+  max-width: 420px;
+  margin-bottom: 44px;
+
+  h2 {
+    font-size: 44px;
+    line-height: 1.17;
+  }
+}
+
+.studio-address {
+  display: block;
+  margin-bottom: 22px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #333333;
+}
+
+.studio-address-icon {
+  margin-right: 14px;
+  font-size: 14px;
+  color: $accent-text;
+}
+
+.map-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 43px;
+  padding: 9px 28px;
+  border: 1px solid $terracotta;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #333333;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: var(--primary-colors, #a46246);
+    color: #ffffff;
+  }
+}
+
+.studio-copy {
+  padding-top: 8px;
+
+  p {
+    margin-bottom: 14px;
+    font-size: 15px;
+    line-height: 1.77;
+  }
+}
+
+.studio-rule {
+  display: block;
+  width: 50px;
+  height: 1px;
+  margin-bottom: 44px;
+  background-color: $terracotta;
+}
+
+// ---------- Instructors ----------
+.instructors-section {
+  padding-block: 0 96px;
+}
+
+.instructors-header {
+  margin-bottom: 56px;
+  text-align: center;
+
+  h2 {
+    font-size: 32px;
+  }
+}
+
+.instructor-row {
+  --bs-gutter-x: 0;
+  margin-inline: 0;
+  row-gap: 24px;
+}
+
+.instructor-row > .clonable-card {
+  padding: 8px;
+}
+
+.instructor-body {
+  padding-inline: 8px;
+}
+
+.instructor-card {
+  text-align: center;
+
+  h3 {
+    margin: 30px 0 12px;
+    font-size: 15px;
+    line-height: 1.4;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #333333;
+  }
+}
+
+.instructor-media {
+  text-align: center;
+
+  img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center 30%;
+  }
+}
+
+.instructor-social,
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 26px;
+    min-height: 26px;
+    max-width: 100%;
+    padding: 2px 4px;
+    box-sizing: border-box;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #333333;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent-text;
+    }
+
+    .bi {
+      font-size: 13px;
+      line-height: 1;
+    }
+  }
+}
+
+.instructor-social {
+  justify-content: center;
+  gap: 6px;
+}
+
+// ---------- Reviews ----------
+.reviews-section {
+  padding-block: 75px 70px;
+  background-color: $terracotta;
+}
+
+.reviews-row {
+  align-items: center;
+  row-gap: 44px;
+}
+
+.reviews-media {
+  max-width: 493px;
+  aspect-ratio: 1 / 1;
+  padding: 26px;
+  border-radius: 50%;
+  background-color: var(--territory-colors, #f5f3f0);
+  text-align: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 25%;
+  }
+}
+
+// Dark text keeps the screenshot's terracotta background readable (white on it is 2.7:1).
+.reviews-header {
+  margin-bottom: 18px;
+
+  .eyebrow {
+    color: $ink;
+  }
+
+  h2 {
+    font-size: 32px;
+    line-height: 1.3;
+  }
+}
+
+.review-stars {
+  margin-bottom: 14px;
+  line-height: 1;
+}
+
+.review-stars-icons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 20px;
+  color: #ffffff;
+}
+
+.review-quote {
+  margin: 0 0 50px;
+
+  p {
+    margin-bottom: 0;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.5;
+    color: $ink;
+  }
+}
+
+.review-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  max-width: 450px;
+}
+
+.review-name {
+  margin-bottom: 0;
+  font-family: $font-serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: $ink;
+}
+
+// ---------- Certification ----------
+.cert-section {
+  padding-block: 18px 110px;
+}
+
+.cert-head-row {
+  align-items: center;
+  row-gap: 18px;
+}
+
+.cert-label {
+  margin-bottom: 0;
+}
+
+.cert-row {
+  --bs-gutter-x: 16px;
+  align-items: center;
+  row-gap: 10px;
+}
+
+.cert-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 8px;
+  text-align: center;
+
+  img {
+    width: auto;
+    height: auto;
+    max-height: 28px;
+    object-fit: contain;
+  }
+}
+
+// ---------- Classes ----------
+.classes-section {
+  padding-block: 80px 110px;
+}
+
+.classes-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 52px;
+}
+
+.classes-header {
+  max-width: 540px;
+
+  h2 {
+    margin-bottom: 26px;
+    font-size: 48px;
+  }
+
+  p {
+    margin-bottom: 0;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+.classes-actions .pill-btn {
+  min-height: 43px;
+}
+
+.class-row {
+  --bs-gutter-x: 0;
+  margin-inline: 0;
+  row-gap: 24px;
+}
+
+.class-row > .clonable-card {
+  padding: 8px;
+}
+
+.class-media {
+  text-align: center;
+
+  img {
+    width: 100%;
+    aspect-ratio: 266 / 173;
+    object-fit: cover;
+  }
+}
+
+.class-body {
+  padding: 18px 14px 0;
+
+  h3 {
+    margin-bottom: 20px;
+    font-size: 20px;
+    line-height: 1.3;
+  }
+
+  p {
+    margin-bottom: 16px;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+}
+
+// ---------- Newsletter ----------
+.newsletter-section {
+  padding-block: 0 146px;
+  background-color: #5b4d44;
+  background-image: url("https://images.unsplash.com/photo-1671041191053-15dd8a7187c8?auto=format&fit=crop&w=1920&q=80");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgba(20, 16, 14, 0.45);
+  }
+}
+
+.newsletter-inner {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.newsletter-icon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 42px;
+  height: 42px;
+  margin: -21px 0 16px;
+  border-radius: 50%;
+  background-color: var(--primary-colors, #a46246);
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.newsletter-header {
+  margin-bottom: 26px;
+
+  h2 {
+    margin-bottom: 18px;
+    font-size: 48px;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  p {
+    max-width: 470px;
+    margin: 0 auto;
+    font-size: 15px;
+    line-height: 1.8;
+    color: #ffffff;
+  }
+}
+
+// Builder-stable form styling: form class, form[data-zigrow-form], [form-question-zigrow] and element/type selectors only.
+.newsletter-form[data-zigrow-form],
+form[data-zigrow-form] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+form[data-zigrow-form] [form-question-zigrow] {
+  position: relative;
+  flex: 1 1 280px;
+  max-width: 380px;
+  min-width: 0;
+}
+
+// One question sits inline with the button (as in the design); once the Builder adds more questions they stack in one column.
+form[data-zigrow-form]:has([form-question-zigrow] ~ [form-question-zigrow]) {
+  flex-direction: column;
+  align-items: stretch;
+  max-width: 520px;
+  margin-inline: auto;
+
+  [form-question-zigrow] {
+    flex: 0 0 auto;
+    max-width: none;
+  }
+
+  > button[type="submit"] {
+    align-self: center;
+  }
+}
+
+form[data-zigrow-form] [form-question-zigrow] > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+form[data-zigrow-form] [form-question-zigrow] > input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="file"]),
+form[data-zigrow-form] [form-question-zigrow] > select,
+form[data-zigrow-form] [form-question-zigrow] > textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 9px 22px;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: 22px;
+  background-color: #fafafa;
+  font-family: $font-body;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #222222;
+
+  &::placeholder {
+    color: #666666;
+  }
+
+  &:focus {
+    border-color: var(--primary-colors, #a46246);
+    background-color: #ffffff;
+    outline: none;
+  }
+}
+
+form[data-zigrow-form] [form-question-zigrow] > textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+form[data-zigrow-form] [form-question-zigrow] > input[type="checkbox"],
+form[data-zigrow-form] [form-question-zigrow] > input[type="radio"] {
+  width: auto;
+  accent-color: var(--primary-colors, #a46246);
+}
+
+form[data-zigrow-form] > button[type="submit"] {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-height: 43px;
+  padding: 9px 30px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--primary-colors, #a46246);
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $ink;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+form[data-zigrow-form] .form-submit-message {
+  flex: 1 1 100%;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// ---------- Footer ----------
+.site-footer {
+  background-color: var(--territory-colors, #f5f3f0);
+}
+
+.footer-row {
+  row-gap: 34px;
+  padding-block: 75px 80px;
+}
+
+.footer-title {
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: #333333;
+}
+
+.footer-links,
+.footer-contact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-links {
+  li {
+    margin-bottom: 1px;
+  }
+
+  a {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #333333;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent-text;
+      text-decoration: underline;
+    }
+  }
+}
+
+.footer-links-offset {
+  padding-top: 4px;
+}
+
+.footer-brand-logo {
+  margin-bottom: 44px;
+  font-size: 26px;
+}
+
+.footer-about {
+  max-width: 230px;
+  margin-bottom: 18px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.footer-social {
+  gap: 10px 14px;
+
+  a {
+    color: $ink;
+
+    .bi {
+      font-size: 14px;
+    }
+  }
+}
+
+.footer-contact {
+  li {
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  a {
+    color: var(--secondary-colors, #555555);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent-text;
+      text-decoration: underline;
+    }
+  }
+}
+
+.footer-bottom {
+  padding-block: 42px;
+  border-top: 1px solid $line;
+}
+
+.footer-bottom-row {
+  align-items: center;
+  row-gap: 8px;
+}
+
+.footer-copy {
+  margin-bottom: 0;
+  font-size: 15px;
+}
+
+.footer-powered-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.powered-by-zigrow-row {
+  display: flex;
+  font-size: 15px;
+}
+
+.powered-by-zigrow {
+  color: var(--secondary-colors, #555555);
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent-text;
+    text-decoration: underline;
+  }
+}
+
+// ---------- Back to top ----------
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 13px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 22px;
+  background-color: var(--primary-colors, #a46246);
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $ink;
+  }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1199.98px) {
+  .hero-media {
+    top: 60px;
+    left: -110px;
+    width: 1000px;
+  }
+
+  .style-grid {
+    --bs-gutter-x: 60px;
+    padding-left: 30px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .section-header h2,
+  .studio-header h2 {
+    font-size: 38px;
+  }
+
+  .hero-container {
+    min-height: 0;
+  }
+
+  .hero-content {
+    max-width: 460px;
+    padding-top: 60px;
+  }
+
+  .hero-header h1 {
+    font-size: 80px;
+  }
+
+  .hero-media-col {
+    position: relative;
+  }
+
+  .hero-media {
+    position: relative;
+    top: auto;
+    left: auto;
+    z-index: 0;
+    width: 100%;
+    max-width: 640px;
+    margin: 30px auto 0;
+  }
+
+  .hero-social {
+    top: 70px;
+  }
+
+  .hero-line {
+    display: none;
+  }
+
+  .styles-section {
+    padding-top: 90px;
+  }
+
+  .style-grid {
+    --bs-gutter-x: 30px;
+    padding-left: 0;
+  }
+
+  .classes-header h2,
+  .newsletter-header h2 {
+    font-size: 40px;
+  }
+
+  .reviews-media {
+    margin-inline: auto;
+  }
+
+  .newsletter-section {
+    padding-bottom: 110px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .section-header h2,
+  .studio-header h2 {
+    font-size: 32px;
+  }
+
+  .hero-header h1 {
+    font-size: 64px;
+  }
+
+  .video-section {
+    min-height: 420px;
+  }
+
+  .style-grid {
+    --bs-gutter-x: 24px;
+  }
+
+  .studio-section,
+  .classes-section {
+    padding-block: 80px;
+  }
+
+  .classes-header h2,
+  .newsletter-header h2 {
+    font-size: 34px;
+  }
+
+  .review-quote p {
+    font-size: 18px;
+  }
+
+  .footer-copy,
+  .footer-powered-col {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .section-header h2,
+  .studio-header h2,
+  .classes-header h2,
+  .newsletter-header h2 {
+    font-size: 29px;
+  }
+
+  .hero-header h1 {
+    font-size: 54px;
+  }
+
+  .hero-social {
+    position: static;
+    flex-direction: row;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .styles-mandala {
+    width: 360px;
+    height: 360px;
+  }
+
+  .reviews-media {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .hero-header h1 {
+    font-size: 46px;
+  }
+
+  .pill-btn {
+    padding-inline: 20px;
+  }
+}

@@ -1,0 +1,1501 @@
+// Ishita Bansal - lifestyle vlogger template
+// Fonts: Prata (headings), Quicksand (body, labels, buttons) and Allura (text logo), loaded in index.html.
+
+:root {
+  --primary-colors: #c4877a;
+  --secondary-colors: #33474c;
+  --territory-colors: #f6e8e5;
+}
+
+$font-head: "Prata", Georgia, "Times New Roman", serif;
+$font-body: "Quicksand", "Helvetica Neue", Arial, sans-serif;
+$font-logo: "Allura", "Brush Script MT", cursive;
+// Theme roles: primary = terracotta brand colour, secondary = dark slate headings and dark buttons,
+// territory = blush page surface. Every other surface tint is derived from these with color-mix().
+$primary: var(--primary-colors, #c4877a);
+$secondary: var(--secondary-colors, #33474c);
+$territory: var(--territory-colors, #f6e8e5);
+$ink: $secondary;
+$text: #6b6464;
+$accent: color-mix(in srgb, #{$primary} 68%, black);
+$blush: $territory;
+$blush-deep: color-mix(in srgb, #{$primary} 50%, white);
+$cream: color-mix(in srgb, #{$territory} 55%, white);
+$surface: color-mix(in srgb, #{$territory} 6%, white);
+$line: color-mix(in srgb, #{$secondary} 15%, #{$territory});
+$overlay: color-mix(in srgb, color-mix(in srgb, #{$primary} 85%, black) 62%, transparent);
+$shadow: color-mix(in srgb, #{$accent} 16%, transparent);
+
+// ---------- Foundation ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: $text;
+  background-color: $blush;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-head;
+  font-weight: 400;
+  color: $ink;
+}
+
+img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    --bs-gutter-x: 30px;
+    max-width: 1160px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 1100;
+  padding: 10px 16px;
+  background-color: $surface;
+  color: $ink;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: 16px;
+  }
+}
+
+main {
+  display: block;
+}
+
+main > section {
+  position: relative;
+}
+
+.section-header h2 {
+  margin-bottom: 0;
+  font-size: 38px;
+  line-height: 1.25;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+  font-family: $font-body;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: $accent;
+}
+
+.centered-header {
+  max-width: 640px;
+  margin: 0 auto 30px;
+  text-align: center;
+
+  .eyebrow {
+    letter-spacing: 2px;
+  }
+}
+
+.side-label {
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: $ink;
+}
+
+// ---------- Buttons and links ----------
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 31px;
+  border: 1px solid $ink;
+  border-radius: 24px;
+  background-color: transparent;
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $ink;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.pill-btn-outline {
+  &:hover,
+  &:focus-visible {
+    background-color: $secondary;
+    border-color: $secondary;
+    color: #ffffff;
+  }
+}
+
+.pill-btn-light {
+  border-color: #ffffff;
+  color: #ffffff;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $surface;
+    color: $ink;
+  }
+}
+
+.zg-align-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.text-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $text;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent;
+  }
+}
+
+// ---------- Header ----------
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-block: 18px;
+  background-color: transparent;
+}
+
+.header-row {
+  align-items: center;
+}
+
+.brand-logo,
+.footer-brand-logo {
+  display: inline-block;
+  font-family: $font-logo;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.brand-logo {
+  font-size: 40px;
+  color: #ffffff;
+}
+
+.header-nav-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.site-menu {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px 27px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffffff;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: color-mix(in srgb, #{$primary} 20%, white);
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-menu {
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    display: none;
+    padding: 12px 24px 18px;
+    border-radius: 8px;
+    background-color: $surface;
+    box-shadow: 0 14px 30px $shadow;
+  }
+
+  .site-header.menu-open .site-menu {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+
+    li {
+      width: 100%;
+    }
+
+    a {
+      width: 100%;
+      min-height: 40px;
+      color: $ink;
+
+      &:hover,
+      &:focus-visible,
+      &[aria-current="page"] {
+        color: $accent;
+      }
+    }
+  }
+}
+
+// ---------- Hero ----------
+// Full-width wall photograph owned by the section; a separate overlay keeps the warm terracotta tone.
+.hero-section {
+  padding-top: 150px;
+  overflow: hidden;
+  background-image: url("https://images.unsplash.com/photo-1563950643759-dcac0b65c55a?auto=format&fit=crop&w=2000&q=80");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: $overlay;
+    pointer-events: none;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.hero-row {
+  align-items: flex-start;
+}
+
+.hero-header h1 {
+  max-width: 400px;
+  margin-bottom: 40px;
+  font-size: 46px;
+  line-height: 1.35;
+  color: #ffffff;
+}
+
+.hero-media-col {
+  display: flex;
+  justify-content: center;
+  padding-top: 320px;
+}
+
+.hero-portrait {
+  position: relative;
+  flex: 0 0 auto;
+  width: 470px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-left: -20px;
+  margin-bottom: -10px;
+
+  @media (min-width: 992px) {
+    max-width: none;
+    margin-bottom: -100px;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -22px -22px auto -12px;
+    aspect-ratio: 1 / 1;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-position: center top;
+  }
+}
+
+.hero-note-col {
+  padding-top: 280px;
+  text-align: right;
+}
+
+.hero-note {
+  margin-bottom: 0;
+  margin-left: auto;
+  max-width: 245px;
+  position: relative;
+  padding-top: 30px;
+  font-family: $font-head;
+  font-size: 19px;
+  line-height: 1.2;
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 90px;
+    border-top: 1px solid rgba(255, 255, 255, 0.9);
+  }
+}
+
+// ---------- Latest videos ----------
+.videos-section {
+  display: flow-root;
+  padding-bottom: 20px;
+  background-color: $blush-deep;
+}
+
+.videos-card {
+  position: relative;
+  z-index: 2;
+  margin-top: -88px;
+  border-radius: 8px;
+  background-color: $surface;
+  box-shadow: 0 30px 50px $shadow;
+}
+
+.videos-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px 27px;
+  border-bottom: 1px solid $line;
+
+  h2 {
+    margin-bottom: 0;
+    font-size: 32px;
+    line-height: 1.4;
+  }
+}
+
+.videos-more {
+  display: inline-flex;
+  color: $primary;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent;
+  }
+}
+
+.more-icon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 40px;
+  line-height: 1;
+}
+
+.videos-row {
+  --bs-gutter-x: 27px;
+  padding: 19px 27px 24px;
+  row-gap: 0;
+}
+
+.videos-row > .clonable-card {
+  padding-block: 8px;
+}
+
+.video-card {
+  height: 100%;
+}
+
+.video-thumb {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 341 / 210;
+
+  img {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover img,
+  &:focus-visible img {
+    transform: scale(1.04);
+  }
+}
+
+// ---------- About ----------
+// Screenshot-required soft vertical fade (Q5); the thin white arc is decorative.
+.about-section {
+  padding-block: 220px 90px;
+  overflow: hidden;
+  // Q5: screenshot-required fade; both stops are theme-linked, and it is the section's only background paint.
+  background-image: linear-gradient(180deg, $blush-deep 0%, $blush 55%);
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -330px;
+    left: 185px;
+    width: 1140px;
+    aspect-ratio: 1 / 1;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.about-row {
+  align-items: center;
+}
+
+.about-header {
+  margin-bottom: 24px;
+
+  h2 {
+    font-size: 36px;
+    line-height: 1.3;
+  }
+}
+
+.about-copy-col p:not(.eyebrow) {
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+.about-actions {
+  margin-top: 40px;
+}
+
+.about-media-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.about-portrait {
+  width: 520px;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-right: -70px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: $surface;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-position: center top;
+  }
+}
+
+// ---------- Blog ----------
+.blog-section {
+  padding-block: 110px 40px;
+  background-color: $blush;
+
+  .centered-header h2 {
+    font-size: 40px;
+  }
+}
+
+.blog-row {
+  --bs-gutter-x: 18px;
+  padding-inline: 9px;
+}
+
+.blog-row > .clonable-card {
+  padding-block: 8px;
+}
+
+// Card surfaces keep an inner gap if the Builder gives them a background.
+.blog-card,
+.stat-item {
+  height: calc(100% + 24px);
+  margin: -12px;
+  padding: 12px;
+}
+
+.blog-card {
+
+  h3 {
+    margin-bottom: 8px;
+    font-size: 21px;
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+}
+
+.blog-media {
+  margin-bottom: 18px;
+  overflow: hidden;
+  aspect-ratio: 265 / 165;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// ---------- Social ----------
+.social-section {
+  padding-block: 60px 170px;
+  background-color: $blush;
+}
+
+.social-row {
+  padding-top: 40px;
+  border-top: 1px solid $line;
+  margin-inline: 0;
+
+  > [class*="col-"] {
+    padding-inline: 0;
+  }
+}
+
+.social-label-col {
+  padding-top: 4px;
+}
+
+.social-list {
+  --bs-gutter-x: 0px;
+  margin-top: -40px;
+}
+
+.social-list > .clonable-card {
+  padding-block: 8px 0;
+}
+
+.social-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 40px;
+  min-height: 100px;
+  padding-block: 8px;
+  border-bottom: 1px solid $line;
+
+  h3 {
+    flex: 1 1 auto;
+    margin-bottom: 0;
+    font-size: 40px;
+    line-height: 1.3;
+  }
+}
+
+.social-icon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 42px;
+  height: 42px;
+  padding-inline: 12px;
+  border: 1px solid $ink;
+  border-radius: 21px;
+  font-size: 12px;
+  color: $ink;
+}
+
+.social-visit {
+  margin-left: auto;
+  font-size: 11px;
+}
+
+// ---------- Achievements ----------
+.achievements-section {
+  padding-block: 60px 150px;
+  background-color: $cream;
+}
+
+.stats-row {
+  --bs-gutter-x: 30px;
+  row-gap: 0;
+}
+
+.stats-row > .clonable-card {
+  padding-block: 8px;
+}
+
+
+.stat-number {
+  margin-bottom: 0;
+  font-family: $font-head;
+  font-size: 54px;
+  line-height: 1.2;
+  color: $ink;
+}
+
+.stat-label {
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: $ink;
+}
+
+// ---------- Newsletter + collaboration ----------
+.cta-section {
+  display: flow-root;
+  padding-bottom: 180px;
+  background-image: url("https://images.unsplash.com/photo-1563950643759-dcac0b65c55a?auto=format&fit=crop&w=2000&q=80");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: $overlay;
+    pointer-events: none;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.newsletter-card {
+  margin-top: -88px;
+  margin-bottom: 140px;
+  padding: 44px;
+  border-radius: 8px;
+  background-color: $surface;
+  box-shadow: 0 30px 50px $shadow;
+}
+
+.newsletter-row {
+  align-items: center;
+  row-gap: 16px;
+}
+
+.newsletter-title {
+  max-width: 180px;
+  margin-bottom: 0;
+  font-family: $font-body;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: $ink;
+}
+
+.cta-content {
+  max-width: 600px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.cta-header {
+  margin-bottom: 20px;
+
+  .eyebrow {
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    color: #ffffff;
+  }
+
+  h2 {
+    font-size: 40px;
+    color: #ffffff;
+  }
+}
+
+.cta-text {
+  margin-bottom: 40px;
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.cta-actions {
+  justify-content: center;
+}
+
+// ---------- Contact ----------
+.contact-section {
+  padding-block: 190px 130px;
+  overflow: hidden;
+  background-color: $blush;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: -700px;
+    left: 210px;
+    width: 1140px;
+    aspect-ratio: 1 / 1;
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  > .container {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.contact-row {
+  align-items: center;
+  row-gap: 40px;
+}
+
+.contact-header {
+  max-width: 480px;
+  margin-bottom: 30px;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 90px;
+    margin-top: 46px;
+    border-top: 1px solid color-mix(in srgb, #{$primary} 75%, white);
+  }
+
+  h2 {
+    font-size: 36px;
+  }
+}
+
+.contact-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 22px;
+    margin-bottom: 4px;
+    font-family: $font-head;
+    font-size: 19px;
+    line-height: 1.3;
+    color: color-mix(in srgb, #{$secondary} 88%, white);
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent;
+    }
+  }
+}
+
+.contact-icon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  min-width: 13px;
+  font-size: 12px;
+  color: $primary;
+}
+
+.contact-card {
+  padding: 40px 45px 44px;
+  border-radius: 8px;
+  background-color: $surface;
+}
+
+// Builder-stable form styling: form class, form[data-zigrow-form], [form-question-zigrow] and element/type selectors only.
+form[data-zigrow-form] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+}
+
+form[data-zigrow-form] [form-question-zigrow] {
+  position: relative;
+  flex: 1 1 100%;
+  min-width: 0;
+}
+
+form[data-zigrow-form] [form-question-zigrow] > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+form[data-zigrow-form] [form-question-zigrow] > input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="file"]),
+form[data-zigrow-form] [form-question-zigrow] > select,
+form[data-zigrow-form] [form-question-zigrow] > textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 18px;
+  box-sizing: border-box;
+  border: 1px solid $line;
+  border-radius: 23px;
+  background-color: $surface;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: $ink;
+
+  &::placeholder {
+    color: #767070;
+  }
+
+  &:focus {
+    border-color: $primary;
+    outline: none;
+  }
+}
+
+form[data-zigrow-form] [form-question-zigrow] > textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+form[data-zigrow-form] [form-question-zigrow] > input[type="checkbox"],
+form[data-zigrow-form] [form-question-zigrow] > input[type="radio"] {
+  width: auto;
+  accent-color: $secondary;
+}
+
+form[data-zigrow-form] > button[type="submit"] {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 12px 34px;
+  border: 1px solid $secondary;
+  border-radius: 24px;
+  background-color: $secondary;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $accent;
+    border-color: $accent;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+form[data-zigrow-form] .form-submit-message {
+  flex: 1 1 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: $ink;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// Newsletter: one email question sits inline with the button; added questions stack in one column.
+form.newsletter-form[data-zigrow-form] {
+  max-width: 690px;
+
+  [form-question-zigrow] {
+    flex: 1 1 300px;
+  }
+
+  > button[type="submit"] {
+    min-height: 48px;
+    padding-inline: 30px;
+  }
+}
+
+form.newsletter-form[data-zigrow-form]:has([form-question-zigrow] ~ [form-question-zigrow]) {
+  flex-direction: column;
+  align-items: stretch;
+
+  [form-question-zigrow] {
+    flex: 0 0 auto;
+  }
+
+  > button[type="submit"] {
+    align-self: flex-start;
+  }
+}
+
+// Contact: underlined fields; the first two questions share a row on wider screens.
+form.contact-form[data-zigrow-form] {
+  gap: 16px 16px;
+
+  [form-question-zigrow] > input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="file"]),
+  [form-question-zigrow] > select,
+  [form-question-zigrow] > textarea {
+    padding: 10px 8px;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background-color: transparent;
+  }
+
+  [form-question-zigrow] > textarea {
+    min-height: 64px;
+  }
+
+  > button[type="submit"] {
+    margin-top: 12px;
+  }
+}
+
+@media (min-width: 576px) {
+  form.contact-form[data-zigrow-form] > [form-question-zigrow]:nth-of-type(-n + 2) {
+    flex: 1 1 calc(50% - 8px);
+  }
+}
+
+// ---------- Footer ----------
+.site-footer {
+  background-color: $blush;
+  border-top: 1px solid $line;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 40px;
+  padding-block: 18px;
+}
+
+.footer-brand-logo {
+  font-size: 44px;
+  color: $ink;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 54px;
+  margin: 0 0 0 110px;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-block;
+    padding-block: 4px;
+    font-size: 14px;
+    color: $text;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $accent;
+    }
+  }
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 24px;
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 1.3;
+    color: color-mix(in srgb, #{$primary} 88%, black);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      color: $ink;
+    }
+  }
+}
+
+.footer-bottom {
+  padding-block: 24px;
+  border-top: 1px solid $line;
+}
+
+.footer-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 6px;
+  font-size: 14px;
+  color: $text;
+}
+
+.footer-copy {
+  margin-bottom: 0;
+
+  &::after {
+    content: " |";
+  }
+}
+
+.powered-by-zigrow-row {
+  display: flex;
+}
+
+.powered-by-zigrow {
+  color: $text;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    color: $accent;
+    text-decoration: underline;
+  }
+}
+
+// ---------- Back to top ----------
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 13px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 22px;
+  background-color: $ink;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $accent;
+  }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1199.98px) {
+  .hero-portrait {
+    width: 330px;
+    margin-left: 0;
+  }
+
+  .about-portrait {
+    margin-right: -30px;
+  }
+
+  .footer-links {
+    gap: 8px 32px;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .container {
+    --bs-gutter-x: 40px;
+  }
+
+  .row {
+    --bs-gutter-x: 24px;
+  }
+
+  .hero-section {
+    padding-top: 130px;
+    padding-bottom: 118px;
+  }
+
+  .hero-header h1 {
+    margin-bottom: 24px;
+    font-size: 40px;
+  }
+
+  .hero-note-col {
+    order: 2;
+    padding-top: 0;
+    text-align: left;
+  }
+
+  .hero-note {
+    margin-left: 0;
+    max-width: 320px;
+
+    &::before {
+      right: auto;
+      left: 0;
+    }
+  }
+
+  .hero-media-col {
+    order: 3;
+    padding-top: 50px;
+  }
+
+  .hero-portrait {
+    width: 380px;
+    margin-left: 0;
+  }
+
+  .videos-head h2 {
+    font-size: 28px;
+  }
+
+  .about-section {
+    padding-block: 140px 70px;
+
+    &::before {
+      left: 40%;
+    }
+  }
+
+  .about-row {
+    row-gap: 50px;
+  }
+
+  .about-media-col {
+    justify-content: center;
+  }
+
+  .about-portrait {
+    width: 420px;
+    margin-right: 0;
+  }
+
+  .blog-section {
+    padding-top: 80px;
+  }
+
+  .blog-row {
+    padding-inline: 0;
+    row-gap: 24px;
+  }
+
+  .social-section {
+    padding-bottom: 110px;
+  }
+
+  .social-list {
+    margin-top: 20px;
+  }
+
+  .social-item h3 {
+    font-size: 34px;
+  }
+
+  .achievements-section {
+    padding-top: 50px;
+  }
+
+  .stats-row {
+    margin-top: 20px;
+    row-gap: 16px;
+  }
+
+  .newsletter-card {
+    margin-bottom: 100px;
+    padding: 32px;
+  }
+
+  .newsletter-title {
+    max-width: none;
+  }
+
+  .cta-section {
+    padding-bottom: 120px;
+  }
+
+  .contact-section {
+    padding-block: 90px;
+
+    &::before {
+      left: 30%;
+    }
+  }
+
+  .footer-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-links {
+    gap: 8px 28px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .container {
+    --bs-gutter-x: 40px;
+  }
+
+  .section-header h2,
+  .blog-section .centered-header h2,
+  .cta-header h2 {
+    font-size: 30px;
+  }
+
+  .about-header h2,
+  .contact-header h2 {
+    font-size: 28px;
+  }
+
+  .hero-header h1 {
+    font-size: 34px;
+  }
+
+  .hero-portrait {
+    width: 300px;
+  }
+
+  .videos-head {
+    padding: 16px 20px;
+
+    h2 {
+      font-size: 24px;
+    }
+  }
+
+  .more-icon {
+    font-size: 32px;
+  }
+
+  .videos-row {
+    padding: 12px 20px 18px;
+  }
+
+  .about-portrait {
+    width: 300px;
+  }
+
+  .social-item {
+    gap: 10px 18px;
+    min-height: 80px;
+
+    h3 {
+      font-size: 26px;
+    }
+  }
+
+  .stat-number {
+    font-size: 42px;
+  }
+
+  .newsletter-card {
+    padding: 26px 22px;
+  }
+
+  .contact-card {
+    padding: 28px 22px 32px;
+  }
+
+  .contact-list li {
+    gap: 14px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .hero-header h1 {
+    font-size: 30px;
+  }
+
+  .hero-portrait {
+    width: 250px;
+  }
+
+  .social-item h3 {
+    font-size: 22px;
+  }
+
+  .stat-number {
+    font-size: 36px;
+  }
+
+  .contact-list li {
+    font-size: 15px;
+  }
+}

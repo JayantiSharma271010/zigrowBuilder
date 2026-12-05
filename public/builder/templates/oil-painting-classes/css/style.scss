@@ -1,0 +1,1311 @@
+// Tara Sethi - oil painting classes template
+// Fonts: Playfair Display (headings) and Montserrat (body, navigation, buttons), loaded in index.html.
+
+:root {
+  --primary-colors: #f5b066;
+  --secondary-colors: #343840;
+  --territory-colors: #f4f4f4;
+}
+
+// Theme roles: primary = apricot brand colour (top bar, hero strip, accents, newsletter band),
+// secondary = dark slate (hero panel, dark sections, headings), territory = light grey surfaces.
+// Every other colour is derived from these three variables with color-mix().
+$primary: var(--primary-colors, #f5b066);
+$secondary: var(--secondary-colors, #343840);
+$territory: var(--territory-colors, #f4f4f4);
+
+$font-head: "Playfair Display", Georgia, "Times New Roman", serif;
+$font-body: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+$surface: color-mix(in srgb, #{$territory} 20%, white);
+$ink: color-mix(in srgb, #{$secondary} 92%, white);
+$text: color-mix(in srgb, #{$secondary} 82%, white);
+$muted-dark: color-mix(in srgb, #{$secondary} 70%, white);
+$muted-light: color-mix(in srgb, #{$secondary} 40%, white);
+$primary-text: color-mix(in srgb, #{$primary} 58%, black);
+$line-dark: color-mix(in srgb, white 12%, transparent);
+$field: color-mix(in srgb, #{$territory} 60%, white);
+
+// ---------- Foundation ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: $text;
+  background-color: $surface;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+blockquote {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-head;
+  font-weight: 400;
+  color: $ink;
+}
+
+img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    --bs-gutter-x: 30px;
+    max-width: 1096px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 1100;
+  padding: 10px 16px;
+  background-color: $surface;
+  color: $ink;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:focus {
+    top: 16px;
+  }
+}
+
+main {
+  display: block;
+}
+
+main > section {
+  position: relative;
+}
+
+.section-header h2 {
+  margin-bottom: 0;
+  font-size: 56px;
+  line-height: 1.08;
+}
+
+.eyebrow {
+  margin-bottom: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: $primary-text;
+}
+
+// ---------- Buttons and links ----------
+.zg-align-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.btn-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 11px 44px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: $font-body;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn-box-light {
+  border-color: $surface;
+  background-color: $surface;
+  color: $secondary;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $secondary;
+    background-color: $secondary;
+    color: #ffffff;
+  }
+}
+
+.btn-box-outline-light {
+  border-color: #ffffff;
+  background-color: transparent;
+  color: #ffffff;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $primary;
+    background-color: $primary;
+    color: $secondary;
+  }
+}
+
+.btn-box-outline-dark {
+  border-color: $secondary;
+  background-color: transparent;
+  color: $secondary;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $secondary;
+    color: #ffffff;
+  }
+}
+
+.arrow-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: $muted-light;
+
+  &:hover,
+  &:focus-visible {
+    color: $primary;
+  }
+}
+
+.arrow-link-muted {
+  color: $muted-dark;
+
+  &:hover,
+  &:focus-visible {
+    color: $primary-text;
+  }
+}
+
+.arrow-link-dark {
+  color: $ink;
+
+  &:hover,
+  &:focus-visible {
+    color: $primary-text;
+  }
+}
+
+.arrow-icon,
+.check-icon,
+.star-icon,
+.user-icon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+.arrow-icon {
+  font-size: 16px;
+}
+
+// ---------- Header ----------
+// The header sits over the hero: the top bar shows the hero's apricot strip, the nav row the dark panel.
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: transparent;
+}
+
+.topbar {
+  padding-block: 6px;
+}
+
+.topbar-text {
+  margin-bottom: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: $secondary;
+}
+
+.header-row {
+  align-items: center;
+  padding-top: 60px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  line-height: 0;
+  text-decoration: none;
+
+  img {
+    width: 130px;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+.header-nav-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.site-menu {
+  display: flex;
+  align-items: center;
+  gap: 12px 70px;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px 25px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffffff;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+      color: $primary;
+    }
+  }
+}
+
+.header-actions {
+  justify-content: flex-end;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid #ffffff;
+  border-radius: 0;
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-menu {
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    display: none;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 14px 24px 22px;
+    background-color: $surface;
+    box-shadow: 0 14px 30px color-mix(in srgb, #{$secondary} 25%, transparent);
+  }
+
+  .site-header.menu-open .site-menu {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+
+    li {
+      width: 100%;
+    }
+
+    a {
+      width: 100%;
+      min-height: 40px;
+      color: $ink;
+
+      &:hover,
+      &:focus-visible,
+      &[aria-current="page"] {
+        color: $primary-text;
+      }
+    }
+  }
+
+  .header-actions .btn-box-light {
+    border-color: $secondary;
+  }
+}
+
+// ---------- Hero ----------
+// The apricot strip is the section background; the dark panel is an inner editable surface.
+.hero-section {
+  padding-block: 228px 134px;
+  overflow: hidden;
+  background-color: $primary;
+}
+
+.hero-panel {
+  position: absolute;
+  top: 33px;
+  bottom: 0;
+  left: 0;
+  width: calc(50% + 385px);
+  background-color: $secondary;
+  pointer-events: none;
+}
+
+.hero-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-header {
+  margin-bottom: 40px;
+
+  h1 {
+    max-width: 500px;
+    margin-bottom: 0;
+    font-size: 64px;
+    line-height: 1.17;
+    color: $primary;
+  }
+}
+
+.hero-text {
+  max-width: 480px;
+  margin-bottom: 40px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #ffffff;
+}
+
+// ---------- About ----------
+.about-section {
+  overflow: hidden;
+  background-color: $surface;
+}
+
+.about-side {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(50% - 266px);
+  background-color: $secondary;
+  pointer-events: none;
+}
+
+// Black-and-white portrait fading into the page (screenshot-required fade, Q5).
+.about-portrait {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 40%;
+  background-image: url("https://images.unsplash.com/photo-1749700332103-cbd639404ebf?auto=format&fit=crop&w=1000&q=80");
+  background-position: 30% top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: grayscale(1) contrast(0.85) brightness(1.18);
+  opacity: 0.75;
+  pointer-events: none;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(90deg, #{$surface} 0%, color-mix(in srgb, #{$surface} 55%, transparent) 35%, transparent 70%);
+  }
+}
+
+.about-section > .container {
+  position: relative;
+  z-index: 1;
+}
+
+.about-row {
+  min-height: 702px;
+}
+
+.about-side-col {
+  padding-bottom: 60px;
+}
+
+.about-photo {
+  width: 248px;
+  max-width: 100%;
+  aspect-ratio: 248 / 297;
+  margin-left: 9px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.about-quote {
+  max-width: 190px;
+  margin: 24px 0 0 40px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: $muted-light;
+}
+
+.about-copy-col {
+  display: flex;
+  flex-direction: column;
+  padding-top: 36px;
+  padding-bottom: 50px;
+  padding-left: calc(var(--bs-gutter-x) * 0.5 + 36px);
+
+  > p {
+    max-width: 400px;
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+}
+
+.about-header {
+  margin-bottom: 40px;
+
+  h2 {
+    margin-bottom: 12px;
+  }
+}
+
+.about-role {
+  margin-bottom: 0;
+  font-size: 14px;
+  color: $primary-text;
+}
+
+.about-more {
+  margin-top: auto;
+  padding-top: 40px;
+}
+
+// ---------- Experience ----------
+.experience-section {
+  padding-block: 100px 90px;
+  background-color: $territory;
+}
+
+.experience-head {
+  row-gap: 30px;
+  margin-bottom: 40px;
+}
+
+.experience-intro {
+  max-width: 700px;
+  margin: 40px 0 0;
+  font-size: 13.5px;
+}
+
+.experience-highlight {
+  margin-bottom: 30px;
+  padding-top: 6px;
+  font-family: $font-head;
+  font-size: 32px;
+  line-height: 1.38;
+  color: $ink;
+}
+
+.arrow-only {
+  display: inline-flex;
+  color: $ink;
+  text-decoration: none;
+
+  .arrow-icon {
+    font-size: 28px;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $primary-text;
+  }
+}
+
+.timeline-row {
+  --bs-gutter-x: 30px;
+  row-gap: 20px;
+}
+
+.timeline-row > .clonable-card {
+  padding-block: 8px;
+}
+
+.timeline-item {
+  height: calc(100% + 16px);
+  margin: -8px;
+  padding: 8px;
+
+  h3 {
+    margin-bottom: 12px;
+    font-family: $font-body;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: $ink;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+    font-size: 13.5px;
+  }
+}
+
+.timeline-years {
+  margin-bottom: 14px;
+  font-size: 14px;
+  color: $primary-text;
+}
+
+// ---------- Courses ----------
+.courses-section {
+  padding-block: 30px 120px;
+  background-color: $territory;
+}
+
+.courses-layout {
+  row-gap: 40px;
+}
+
+.courses-header {
+  margin-bottom: 40px;
+
+  h2 {
+    margin-bottom: 18px;
+    font-size: 60px;
+  }
+
+  p {
+    max-width: 560px;
+    margin-bottom: 0;
+  }
+}
+
+.courses-row {
+  --bs-gutter-x: 24px;
+  row-gap: 16px;
+}
+
+.courses-row > .clonable-card {
+  padding-block: 8px;
+}
+
+.course-card {
+  height: 100%;
+  padding: 10px 10px 24px;
+  background-color: $surface;
+
+  h3 {
+    margin: 0 8px 8px;
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .arrow-link {
+    margin: 0 8px;
+  }
+}
+
+.course-media {
+  aspect-ratio: 260 / 190;
+  margin-bottom: 18px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease;
+  }
+}
+
+.course-card:hover .course-media img {
+  transform: scale(1.04);
+}
+
+.course-level {
+  margin: 0 8px 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: $primary-text;
+}
+
+.course-meta {
+  margin: 0 8px 16px;
+  font-size: 13px;
+  color: $muted-dark;
+
+  strong {
+    color: $ink;
+  }
+}
+
+.learn-box {
+  padding: 30px 32px 34px;
+  border: 1px solid color-mix(in srgb, #{$primary} 80%, black);
+  background-color: $primary;
+  color: $secondary;
+
+  h3 {
+    margin-bottom: 20px;
+    font-family: $font-body;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.4;
+    color: $secondary;
+  }
+}
+
+.learn-list {
+  margin: 0 0 26px;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+.check-icon {
+  padding-top: 2px;
+  font-size: 16px;
+}
+
+// ---------- Reviews ----------
+.reviews-section {
+  padding-top: 110px;
+  background-color: $secondary;
+  color: $muted-light;
+
+  h2 {
+    color: #ffffff;
+  }
+}
+
+.reviews-head {
+  row-gap: 30px;
+  margin-bottom: 120px;
+}
+
+.reviews-intro {
+  max-width: 600px;
+  margin: 34px 0 0;
+  font-size: 13.5px;
+}
+
+.review-rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid $line-dark;
+}
+
+.rating-value {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.stars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 14px;
+  color: $primary;
+}
+
+.rating-count {
+  margin: 44px 0 18px;
+  font-size: 18px;
+  color: #ffffff;
+}
+
+.rating-students {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 600;
+
+  .user-icon {
+    font-size: 16px;
+  }
+}
+
+.reviews-row {
+  --bs-gutter-x: 0px;
+  row-gap: 0;
+  border-right: 1px solid $line-dark;
+}
+
+.reviews-row > .clonable-card {
+  padding: 8px 0 0;
+}
+
+.review-card {
+  height: calc(100% + 8px);
+  margin-top: -8px;
+  padding: 8px 32px 110px;
+  border-left: 1px solid $line-dark;
+
+  blockquote {
+    margin: 50px 0 26px;
+
+    p {
+      margin-bottom: 0;
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.75;
+      color: #ffffff;
+    }
+  }
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.review-avatar {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  overflow: hidden;
+  border-radius: 50%;
+
+  img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.review-name {
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.review-classes {
+  margin-bottom: 0;
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+// ---------- Newsletter ----------
+// Text on the apricot band uses the dark slate role so it stays readable (Q10).
+.newsletter-section {
+  padding-block: 76px 64px;
+  background-color: $primary;
+
+  h2 {
+    font-size: 52px;
+    line-height: 1.02;
+    color: $secondary;
+  }
+}
+
+.newsletter-row {
+  align-items: center;
+  row-gap: 30px;
+}
+
+// Builder-stable form styling: form class, form[data-zigrow-form], [form-question-zigrow] and element/type selectors only.
+form[data-zigrow-form] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: 100%;
+  min-width: 0;
+}
+
+form[data-zigrow-form] [form-question-zigrow] {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+form[data-zigrow-form] [form-question-zigrow] > label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+form[data-zigrow-form] [form-question-zigrow] > input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not([type="reset"]):not([type="image"]):not([type="file"]),
+form[data-zigrow-form] [form-question-zigrow] > select,
+form[data-zigrow-form] [form-question-zigrow] > textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 38px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, #{$secondary} 15%, white);
+  border-radius: 0;
+  background-color: $field;
+  font-family: $font-body;
+  font-size: 14px;
+  line-height: 1.5;
+  color: $ink;
+
+  &::placeholder {
+    color: color-mix(in srgb, #{$secondary} 72%, white);
+  }
+
+  &:focus {
+    border-color: $secondary;
+    outline: none;
+  }
+}
+
+form[data-zigrow-form] [form-question-zigrow] > textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+form[data-zigrow-form] [form-question-zigrow] > input[type="checkbox"],
+form[data-zigrow-form] [form-question-zigrow] > input[type="radio"] {
+  width: auto;
+  accent-color: $secondary;
+}
+
+form[data-zigrow-form] > button[type="submit"] {
+  flex: 0 0 auto;
+  max-width: 100%;
+  min-height: 43px;
+  padding: 10px 44px;
+  border: 1px solid $secondary;
+  border-radius: 0;
+  background-color: transparent;
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: $secondary;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $secondary;
+    color: #ffffff;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+
+form[data-zigrow-form] .form-submit-message {
+  font-size: 14px;
+  font-weight: 600;
+  color: $secondary;
+
+  &:empty {
+    display: none;
+  }
+}
+
+// ---------- Footer ----------
+.site-footer {
+  padding-block: 58px 54px;
+  background-color: $secondary;
+  color: $muted-light;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 32px;
+  font-size: 13px;
+}
+
+.footer-copy-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+}
+
+.footer-copy {
+  margin-bottom: 0;
+
+  &::after {
+    content: " |";
+  }
+}
+
+.powered-by-zigrow-row {
+  display: flex;
+}
+
+.powered-by-zigrow {
+  color: $muted-light;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    color: $primary;
+    text-decoration: underline;
+  }
+}
+
+.footer-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 24px;
+    max-width: 100%;
+    font-size: 18px;
+    line-height: 1.3;
+    color: $primary;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      color: #ffffff;
+    }
+  }
+}
+
+// ---------- Back to top ----------
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 13px;
+  box-sizing: border-box;
+  border: 1px solid $secondary;
+  border-radius: 0;
+  background-color: $primary;
+  color: $secondary;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $secondary;
+    color: #ffffff;
+  }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1199.98px) {
+  .site-menu {
+    gap: 12px 32px;
+  }
+
+  .nav-links {
+    gap: 4px 18px;
+  }
+
+  .hero-panel {
+    width: calc(50% + 330px);
+  }
+
+  .about-side {
+    width: calc(50% - 222px);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .container {
+    --bs-gutter-x: 40px;
+  }
+
+  .row {
+    --bs-gutter-x: 24px;
+  }
+
+  .header-row {
+    padding-top: 24px;
+  }
+
+  .hero-section {
+    padding-block: 170px 90px;
+  }
+
+  .hero-panel {
+    width: 100%;
+  }
+
+  .hero-header h1 {
+    font-size: 52px;
+  }
+
+  .section-header h2 {
+    font-size: 44px;
+  }
+
+  .about-section {
+    padding-bottom: 60px;
+  }
+
+  .about-side {
+    width: 100%;
+    bottom: auto;
+    height: 520px;
+  }
+
+  .about-portrait {
+    display: none;
+  }
+
+  .about-row {
+    min-height: 0;
+  }
+
+  .about-side-col {
+    padding-top: 50px;
+  }
+
+  .about-quote {
+    max-width: 320px;
+    margin-left: 9px;
+  }
+
+  .about-copy-col {
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+    padding-top: 40px;
+  }
+
+  .experience-section {
+    padding-block: 80px 60px;
+  }
+
+  .experience-highlight {
+    font-size: 28px;
+  }
+
+  .courses-section {
+    padding-bottom: 90px;
+  }
+
+  .courses-header h2 {
+    font-size: 48px;
+  }
+
+  .reviews-section {
+    padding-top: 80px;
+  }
+
+  .reviews-head {
+    margin-bottom: 60px;
+  }
+
+  .reviews-row {
+    border-right: 0;
+  }
+
+  .review-card {
+    padding-bottom: 60px;
+  }
+
+  .newsletter-section h2 {
+    font-size: 42px;
+  }
+
+  .footer-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-copy-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .topbar-text {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  // The top-bar line may wrap on phones; the dark panel starts below it.
+  .hero-panel {
+    top: 50px;
+  }
+
+  .hero-section {
+    padding-top: 180px;
+  }
+
+  .hero-header h1 {
+    font-size: 40px;
+  }
+
+  .section-header h2,
+  .courses-header h2 {
+    font-size: 36px;
+  }
+
+  .newsletter-section h2 {
+    font-size: 34px;
+  }
+
+  .about-side {
+    height: 470px;
+  }
+
+  .review-card {
+    padding-inline: 20px;
+    padding-bottom: 40px;
+  }
+
+  .review-card blockquote {
+    margin-top: 30px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .hero-header h1 {
+    font-size: 34px;
+  }
+
+  .section-header h2,
+  .courses-header h2 {
+    font-size: 32px;
+  }
+
+  .btn-box {
+    padding-inline: 28px;
+  }
+}
