@@ -1,488 +1,232 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Riya Malhotra is a food critic, influencer and blogger sharing honest restaurant reviews, recipes and food videos from across India.">
-  <title>Riya Malhotra | Food Critic, Influencer &amp; Blogger</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap-grid.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/style.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Photographer Portfolio</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hamburgers/1.1.3/hamburgers.min.css" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <button id="backToTop" class="back-to-top" aria-label="Back to top" type="button">
+    <i class="bi bi-arrow-up-short" data-icon="arrow-up" aria-hidden="true"></i>
+  </button>
 
-  <header id="header" data-section="header" class="site-header">
-    <div class="container">
-      <div class="row header-row">
-        <div class="col-6 col-lg-2 header-brand-col">
-          <a href="#hero" class="brand-logo" data-logo="navbar">RM</a>
-        </div>
-        <div class="col-6 col-lg-10 header-nav-col">
-          <nav class="site-nav" aria-label="Main navigation">
-            <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><i class="bi bi-list" data-icon="menu"></i></button>
-            <div id="site-menu" class="site-menu">
-              <ul class="nav-links">
-                <li><a href="#hero" aria-current="page">Home</a></li>
-                <li><a href="#featured">About</a></li>
-                <li><a href="#reviews">Reviews</a></li>
-                <li><a href="#videos">Videos</a></li>
-                <li><a href="#footer">Contact</a></li>
-              </ul>
-              <div class="header-end">
-                <ul class="header-social">
-                  <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube" data-icon="youtube"></i></a></li>
-                  <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram" data-icon="instagram"></i></a></li>
-                  <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook" data-icon="facebook"></i></a></li>
-                </ul>
-                <div class="header-actions zg-align-center">
-                  <a href="#invite" class="line-btn line-btn-light" data-btn="nav">Let's Talk</a>
-                </div>
-              </div>
-            </div>
-          </nav>
+  <header id="header" data-section="header">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg transition-navbar site-navbar">
+      <div class="container">
+        <a class="navbar-brand brand-logo" href="#hero" data-logo="navbar">Logo</a>
+        <button class="navbar-toggler hamburger hamburger--elastic d-lg-none" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="hamburger-box"><span class="hamburger-inner" data-icon="menu"></span></span>
+        </button>
+        <div class="collapse navbar-collapse navbar-content" id="navbarContent">
+          <ul class="navbar-nav navbar-links font-montserrat">
+            <li class="nav-item navbar-item"><a class="nav-link" href="#hero">Home</a></li>
+            <li class="nav-item navbar-item"><a class="nav-link" href="#about-2">Portfolio</a></li>
+            <li class="nav-item navbar-item"><a class="nav-link" href="#about-1">About</a></li>
+            <li class="nav-item navbar-item"><a class="nav-link" href="#faq">Pricing</a></li>
+            <li class="nav-item navbar-item"><a class="nav-link" href="#contact-form">Contact</a></li>
+          </ul>
+          <div class="nav-actions zg-align-center"><a href="#about-2" class="secondary-btn" data-btn="nav">View Portfolio</a></div>
         </div>
       </div>
-    </div>
+    </nav>
   </header>
 
-  <main id="main">
-    <section id="hero" data-section="hero" class="hero-section">
-      <div class="container">
-        <div class="row hero-row">
-          <div class="col-lg-6 hero-content-col">
-            <div class="hero-content">
-              <div class="section-header hero-header">
-                <p class="eyebrow">Welcome</p>
-                <h1>I’m Riya Malhotra</h1>
-                <p class="hero-role">Food Critic / Influencer / Blogger</p>
-              </div>
-              <p class="hero-text">Honest tasting notes from India’s kitchens, from tiny street-side stalls to fine-dining tables, written for people who travel for flavour.</p>
-              <div class="hero-actions zg-align-center">
-                <a href="#newsletter" class="line-btn" data-btn="hero">Join Insider</a>
+  <main>
+    <div class="bg-design-wrapper">
+      <section id="hero" data-section="hero" class="hero-section section-space">
+        <div class="container">
+          <div class="row hero-layout">
+            <div class="col-lg-6 hero-media-column">
+              <div class="position-relative media-frame">
+                <img src="assets/img/hero-rect.webp" alt="" class="bg-image bg-rect-tall" aria-hidden="true">
+                <img src="assets/img/hero-section-photography.webp" class="foreground-image hero-main-image" alt="Photographer capturing an evening city scene">
               </div>
             </div>
-            <div class="row hero-stats">
-              <div class="col-4 col-sm-auto clonable-card">
-                <div class="stat-card">
-                  <span class="stat-icon"><i class="bi bi-youtube" data-icon="youtube" aria-hidden="true"></i></span>
-                  <p class="stat-number">1.2M+</p>
-                  <p class="stat-label">Subscribers</p>
+            <div class="col-lg-1"><span class="d-none"></span></div>
+            <div class="col-lg-5 hero-content-column">
+              <div class="section-header hero-section-header"><h1 class="section-heading hero-heading">Every Picture Tells a Story Let’s Create Yours!</h1></div>
+              <div class="section-body hero-section-body">
+                <span class="divider d-none d-md-block" aria-hidden="true"></span>
+                <div class="hero-text-box">
+                  <p class="text-description hero-description">Capturing emotions, moments, and memories<br>that last a lifetime.</p>
+                  <div class="hero-actions zg-align-center"><a href="#contact-form" class="primary-btn" data-btn="hero">Book a Photoshoot</a></div>
                 </div>
+                <div class="hero-experience-box" data-zg-editable="surface"><div class="experience-number"><span>9+</span></div><div class="experience-label"><span>Experience</span></div></div>
               </div>
-              <div class="col-4 col-sm-auto clonable-card">
-                <div class="stat-card">
-                  <span class="stat-icon"><i class="bi bi-instagram" data-icon="instagram" aria-hidden="true"></i></span>
-                  <p class="stat-number">1.8M+</p>
-                  <p class="stat-label">Followers</p>
-                </div>
-              </div>
-              <div class="col-4 col-sm-auto clonable-card">
-                <div class="stat-card">
-                  <span class="stat-icon"><i class="bi bi-rss" data-icon="rss" aria-hidden="true"></i></span>
-                  <p class="stat-number">8 Lakh</p>
-                  <p class="stat-label">Readers</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="col-lg-6 hero-media-col">
-            <div class="hero-panel" data-zg-editable="surface" aria-hidden="true"></div>
-            <div class="hero-media">
-              <img src="https://images.unsplash.com/photo-1533777857889-4be7c70b33f7?auto=format&amp;fit=crop&amp;w=980&amp;h=980&amp;q=80" alt="Woman savouring a forkful of food at a cosy restaurant table" width="490" height="490" fetchpriority="high">
             </div>
           </div>
         </div>
+      </section>
+      <div class="background-line-wrap" aria-hidden="true"><img src="assets/img/design-line-a.svg" alt="" class="background-lines background-lines-hero"></div>
+    </div>
+
+    <div class="bg-design-wrapper">
+      <section id="about-1" data-section="about-1" class="about-primary-section section-space">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 about-copy-column">
+              <div class="section-header"><h2 class="section-heading section-heading-left">Turning Moments <br>into Art</h2></div>
+              <div class="section-body about-stats">
+                <div class="row about-stat-row">
+                  <div class="col-sm-4"><div class="highlight-number"><span>97%</span></div><div class="text-description"><span>Client Satisfaction</span></div></div>
+                  <div class="col-sm-8"><p class="text-description stat-description">We take pride in delivering stunning visuals that not only capture moments but also tell a story. Our clients love the personal touch we bring to every shoot, ensuring a seamless and enjoyable experience.</p><a href="#about-2" class="text-link">View More</a></div>
+                </div>
+                <div class="row about-stat-row">
+                  <div class="col-sm-4"><div class="highlight-number"><span>86+</span></div><div class="text-description"><span>Projects Completed</span></div></div>
+                  <div class="col-sm-8"><p class="text-description stat-description">From weddings and portraits to fashion and travel photography, we have successfully completed over a thousand projects. Each shoot is a new opportunity to create something unique and visually captivating.</p><a href="#about-2" class="text-link">View More</a></div>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 about-media-column">
+              <div class="position-relative media-frame">
+                <img src="assets/img/about-rect.webp" alt="" class="bg-image bg-rect-tall" aria-hidden="true">
+                <img src="assets/img/about-b.webp" class="foreground-image" alt="Photographer working outdoors">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="service-1" data-section="service-1" class="service-primary-section section-space">
+        <div class="container">
+          <div class="section-header"><h2 class="section-heading section-heading-left">Professional Photography <br>Services</h2></div>
+          <div class="section-body">
+            <div class="swiper mySwiper"><div class="swiper-wrapper">
+              <div class="swiper-slide"><div class="service-card service-card-padded"><span class="left-border" aria-hidden="true"></span><div class="service-card-heading"><span class="card-icon"><i class="bi bi-briefcase" data-icon="corporate" aria-hidden="true"></i></span><h3 class="card-title">Corporate Shoots</h3></div><div><p class="service-description">Professional branding and business portraits for teams and entrepreneurs.</p></div><a href="#contact-form" class="service-link">Learn More</a></div></div>
+              <div class="swiper-slide"><div class="service-card service-card-padded"><span class="left-border" aria-hidden="true"></span><div class="service-card-heading"><span class="card-icon"><i class="bi bi-globe-americas" data-icon="travel" aria-hidden="true"></i></span><h3 class="card-title">Travel Photography</h3></div><div><p class="service-description">Explore the world through our lens. Stunning landscapes and travel stories captured in high definition.</p></div><a href="#contact-form" class="service-link">Learn More</a></div></div>
+              <div class="swiper-slide"><div class="service-card service-card-padded"><span class="left-border" aria-hidden="true"></span><div class="service-card-heading"><span class="card-icon"><i class="bi bi-person-bounding-box" data-icon="portrait" aria-hidden="true"></i></span><h3 class="card-title">Portrait Sessions</h3></div><div><p class="service-description">Personalized portraits that highlight your personality and essence in every shot.</p></div><a href="#contact-form" class="service-link">Learn More</a></div></div>
+              <div class="swiper-slide"><div class="service-card service-card-padded"><span class="left-border" aria-hidden="true"></span><div class="service-card-heading"><span class="card-icon"><i class="bi bi-gem" data-icon="wedding" aria-hidden="true"></i></span><h3 class="card-title">Wedding Shoots</h3></div><div><p class="service-description">Capture your special day with timeless and elegant wedding photography. Every moment beautifully preserved.</p></div><a href="#contact-form" class="service-link">Learn More</a></div></div>
+              <div class="swiper-slide"><div class="service-card service-card-padded"><span class="left-border" aria-hidden="true"></span><div class="service-card-heading"><span class="card-icon"><i class="bi bi-bag" data-icon="product" aria-hidden="true"></i></span><h3 class="card-title">Product Photography</h3></div><div><p class="service-description">Eye-catching product images that boost your brand’s visibility.</p></div><a href="#contact-form" class="service-link">Learn More</a></div></div>
+              <div class="swiper-slide"><div class="service-card service-card-padded"><span class="left-border" aria-hidden="true"></span><div class="service-card-heading"><span class="card-icon"><i class="bi bi-person-standing-dress" data-icon="fashion" aria-hidden="true"></i></span><h3 class="card-title">Fashion Shoots</h3></div><div><p class="service-description">Showcase your style with high-end fashion photography. Perfect for brands, models, and influencers.</p></div><a href="#contact-form" class="service-link">Learn More</a></div></div>
+              <div class="swiper-slide"><div class="service-card service-card-padded"><span class="left-border" aria-hidden="true"></span><div class="service-card-heading"><span class="card-icon"><i class="bi bi-bag" data-icon="product" aria-hidden="true"></i></span><h3 class="card-title">Product Photography</h3></div><div><p class="service-description">Eye-catching product images that boost your brand’s visibility.</p></div><a href="#contact-form" class="service-link">Learn More</a></div></div>
+              <div class="swiper-slide"><div class="service-card service-card-padded"><span class="left-border" aria-hidden="true"></span><div class="service-card-heading"><span class="card-icon"><i class="bi bi-person-standing-dress" data-icon="fashion" aria-hidden="true"></i></span><h3 class="card-title">Fashion Shoots</h3></div><div><p class="service-description">Showcase your style with high-end fashion photography. Perfect for brands, models, and influencers.</p></div><a href="#contact-form" class="service-link">Learn More</a></div></div>
+            </div><div class="swiper-pagination"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about-2" data-section="about-2" class="about-secondary-section section-space">
+        <div class="container">
+          <div class="section-header"><h2 class="section-heading section-heading-left">See the World <br>Through My Lens</h2></div>
+          <div class="section-body row about-gallery-layout">
+            <div class="col-lg-6 about-gallery-primary"><div class="position-relative media-frame"><img src="assets/img/about-2-rect-c.webp" alt="" class="bg-image bg-rect-tall" aria-hidden="true"><img src="assets/img/about-2-a.webp" class="foreground-image" alt="Perfume arranged for a product photograph"></div></div>
+            <div class="divider-line d-none d-lg-block" aria-hidden="true"></div>
+            <div class="col-lg-5 right-side">
+              <div class="position-relative media-frame"><img src="assets/img/about-2-rect-b.webp" alt="" class="bg-image bg-rect-square" aria-hidden="true"><img src="assets/img/about-2-b.webp" class="foreground-image gallery-portrait-image" alt="Modern architecture photographed in daylight"></div>
+              <div class="position-relative media-frame"><img src="assets/img/about-2-rect-a.webp" alt="" class="bg-image bg-rect-square gallery-rect-fill" aria-hidden="true"><img src="assets/img/about-2-c.webp" class="foreground-image gallery-portrait-image" alt="Bride wearing traditional jewellery"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="background-line-wrap" aria-hidden="true"><img src="assets/img/design-line-b.svg" alt="" class="background-lines background-lines-tall"></div>
+    </div>
+
+    <div class="bg-design-wrapper">
+      <section id="testimonials" data-section="testimonials" class="testimonials-section section-space">
+        <div class="container">
+          <div class="section-header"><h2 class="section-heading section-heading-left">Loved by Clients, Trusted <br>by Professionals</h2></div>
+          <div class="section-body"><div class="swiper testimonial-swiper"><div class="swiper-wrapper">
+            <div class="swiper-slide"><div class="testimonial-card position-relative"><span class="left-border testimonial-border-upper" aria-hidden="true"></span><p>An incredible experience from start to finish. The attention to detail and quality exceeded expectations through the lens of a true professional.</p><div class="testimonial-client"><span class="testimonial-avatar"><img src="assets/img/testimonial-a.webp" alt="Portrait of Kunal Gupta"></span><span>Kunal Gupta, Rajasthan, India</span></div></div></div>
+            <div class="swiper-slide"><div class="testimonial-card testimonial-card-reverse position-relative"><span class="left-border testimonial-border-middle" aria-hidden="true"></span><p>I was amazed by the level of professionalism and creativity. Every shot was perfectly captured and their images were beyond expectations.</p><div class="testimonial-client"><span class="testimonial-avatar"><img src="assets/img/testimonial-b.webp" alt="Portrait of Anjali Singh"></span><span>Anjali Singh, Kerala, India</span></div></div></div>
+          </div><div class="swiper-pagination"></div></div></div>
+        </div>
+      </section>
+
+      <section id="logo" data-section="logo" class="logo-ribbon-section section-space">
+        <div class="container-fluid"><div class="row"><div class="col-12"><div class="ribbon-container">
+          <div class="ribbon ribbon-top" data-zg-editable="surface"><div class="ribbon-logo"><img src="assets/img/logo-1.webp" alt="Generic partner logo"></div><div class="ribbon-logo"><img src="assets/img/logo-1.webp" alt="Generic partner logo"></div><div class="ribbon-logo"><img src="assets/img/logo-2.webp" alt="Generic partner logo"></div><div class="ribbon-logo"><img src="assets/img/logo-3.webp" alt="Generic partner logo"></div><div class="ribbon-logo"><img src="assets/img/logo-4.webp" alt="Generic partner logo"></div><div class="ribbon-logo"><img src="assets/img/logo-1.webp" alt="Generic partner logo"></div></div>
+          <div class="ribbon ribbon-bottom" data-zg-editable="surface"><div class="ribbon-logo"><img src="assets/img/logo-2.webp" alt="Generic partner logo"></div><div class="ribbon-logo"><img src="assets/img/logo-3.webp" alt="Generic partner logo"></div><div class="ribbon-logo"><img src="assets/img/logo-4.webp" alt="Generic partner logo"></div><div class="ribbon-logo"><img src="assets/img/logo-1.webp" alt="Generic partner logo"></div><div class="ribbon-logo"><img src="assets/img/logo-2.webp" alt="Generic partner logo"></div></div>
+        </div></div></div></div>
+      </section>
+      <div class="background-line-wrap" aria-hidden="true"><img src="assets/img/design-line-c.svg" alt="" class="background-lines background-lines-tall"></div>
+    </div>
+
+    <section id="service-2" data-section="service-2" class="service-secondary-section section-space">
+      <div class="container">
+        <div class="section-header"><h2 class="section-heading section-heading-left">Behind the Lens: Insights <br>&amp; Inspirations</h2></div>
+        <div class="section-body"><div class="swiper service-swiper"><div class="swiper-wrapper">
+          <div class="swiper-slide"><div class="service-card position-relative"><span class="left-border" aria-hidden="true"></span><div class="service-card-container"><div class="service-card-media"><img src="assets/img/service-2-i.webp" alt="Corporate photography session" class="service-card-image service-card-image-a"></div><div class="card-content"><h3 class="card-title">Corporate Visuals</h3><p>Create professional corporate photos that enhance your business brand.</p><a href="#contact-form" class="service-link service-link-light">Learn More</a></div></div></div></div>
+          <div class="swiper-slide"><div class="service-card position-relative"><span class="left-border service-border-upper" aria-hidden="true"></span><div class="service-card-container service-card-reverse"><div class="service-card-media service-card-media-after"><img src="assets/img/service-2-k.webp" alt="Wedding venue prepared for a ceremony" class="service-card-image service-card-image-b"></div><div class="card-content"><h3 class="card-title">Wedding Trends</h3><p>Discover the latest wedding photography styles to make your big day unforgettable.</p><a href="#contact-form" class="service-link service-link-light">Learn More</a></div></div></div></div>
+          <div class="swiper-slide"><div class="service-card position-relative"><span class="left-border" aria-hidden="true"></span><div class="service-card-container"><div class="service-card-media"><img src="assets/img/service-2-j.webp" alt="Fashion portrait with flowing red hair" class="service-card-image service-card-image-b"></div><div class="card-content"><h3 class="card-title">Fashion Poses</h3><p>Master the art of posing for stunning and confident fashion photography.</p><a href="#contact-form" class="service-link service-link-light">Learn More</a></div></div></div></div>
+        </div><div class="swiper-pagination"></div></div></div>
       </div>
     </section>
 
-    <section id="featured" data-section="featured" class="featured-section">
-      <div class="container">
-        <div class="section-header featured-header">
-          <h2>As Featured In</h2>
-        </div>
-        <div class="row featured-row">
-          <div class="col-6 col-md-4 col-lg clonable-card">
-            <div class="featured-logo"><img src="assets/images/featured-logo-1.webp" alt="Partner logo placeholder" width="148" height="60" loading="lazy"></div>
-          </div>
-          <div class="col-6 col-md-4 col-lg clonable-card">
-            <div class="featured-logo"><img src="assets/images/featured-logo-2.webp" alt="Partner logo placeholder" width="133" height="60" loading="lazy"></div>
-          </div>
-          <div class="col-6 col-md-4 col-lg clonable-card">
-            <div class="featured-logo"><img src="assets/images/featured-logo-3.webp" alt="Partner logo placeholder" width="148" height="60" loading="lazy"></div>
-          </div>
-          <div class="col-6 col-md-4 col-lg clonable-card">
-            <div class="featured-logo"><img src="assets/images/featured-logo-4.webp" alt="Partner logo placeholder" width="148" height="60" loading="lazy"></div>
-          </div>
-          <div class="col-6 col-md-4 col-lg clonable-card">
-            <div class="featured-logo"><img src="assets/images/featured-logo-5.webp" alt="Partner logo placeholder" width="111" height="60" loading="lazy"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="reviews" data-section="reviews" class="reviews-section">
-      <div class="container">
-        <div class="row reviews-head">
-          <div class="col-md-8">
-            <div class="section-header">
-              <h2>Latest Reviews</h2>
-            </div>
-          </div>
-          <div class="col-md-4 reviews-head-action">
-            <div class="reviews-actions zg-align-center">
-              <a href="#reviews" class="line-btn" data-btn="reviews">View All</a>
-            </div>
-          </div>
-        </div>
-        <div class="row card-row">
-          <div class="col-md-6 col-lg-4 clonable-card">
-            <div class="post-card">
-              <div class="post-media"><img src="https://images.unsplash.com/photo-1644704265419-96ddaf628e71?auto=format&amp;fit=crop&amp;w=700&amp;h=470&amp;q=80" alt="Plated steak dinner with vegetables and a glass of wine" width="327" height="220" loading="lazy"></div>
-              <div class="post-body">
-                <h3>Grilled Flank Steak with Chimichurri</h3>
-                <p>A smoky, perfectly rested cut with a bright herb sauce that keeps every bite fresh and lively.</p>
-                <a href="#reviews" class="arrow-link">Read More <span class="arrow-link-icon"><i class="bi bi-arrow-right" data-icon="arrow-right" aria-hidden="true"></i></span></a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 clonable-card">
-            <div class="post-card">
-              <div class="post-media"><img src="https://images.unsplash.com/photo-1532635221-7bb24003b3ee?auto=format&amp;fit=crop&amp;w=700&amp;h=470&amp;q=80" alt="Restaurant table with a sauced main course and a glass of wine" width="327" height="220" loading="lazy"></div>
-              <div class="post-body">
-                <h3>Mushroom Penne with Walnut Pesto</h3>
-                <p>Earthy mushrooms, toasted walnuts and a silky pesto make this the comfort plate of the season.</p>
-                <a href="#reviews" class="arrow-link">Read More <span class="arrow-link-icon"><i class="bi bi-arrow-right" data-icon="arrow-right" aria-hidden="true"></i></span></a>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 clonable-card">
-            <div class="post-card">
-              <div class="post-media"><img src="https://images.unsplash.com/photo-1724041305855-704dad7d30b4?auto=format&amp;fit=crop&amp;w=700&amp;h=470&amp;q=80" alt="Plate of pasta with prawns and spinach" width="327" height="220" loading="lazy"></div>
-              <div class="post-body">
-                <h3>Garlic Butter White Wine Shrimp Linguine</h3>
-                <p>Juicy prawns tossed through glossy linguine with garlic butter, lemon and a splash of wine.</p>
-                <a href="#reviews" class="arrow-link">Read More <span class="arrow-link-icon"><i class="bi bi-arrow-right" data-icon="arrow-right" aria-hidden="true"></i></span></a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="restaurants" data-section="restaurants" class="restaurants-section">
-      <div class="container">
-        <div class="section-header restaurants-header">
-          <h2>Best in Class Restaurant</h2>
-          <p>The places I keep returning to: kitchens that cook with heart, serve with care and make every visit feel like an occasion.</p>
-        </div>
-        <div class="row card-row restaurants-row">
-          <div class="col-md-6 col-lg-4 clonable-card">
-            <div class="place-card">
-              <div class="place-media"><img src="https://images.unsplash.com/photo-1682496039928-672bf9f0ee58?auto=format&amp;fit=crop&amp;w=700&amp;h=700&amp;q=80" alt="Steak with vegetables on a white plate" width="327" height="327" loading="lazy"></div>
-              <div class="place-body">
-                <h3>The Ember Grill House</h3>
-                <p>Charcoal-kissed steaks and seasonal sides in a warm, buzzing dining room.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 clonable-card">
-            <div class="place-card">
-              <div class="place-media"><img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?auto=format&amp;fit=crop&amp;w=700&amp;h=700&amp;q=80" alt="Korean bibimbap with kimchi and side dishes on a wooden table" width="327" height="327" loading="lazy"></div>
-              <div class="place-body">
-                <h3>Hanok Korean Kitchen</h3>
-                <p>Sizzling stone-pot bibimbap with a generous spread of house banchan.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 clonable-card">
-            <div class="place-card">
-              <div class="place-media"><img src="https://images.unsplash.com/photo-1613768997044-929e8aaa4539?auto=format&amp;fit=crop&amp;w=700&amp;h=700&amp;q=80" alt="Avocado with a poached egg on a white plate" width="327" height="327" loading="lazy"></div>
-              <div class="place-body">
-                <h3>The Green Ladle Café</h3>
-                <p>Bright, wholesome plates built around fresh produce and slow mornings.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 clonable-card">
-            <div class="place-card">
-              <div class="place-media"><img src="https://images.unsplash.com/photo-1711153419402-336ee48f2138?auto=format&amp;fit=crop&amp;w=700&amp;h=700&amp;q=80" alt="Indian thali with roti, vegetables and buttermilk" width="327" height="327" loading="lazy"></div>
-              <div class="place-body">
-                <h3>Saffron Thali House</h3>
-                <p>A home-style thali that changes daily, served with endless refills.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 clonable-card">
-            <div class="place-card">
-              <div class="place-media"><img src="https://images.unsplash.com/photo-1651378527289-36b9e2b8be58?auto=format&amp;fit=crop&amp;w=700&amp;h=700&amp;q=80" alt="Slice of chocolate cake on a plate" width="327" height="327" loading="lazy"></div>
-              <div class="place-body">
-                <h3>Cocoa &amp; Crumb Bakery</h3>
-                <p>Layer cakes, flaky pastries and coffee worth crossing the city for.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-md-6 col-lg-4 clonable-card">
-            <div class="place-card">
-              <div class="place-media"><img src="https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&amp;fit=crop&amp;w=700&amp;h=700&amp;q=80" alt="Glass of red wine overlooking a vineyard valley" width="327" height="327" loading="lazy"></div>
-              <div class="place-body">
-                <h3>Valley Vines Winery</h3>
-                <p>Sunset tastings on the terrace, paired with small plates from the estate kitchen.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="newsletter" data-section="newsletter" class="newsletter-section">
-      <div class="container">
-        <div class="newsletter-box" data-zg-editable="surface">
-          <div class="row newsletter-row">
-            <div class="col-lg-6 newsletter-media-col">
-              <div class="newsletter-media">
-                <img src="https://images.unsplash.com/photo-1660252696860-b3642d63b5d1?auto=format&amp;fit=crop&amp;w=900&amp;h=730&amp;q=80" alt="Woman smiling with a glass of wine at a restaurant" width="440" height="357" loading="lazy">
-              </div>
-            </div>
-            <div class="col-lg-6 newsletter-content-col">
-              <div class="section-header newsletter-header">
-                <h2>Join Mailing List</h2>
-                <p>Sign up and get all the latest, ad-free reviews, recipes and news sent to your inbox.</p>
-              </div>
-              <form class="newsletter-form" action="https://api.zigrow.com/api/forms/submit" method="post" data-zigrow-form>
-                <input type="hidden" name="domain" value="">
-                <input type="hidden" name="form_key" value="newsletter">
-                <input type="hidden" name="page_url" value="">
-                <input type="hidden" name="_company" value="">
-                <div form-question-zigrow>
-                  <label for="newsletter-email">Email address</label>
-                  <input type="email" id="newsletter-email" name="email" placeholder="Email address" autocomplete="email" required maxlength="254" title="Please enter a valid email address.">
-                </div>
-                <button type="submit">Subscribe</button>
+    <div class="bg-design-wrapper">
+      <section id="contact-form" data-section="contact-form" class="contact-section section-space">
+        <div class="container">
+          <div class="section-header contact-section-header"><h2 class="section-heading section-heading-right">Block Your Shoot <br>Today!</h2></div>
+          <div class="section-body row contact-layout">
+            <div class="col-md-5 contact-media-column"><div class="position-relative media-frame"><img src="assets/img/contact-form-rect.webp" alt="" class="bg-image bg-rect-tall" aria-hidden="true"><img src="assets/img/contact-form.webp" class="foreground-image contact-main-image" alt="Photographer holding a camera"></div></div>
+            <div class="col-md-1 d-none d-md-flex contact-divider-column"><div class="orange-divider" aria-hidden="true"></div></div>
+            <div class="col-md-6 contact-form-column"><div class="form-wrapper">
+              <form action="https://api.zigrow.com/api/forms/submit" method="post" data-zigrow-form class="contact-form-ui">
+                <input type="hidden" name="domain" value=""><input type="hidden" name="form_key" value="booking"><input type="hidden" name="page_url" value=""><input type="hidden" name="_company" value="">
+                <div form-question-zigrow><label for="firstName">First Name</label><input type="text" id="firstName" name="first_name" placeholder="Kunal" required></div>
+                <div form-question-zigrow><label for="lastName">Last Name</label><input type="text" id="lastName" name="last_name" placeholder="Gupta" required></div>
+                <div form-question-zigrow><label for="email">Email</label><input type="email" id="email" name="email" placeholder="kunal@example.com" required maxlength="254"></div>
+                <div form-question-zigrow><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" inputmode="tel" pattern="^\+?[0-9\s\-]{7,15}$" title="Please enter a valid phone number." placeholder="+91 XXXXXXXXXX" required></div>
+                <div form-question-zigrow><label for="message">Message</label><textarea id="message" name="message" rows="3" placeholder="Hi Kunal, I'm interested in booking a..."></textarea></div>
+                <button type="submit" class="primary-btn form-submit">Submit</button>
               </form>
-            </div>
+            </div></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="videos" data-section="videos" class="videos-section">
-      <div class="container">
-        <div class="section-header videos-header">
-          <h2>Latest Videos</h2>
-        </div>
-        <div class="row videos-row">
-          <div class="col-lg-6 video-main-col">
-            <div class="video-main">
-              <a href="https://www.youtube.com/" class="video-thumb" target="_blank" rel="noopener noreferrer" aria-label="Play video: Riya Malhotra visits The Copper Pot">
-                <img src="https://images.unsplash.com/photo-1582169476285-33a3e0c29b67?auto=format&amp;fit=crop&amp;w=1000&amp;h=640&amp;q=80" alt="Avocado toast on a dark plate" width="490" height="313" loading="lazy">
-                <span class="play-icon"><i class="bi bi-play-fill" data-icon="play" aria-hidden="true"></i></span>
-              </a>
-              <h3>Riya Malhotra visits The Copper Pot | Uncovered Mumbai</h3>
-              <p>A long lunch at one of Mumbai’s most talked-about new kitchens: the dishes worth ordering, the ones to skip and the dessert I am still thinking about.</p>
-            </div>
-          </div>
-          <div class="col-lg-6 video-list-col">
-            <div class="row video-list">
-              <div class="col-12 clonable-card">
-                <div class="video-item">
-                  <div class="video-item-media"><img src="https://images.unsplash.com/photo-1726677730666-fdc08a8da464?auto=format&amp;fit=crop&amp;w=300&amp;h=200&amp;q=80" alt="Steak covered in sauce on a white plate" width="128" height="85" loading="lazy"></div>
-                  <div class="video-item-body">
-                    <h3>Family Dinner – A slow Sunday feast at a steakhouse</h3>
-                    <p>12 min · Restaurant review</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-12 clonable-card">
-                <div class="video-item">
-                  <div class="video-item-media"><img src="https://images.unsplash.com/photo-1661366394743-fe30fe478ef7?auto=format&amp;fit=crop&amp;w=300&amp;h=200&amp;q=80" alt="Table full of Korean dishes" width="128" height="85" loading="lazy"></div>
-                  <div class="video-item-body">
-                    <h3>Eating my way through a Korean tasting menu</h3>
-                    <p>18 min · Food tour</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-12 clonable-card">
-                <div class="video-item">
-                  <div class="video-item-media"><img src="https://images.unsplash.com/photo-1738681336104-608b4e7dc3b0?auto=format&amp;fit=crop&amp;w=300&amp;h=200&amp;q=80" alt="Golden gyoza dumplings on a black plate" width="128" height="85" loading="lazy"></div>
-                  <div class="video-item-body">
-                    <h3>Ranking the city’s best dumplings, from momos to gyoza</h3>
-                    <p>15 min · Street food</p>
-                  </div>
-                </div>
-              </div>
-              <div class="col-12 clonable-card">
-                <div class="video-item">
-                  <div class="video-item-media"><img src="https://images.unsplash.com/photo-1601170763446-6c20259705de?auto=format&amp;fit=crop&amp;w=300&amp;h=200&amp;q=80" alt="Salad with poached eggs on a white plate" width="128" height="85" loading="lazy"></div>
-                  <div class="video-item-body">
-                    <h3>Brunch spots that are worth the queue</h3>
-                    <p>10 min · Café guide</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="videos-actions zg-align-center">
-              <a href="https://www.youtube.com/" class="line-btn line-btn-block" data-btn="videos" target="_blank" rel="noopener noreferrer">View All Videos</a>
-            </div>
+      <section id="faq" data-section="faq" class="faq-section section-space">
+        <div class="container">
+          <div class="section-header"><h2 class="section-heading section-heading-left">Frequently Asked <br>Questions</h2></div>
+          <div class="section-body row g-lg-4 g-0">
+            <div class="col-lg-6 faq-column"><div class="accordion accordion-flush" id="faqLeft">
+              <div class="accordion-item faq-card"><h3 class="accordion-header" id="flush-headingOne"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">How do I book a photoshoot?<i class="bi bi-chevron-down" data-icon="faq-toggle" aria-hidden="true"></i></button></h3><div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqLeft" aria-labelledby="flush-headingOne"><div class="accordion-body"><span>Booking a photoshoot is simple! Click the “Book a Photoshoot” button on the contact page, or reach out via WhatsApp, call, or email.</span></div></div></div>
+              <div class="accordion-item faq-card"><h3 class="accordion-header" id="flush-headingTwo"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">What photography do you specialize in?<i class="bi bi-chevron-down" data-icon="faq-toggle" aria-hidden="true"></i></button></h3><div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqLeft" aria-labelledby="flush-headingTwo"><div class="accordion-body"><span>I specialize in weddings, corporate, lifestyle, and editorial photography.</span></div></div></div>
+              <div class="accordion-item faq-card"><h3 class="accordion-header" id="flush-headingThree"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Do you offer destination shoots?<i class="bi bi-chevron-down" data-icon="faq-toggle" aria-hidden="true"></i></button></h3><div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqLeft" aria-labelledby="flush-headingThree"><div class="accordion-body"><span>Yes, I travel for destination shoots — get in touch to discuss your vision.</span></div></div></div>
+              <div class="accordion-item faq-card"><h3 class="accordion-header" id="flush-headingFour"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">When will I get my photos?<i class="bi bi-chevron-down" data-icon="faq-toggle" aria-hidden="true"></i></button></h3><div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqLeft" aria-labelledby="flush-headingFour"><div class="accordion-body"><span>Typically, within 7–10 business days depending on the shoot.</span></div></div></div>
+            </div></div>
+            <div class="col-lg-6 faq-column"><div class="accordion accordion-flush" id="faqRight">
+              <div class="accordion-item faq-card"><h3 class="accordion-header" id="flush-headingFive"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">Do you provide raw images?<i class="bi bi-chevron-down" data-icon="faq-toggle" aria-hidden="true"></i></button></h3><div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqRight" aria-labelledby="flush-headingFive"><div class="accordion-body"><span>I usually deliver only the final edited images unless raw files are specifically requested.</span></div></div></div>
+              <div class="accordion-item faq-card"><h3 class="accordion-header" id="flush-headingSix"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false" aria-controls="faq6">What are your prices and packages?<i class="bi bi-chevron-down" data-icon="faq-toggle" aria-hidden="true"></i></button></h3><div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqRight" aria-labelledby="flush-headingSix"><div class="accordion-body"><span>I offer various packages based on shoot type. Please check the Pricing &amp; Services section or contact me for a custom quote.</span></div></div></div>
+              <div class="accordion-item faq-card"><h3 class="accordion-header" id="flush-headingSeven"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false" aria-controls="faq7">Is a deposit required?<i class="bi bi-chevron-down" data-icon="faq-toggle" aria-hidden="true"></i></button></h3><div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faqRight" aria-labelledby="flush-headingSeven"><div class="accordion-body"><span>Yes, a small deposit is required to confirm your booking.</span></div></div></div>
+              <div class="accordion-item faq-card"><h3 class="accordion-header" id="flush-headingEight"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq8" aria-expanded="false" aria-controls="faq8">How can I contact you quickly?<i class="bi bi-chevron-down" data-icon="faq-toggle" aria-hidden="true"></i></button></h3><div id="faq8" class="accordion-collapse collapse" data-bs-parent="#faqRight" aria-labelledby="flush-headingEight"><div class="accordion-body"><span>You can WhatsApp me, email, or use the contact form for a quick reply.</span></div></div></div>
+            </div></div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="invite" data-section="invite" class="invite-section">
-      <div class="container">
-        <div class="section-header invite-header">
-          <h2>Invite me to your restaurant.<br>Get exposure to millions of food lovers.</h2>
-          <p>Planning a launch, a new menu or a chef’s table? Let’s create an honest, beautifully filmed review your guests will love.</p>
-        </div>
-        <div class="invite-actions zg-align-center">
-          <a href="mailto:yourname@domainname.com" class="line-btn line-btn-solid-light" data-btn="invite">Let's Talk</a>
-        </div>
-      </div>
-    </section>
+      </section>
+      <div class="background-line-wrap" aria-hidden="true"><img src="assets/img/design-line-d.svg" alt="" class="background-lines background-lines-tall"></div>
+    </div>
   </main>
 
-  <footer id="footer" data-section="footer" class="site-footer">
+  <footer id="footer" data-section="footer" class="site-footer section-space">
     <div class="container">
-      <div class="row footer-row">
-        <div class="col-md-6 col-lg-4">
-          <a href="#hero" class="brand-logo footer-brand-logo" data-logo="footer">RM</a>
-          <p class="footer-about">Riya Malhotra writes about food, restaurants and the people behind them.</p>
-        </div>
-        <div class="col-md-6 col-lg-4">
-          <h2 class="footer-title">Contact</h2>
-          <ul class="footer-contact">
-            <li>E-123, ABC Plaza, XYZ Street, New Delhi - 110077</li>
-            <li><a href="tel:+919123456789">+91-9123456789</a></li>
-            <li><a href="mailto:yourname@domainname.com">yourname@domainname.com</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-4">
-          <h2 class="footer-title">Follow</h2>
-          <ul class="footer-social">
-            <li><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="bi bi-youtube" data-icon="youtube"></i></a></li>
-            <li><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram" data-icon="instagram"></i></a></li>
-            <li><a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook" data-icon="facebook"></i></a></li>
-          </ul>
-        </div>
+      <div class="row gy-4 footer-main">
+        <div class="col-lg-7"><h2 class="footer-title">Stay Connected &amp; Inspired</h2><p class="footer-intro">Follow my journey on social media and subscribe for the latest updates in visual storytelling.</p></div>
+        <div class="col-lg-5"><div class="row">
+          <div class="col-md-6 footer-contact-column"><p class="footer-contact-line"><span class="footer-contact-icon"><i class="fas fa-map-marker-alt" data-icon="location" aria-hidden="true"></i></span>Delhi, India</p><p class="footer-contact-line"><span class="footer-contact-icon"><i class="fas fa-phone" data-icon="phone" aria-hidden="true"></i></span>+91 123456789</p></div>
+          <div class="col-md-6 footer-fax-column"><p class="footer-contact-line"><span class="footer-contact-icon"><i class="fas fa-fax" data-icon="fax" aria-hidden="true"></i></span>+91 1234567890</p></div>
+          <div class="col-12"><ul class="footer-social-list"><li><a href="#" class="footer-social-link" aria-label="Facebook"><i class="fab fa-facebook-f" data-icon="facebook" aria-hidden="true"></i></a></li><li><a href="#" class="footer-social-link" aria-label="Twitter"><i class="fab fa-twitter" data-icon="twitter" aria-hidden="true"></i></a></li><li><a href="#" class="footer-social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in" data-icon="linkedin" aria-hidden="true"></i></a></li><li><a href="#" class="footer-social-link" aria-label="YouTube"><i class="fab fa-youtube" data-icon="youtube" aria-hidden="true"></i></a></li><li><a href="#" class="footer-social-link" aria-label="Instagram"><i class="fab fa-instagram" data-icon="instagram" aria-hidden="true"></i></a></li></ul></div>
+        </div></div>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <div class="container">
-        <div class="row footer-bottom-row">
-          <div class="col-md-6">
-            <p class="footer-copy">Copyright © 2026 Riya Malhotra</p>
-          </div>
-          <div class="col-md-6 footer-powered-col">
-            <div class="powered-by-zigrow-row">
-              <a class="powered-by-zigrow" href="https://zigrow.com" target="_blank" rel="nofollow sponsored noopener noreferrer">Powered by Zigrow</a>
-            </div>
-          </div>
-        </div>
-      </div>
+      <hr class="footer-divider">
+      <div class="row footer-bottom"><div class="col-md-8"><ul class="footer-links"><li><a href="#hero">Home</a></li><li><a href="#about-2">Portfolio</a></li><li><a href="#about-1">About</a></li><li><a href="#service-1">Services &amp; Pricing</a></li><li><a href="#service-2">Blog</a></li><li><a href="#faq">FAQs</a></li></ul></div><div class="col-md-4 footer-copyright"><span>© 2025 [Your Photography Brand Name]</span></div></div>
+      <div class="row powered-by-zigrow-row"><div class="col-12"><a href="https://zigrow.com" target="_blank" rel="nofollow sponsored noopener noreferrer">Powered by Zigrow</a></div></div>
     </div>
   </footer>
 
-  <button type="button" class="back-to-top" aria-label="Back to top" title="Go to top"><i class="bi bi-arrow-up" data-icon="arrow-up" aria-hidden="true"></i></button>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="js/script.js" defer></script>
-  <script>
-  (function () {
-    const forms = Array.from(document.querySelectorAll('form[data-zigrow-form]'));
-    if (!forms.length) return;
-
-    function serializeForm(form) {
-      const fd = new FormData(form);
-      const raw = {};
-      for (const [name, value] of fd.entries()) {
-        const existing = raw[name];
-        if (existing === undefined) raw[name] = value;
-        else if (Array.isArray(existing)) existing.push(value === '' ? true : value);
-        else raw[name] = [existing, value === '' ? true : value];
-      }
-      return raw;
-    }
-
-    function pickPrimaryValue(raw) {
-      if (raw.email && String(raw.email).trim()) return String(raw.email).trim();
-      if (raw.phone && String(raw.phone).trim()) return String(raw.phone).trim();
-      const nameCombo = [raw.first_name, raw.last_name].filter(Boolean).join(' ').trim();
-      if (raw.name && String(raw.name).trim()) return String(raw.name).trim();
-      if (nameCombo) return nameCombo;
-      if (raw.message && String(raw.message).trim()) return String(raw.message).trim();
-      return '';
-    }
-
-    forms.forEach((form) => {
-      const domainInput = form.querySelector('input[name="domain"]');
-      const pageUrlInput = form.querySelector('input[name="page_url"]');
-      if (domainInput) domainInput.value = location.host;
-      if (pageUrlInput) pageUrlInput.value = location.href;
-
-      let message = form.querySelector('.form-submit-message');
-      if (!message) {
-        message = document.createElement('div');
-        message.className = 'form-submit-message';
-        message.setAttribute('role', 'status');
-        message.setAttribute('aria-live', 'polite');
-        form.appendChild(message);
-      }
-
-      form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        const submitButton = form.querySelector(':scope > [type="submit"]');
-        if (submitButton) {
-          submitButton.disabled = true;
-          submitButton.dataset.oldText = submitButton.textContent || '';
-          submitButton.textContent = 'Submitting...';
-        }
-        message.textContent = '';
-        message.removeAttribute('data-status');
-
-        try {
-          const raw = serializeForm(form);
-          const body = new URLSearchParams();
-          body.set('domain', form.querySelector('input[name="domain"]')?.value || location.host);
-          body.set('form_key', form.querySelector('input[name="form_key"]')?.value || 'contact');
-          body.set('page_url', form.querySelector('input[name="page_url"]')?.value || location.href);
-          body.set('payload', JSON.stringify(raw));
-          const primary = pickPrimaryValue(raw);
-          if (primary) body.set('value', primary);
-          if (raw._company) body.set('_company', raw._company);
-
-          const response = await fetch(form.action, {
-            method: 'POST',
-            headers: { Accept: 'application/json' },
-            body
-          });
-          const result = await response.json().catch(() => ({}));
-          if (response.ok && (result.ok ?? true)) {
-            form.reset();
-            message.textContent = 'Thanks! Your request has been submitted.';
-            message.dataset.status = 'success';
-          } else {
-            message.textContent = result.message || `Failed (HTTP ${response.status})`;
-            message.dataset.status = 'error';
-          }
-        } catch (error) {
-          console.error(error);
-          message.textContent = 'Something went wrong. Please try again.';
-          message.dataset.status = 'error';
-        } finally {
-          if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.textContent = submitButton.dataset.oldText || 'Send';
-          }
-        }
-      });
-    });
-  })();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js"
+    integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
