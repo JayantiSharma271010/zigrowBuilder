@@ -4532,6 +4532,10 @@ if (labelEl) {
     let self = Vvveb.Builder;
 
     let highlightMove = function (event) {
+      if (self.isResize && self.resizeImageMove) {
+  self.resizeImageMove(event);
+  return;
+}
       const currentSection = event.target.closest("section, footer") || hoveredSection || document.querySelector("iframe").contentDocument.querySelector("section");
 
       const currentForm = event.target.closest("form");
@@ -5096,8 +5100,8 @@ if (!self.isDragging && !self.isResize) {
         }
       }
 
-      // now clear the resize flag and continue with the rest of the existing logic
-      self.isResize = false;
+   self.isResize = false;
+self.resizeImageMove = null;
 
       document
         .querySelectorAll("#section-actions, #highlight-name")
@@ -5173,7 +5177,8 @@ if (!self.isDragging && !self.isResize) {
       }
     };
 
-    self.frameBody.addEventListener("mouseup", highlightUp);
+  self.frameBody.addEventListener("mouseup", highlightUp);
+self.finishResize = highlightUp;
 
     let highlightDbClick = function (event) {
       if (Vvveb.Builder.isPreview == false) {
@@ -5400,8 +5405,13 @@ self.loadNodeComponent(selectionTarget);
       startY = event.clientY;
     });
 
-    document.addEventListener("mousemove", function (event) {
-      if (!isMouseDown) return;
+  document.addEventListener("mousemove", function (event) {
+  if (self.isResize && self.resizeImageMove) {
+    self.resizeImageMove(event);
+    return;
+  }
+
+  if (!isMouseDown) return;
 
       // calculate how far the mouse has moved
       const dx = event.clientX - startX;
@@ -5476,38 +5486,278 @@ self.loadNodeComponent(selectionTarget);
     //   }
     // };
 
-    let resizeDown = function (event) {
-      if (event.button !== 0) return;
+   
+let resizeDown = function (event) {
+  if (event.button !== 0 || !self.selectedEl) return;
 
-      event.preventDefault();
+  event.preventDefault();
 
-      isResizeMouseDown = true; // physical latch
-      self.isResize = true; // logical resize mode
+  isResizeMouseDown = true;
+  self.isResize = true;
+  self.resizeImageMove = null;
 
-      document
-        .querySelectorAll(
-          "#section-actions, #highlight-name, #highlight-box,#section-edit-options"
-        )
-        .forEach((el) => (el.style.display = "none"));
+  document
+    .querySelectorAll(
+      "#section-actions, #highlight-name, #highlight-box,#section-edit-options"
+    )
+    .forEach((el) => (el.style.display = "none"));
 
-      // store undo snapshot
-      self.resizeOldStyle = self.selectedEl.getAttribute("style") || "";
-      self.resizeOldWidthAttr = self.selectedEl.getAttribute("width");
-      self.resizeOldHeightAttr = self.selectedEl.getAttribute("height");
+  const node = self.selectedEl;
 
-      self.initialSize = {
-        width: self.selectedEl.offsetWidth,
-        height: self.selectedEl.offsetHeight,
-      };
+  // Store undo snapshot
+  self.resizeOldStyle = node.getAttribute("style") || "";
+  self.resizeOldWidthAttr = node.getAttribute("width");
+  self.resizeOldHeightAttr = node.getAttribute("height");
 
-      self.initialPosition = false;
-      self.resizeHandler = this.className;
-    };
+  self.initialSize = {
+    width: node.offsetWidth,
+    height: node.offsetHeight,
+  };
 
-    document.addEventListener("mouseup", () => {
-      isResizeMouseDown = false;
-      self.isResize = false;
-    });
+  self.initialPosition = false;
+  self.resizeHandler = this.className;
+
+  // Keep the existing resize functionality for other components
+  if (node.tagName !== "IMG" || self.resizeMode !== "css") {
+    return;
+  }
+
+  const view = node.ownerDocument.defaultView;
+  const style = view.getComputedStyle(node);
+
+  if (!["static", "relative"].includes(style.position)) {
+    return;
+  }
+
+  let parent = node.parentElement;
+
+  // Ignore inline wrappers such as image links
+  while (
+    parent &&
+    ["inline", "contents"].includes(
+      view.getComputedStyle(parent).display
+    )
+  ) {
+    parent = parent.parentElement;
+  }
+
+  if (!parent) return;
+
+  const rect = node.getBoundingClientRect();
+  const parentRect = parent.getBoundingClientRect();
+  const parentStyle = view.getComputedStyle(parent);
+
+  // Calculate the available container area
+  const bounds = {
+    left:
+      parentRect.left +
+      parent.clientLeft +
+      (parseFloat(parentStyle.paddingLeft) || 0),
+
+    right:
+      parentRect.left +
+      parent.clientLeft +
+      parent.clientWidth -
+      (parseFloat(parentStyle.paddingRight) || 0),
+
+    top:
+      parentRect.top +
+      parent.clientTop +
+      (parseFloat(parentStyle.paddingTop) || 0),
+
+    bottom:
+      parentRect.top +
+      parent.clientTop +
+      parent.clientHeight -
+      (parseFloat(parentStyle.paddingBottom) || 0),
+  };
+
+  const margins = {
+    left: parseFloat(style.marginLeft) || 0,
+    right: parseFloat(style.marginRight) || 0,
+    top: parseFloat(style.marginTop) || 0,
+    bottom: parseFloat(style.marginBottom) || 0,
+  };
+
+  const boxWidth =
+    style.boxSizing === "border-box"
+      ? 0
+      : node.offsetWidth - node.clientWidth +
+        (parseFloat(style.paddingLeft) || 0) +
+        (parseFloat(style.paddingRight) || 0);
+
+  const boxHeight =
+    style.boxSizing === "border-box"
+      ? 0
+      : node.offsetHeight - node.clientHeight +
+        (parseFloat(style.paddingTop) || 0) +
+        (parseFloat(style.paddingBottom) || 0);
+
+  const handler = self.resizeHandler;
+
+  const fromLeft = handler.includes("left");
+  const fromRight = handler.includes("right");
+  const fromTop = handler.includes("top");
+  const fromBottom = handler.includes("bottom");
+
+  const frameRect = self.iframe.getBoundingClientRect();
+
+  const scaleX =
+    frameRect.width / self.iframe.offsetWidth || 1;
+
+  const scaleY =
+    frameRect.height / self.iframe.offsetHeight || 1;
+
+  const startX = (event.clientX - frameRect.left) / scaleX;
+  const startY = (event.clientY - frameRect.top) / scaleY;
+
+  self.resizeImageMove = function (event) {
+    const currentFrameRect =
+      self.iframe.getBoundingClientRect();
+
+    const inFrame =
+      event.target.ownerDocument === node.ownerDocument;
+
+    const x = inFrame
+      ? event.clientX
+      : (event.clientX - currentFrameRect.left) / scaleX;
+
+    const y = inFrame
+      ? event.clientY
+      : (event.clientY - currentFrameRect.top) / scaleY;
+
+    const deltaX = x - startX;
+    const deltaY = y - startY;
+
+    let width = rect.width;
+    let height = rect.height;
+
+    // Horizontal resizing
+    if (fromLeft || fromRight) {
+      const maxWidth = Math.max(
+        0,
+        fromLeft
+          ? rect.right - bounds.left
+          : bounds.right - rect.left
+      );
+
+      width = fromLeft
+        ? rect.width - deltaX
+        : rect.width + deltaX;
+
+      width = Math.max(
+        Math.min(20, maxWidth),
+        Math.min(width, maxWidth)
+      );
+    }
+
+    // Vertical resizing
+    if (fromTop || fromBottom) {
+      const maxHeight = Math.max(
+        0,
+        fromTop
+          ? rect.bottom - bounds.top
+          : bounds.bottom - rect.top
+      );
+
+      height = fromTop
+        ? rect.height - deltaY
+        : rect.height + deltaY;
+
+      height = Math.max(
+        Math.min(20, maxHeight),
+        Math.min(height, maxHeight)
+      );
+    }
+
+    node.style.width =
+      Math.max(0, width - boxWidth) + "px";
+
+    node.style.height =
+      Math.max(0, height - boxHeight) + "px";
+
+    // Preserve the opposite edge during resizing
+    if (fromLeft || fromRight) {
+      const difference = rect.width - width;
+
+      node.style.marginLeft =
+        margins.left + (fromLeft ? difference : 0) + "px";
+
+      node.style.marginRight =
+        margins.right + (fromRight ? difference : 0) + "px";
+    }
+
+    if (fromTop || fromBottom) {
+      const difference = rect.height - height;
+
+      node.style.marginTop =
+        margins.top + (fromTop ? difference : 0) + "px";
+
+      node.style.marginBottom =
+        margins.bottom + (fromBottom ? difference : 0) + "px";
+    }
+
+    // Correct margins if existing CSS limits the rendered size
+    const renderedRect = node.getBoundingClientRect();
+
+    if (fromLeft || fromRight) {
+      const difference = rect.width - renderedRect.width;
+
+      node.style.marginLeft =
+        margins.left + (fromLeft ? difference : 0) + "px";
+
+      node.style.marginRight =
+        margins.right + (fromRight ? difference : 0) + "px";
+    }
+
+    if (fromTop || fromBottom) {
+      const difference = rect.height - renderedRect.height;
+
+      node.style.marginTop =
+        margins.top + (fromTop ? difference : 0) + "px";
+
+      node.style.marginBottom =
+        margins.bottom + (fromBottom ? difference : 0) + "px";
+    }
+
+    // Restore the original style if no resize was made
+    if (
+      Math.abs(width - rect.width) < 0.5 &&
+      Math.abs(height - rect.height) < 0.5
+    ) {
+      if (self.resizeOldStyle) {
+        node.setAttribute("style", self.resizeOldStyle);
+      } else {
+        node.removeAttribute("style");
+      }
+    }
+
+    // Update selection box using actual rendered dimensions
+    const pos = offset(node);
+    const SelectBox = document.getElementById("select-box");
+
+    SelectBox.style.top =
+      pos.top - (self.frameDoc.scrollTop ?? 0) + "px";
+
+    SelectBox.style.left =
+      pos.left - (self.frameDoc.scrollLeft ?? 0) + "px";
+
+    SelectBox.style.width = node.offsetWidth + "px";
+    SelectBox.style.height = node.offsetHeight + "px";
+    SelectBox.style.display = "block";
+  };
+};
+
+
+  document.addEventListener("mouseup", (event) => {
+  if (self.isResize && self.resizeImageMove) {
+    self.finishResize?.(event);
+  }
+
+  isResizeMouseDown = false;
+  self.isResize = false;
+  self.resizeImageMove = null;
+});
 
     document
       .querySelectorAll(".resize > div")
