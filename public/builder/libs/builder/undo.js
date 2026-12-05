@@ -50,42 +50,51 @@ MutationRecord.oldValue 			String 		The return value depends on the MutationReco
                         For childList, it is null.
 */
 
-function refreshSwiperUI(element) {
+
+function refreshSwiperUI(element, mutation, undo) {
+  const swiperContainer = element?.closest?.(".swiper");
+
+  if (!swiperContainer || !swiperContainer.swiper) return;
+
+  const swiper = swiperContainer.swiper;
+
+  reindexSwiper(swiperContainer);
+  updateAddSlideBtnState(swiperContainer);
+
+  // Restore position for Add Slide Undo/Redo
   if (
-    !element ||
-    typeof element.closest !== "function"
+    element.matches(".swiper-wrapper") &&
+    !swiper.params.loop &&
+    Number.isInteger(mutation?.swiperActiveIndexBefore)
   ) {
+const index = undo
+  ? mutation.swiperActiveIndexBefore
+  : (
+      mutation.swiperActiveIndexAfter ??
+      swiper.slides.length - 1
+    );
+
+    const targetIndex = Math.max(
+      0,
+      Math.min(index, swiper.slides.length - 1)
+    );
+
+   swiper.slideTo(targetIndex, 0, false);
+swiper.pagination?.render();
+swiper.pagination?.update();
+
     return;
   }
 
-  /*
-   * Add/Delete/Undo/Redo must all use the same
-   * Swiper refresh process.
-   */
-  if (
-    typeof refreshSwiperIfRequired === "function"
-  ) {
-    refreshSwiperIfRequired(element);
-    return;
-  }
+  // Existing behavior for other mutations
+  swiper.update();
 
-  /*
-   * Safe fallback only if the builder refresh
-   * function is unavailable.
-   */
-  const swiperContainer =
-    element.classList?.contains("swiper")
-      ? element
-      : element.closest(".swiper");
-
-  if (
-    swiperContainer &&
-    swiperContainer.swiper &&
-    !swiperContainer.swiper.destroyed
-  ) {
-    swiperContainer.swiper.update();
+  if (swiper.pagination) {
+    swiper.pagination.render();
+    swiper.pagination.update();
   }
 }
+
 
 Vvveb.Undo = {
   mutations: [],
@@ -205,65 +214,21 @@ Vvveb.Undo = {
           ? mutation.removedNodeRecords
           : mutation.addedNodeRecords;
 
-      if (addedNodes)
-  for (const node of nodesBeingAdded) {
+        if (addedNodes)
+          for (const node of nodesBeingAdded) {
+            const record =
+              nodeRecords && nodeRecords.find((item) => item.node === node);
+            const insertPoint = this.getChildListInsertPoint(
+              mutation,
+              node,
+              nodesBeingAdded,
+              record
+            );
 
-    /*
-     * Swiper slides use their saved logical slide index.
-     *
-     * This avoids relying on previousSibling / nextSibling,
-     * because Swiper can change slide DOM/runtime order.
-     */
-    if (
-      mutation.isSwiperSlideMutation &&
-      Number.isInteger(mutation.swiperSlideIndex) &&
-      mutation.target &&
-      mutation.target.classList?.contains("swiper-wrapper") &&
-      node.classList?.contains("swiper-slide")
-    ) {
-      const currentSlides = Array.from(
-        mutation.target.children
-      ).filter(
-        (el) =>
-          el.classList.contains("swiper-slide") &&
-          !el.classList.contains("swiper-slide-duplicate") &&
-          !el.hasAttribute("data-vvveb-helpers")
-      );
-
-      const referenceSlide =
-        currentSlides[mutation.swiperSlideIndex] || null;
-
-      mutation.target.insertBefore(
-        node,
-        referenceSlide
-      );
-
-      continue;
-    }
-
-    /*
-     * All non-Swiper builder elements keep using
-     * the existing generic Undo system.
-     */
-    const record =
-      nodeRecords &&
-      nodeRecords.find((item) => item.node === node);
-
-    const insertPoint =
-      this.getChildListInsertPoint(
-        mutation,
-        node,
-        nodesBeingAdded,
-        record
-      );
-
-    if (insertPoint) {
-      insertPoint.parent.insertBefore(
-        node,
-        insertPoint.referenceNode
-      );
-    }
-  }
+            if (insertPoint) {
+              insertPoint.parent.insertBefore(node, insertPoint.referenceNode);
+            }
+          }
 
         if (removedNodes)
           for (const node of Array.from(removedNodes)) {
@@ -271,7 +236,7 @@ Vvveb.Undo = {
               node.parentNode.removeChild(node);
             }
           }
-        refreshSwiperUI(mutation.target);
+      refreshSwiperUI(mutation.target, mutation, undo);
         break;
 
       case "move":

@@ -3011,7 +3011,9 @@ if (self.frameBody && !self.frameBody.__zigrowClosePanelsOnIframeClick) {
 
     mountMediaIframeOverlays(self.frameDoc);
     applyIframeEditModeState(self.frameDoc, true);
-    window.__zigrowBuilderEditMode = true;
+window.__zigrowBuilderEditMode = true;
+
+syncSwiperMode(self.frameDoc, true);
 
     observeMediaIframeOverlays(self.frameDoc);
 
@@ -3370,8 +3372,15 @@ if (self.frameBody && !self.frameBody.__zigrowClosePanelsOnIframeClick) {
               !el.hasAttribute("data-vvveb-helpers")
           );
 
-          if (slides.length > 0 && slides.length < 10) {
-            const lastSlide = slides[slides.length - 1];
+        if (slides.length > 0 && slides.length < 10) {
+  const swiper = swiperContainer.swiper;
+
+  const swiperActiveIndexBefore =
+    swiper && !swiper.params.loop
+      ? swiper.activeIndex
+      : null;
+
+  const lastSlide = slides[slides.length - 1];
             const clone = lastSlide.cloneNode(true);
             const newTotal = slides.length + 1;
 
@@ -3394,11 +3403,12 @@ if (self.frameBody && !self.frameBody.__zigrowClosePanelsOnIframeClick) {
             wrapper.appendChild(clone);
 
             if (Vvveb.Undo) {
-              Vvveb.Undo.addMutation({
-                type: "childList",
-                target: wrapper,
-                addedNodes: [clone],
-              });
+            Vvveb.Undo.addMutation({
+  type: "childList",
+  target: wrapper,
+  addedNodes: [clone],
+  swiperActiveIndexBefore: swiperActiveIndexBefore,
+});
             }
 
             // 🔹 FORCE PAGINATION UPDATE
@@ -3407,7 +3417,11 @@ if (self.frameBody && !self.frameBody.__zigrowClosePanelsOnIframeClick) {
               swiperContainer.swiper.update();
 
               const newSlideIndex = swiperContainer.swiper.slides.length - 1;
-              swiperContainer.swiper.slideTo(newSlideIndex);
+           if (swiperContainer.swiper.params.loop) {
+  swiperContainer.swiper.slideTo(newSlideIndex);
+} else {
+  swiperContainer.swiper.slideTo(newSlideIndex, 0);
+}
 
               // If dots still don't appear, explicitly tell pagination to render
               if (swiperContainer.swiper.pagination) {
@@ -5235,6 +5249,50 @@ self.finishResize = highlightUp;
       if (Vvveb.Builder.isPreview == false) {
         if (event.target) {
 
+
+const bullet = event.target.closest(
+  ".swiper-pagination-bullet"
+);
+
+if (bullet) {
+  const swiperContainer = bullet.closest(".swiper");
+  const swiper = swiperContainer?.swiper;
+
+  if (
+    swiper &&
+    !swiper.destroyed &&
+    swiper.params.pagination?.type === "bullets" &&
+    !swiper.params.pagination.clickable &&
+    !swiper.isLocked
+  ) {
+    const pagination = bullet.parentElement;
+
+    const bullets = Array.from(
+      pagination.children
+    ).filter((el) =>
+      el.classList.contains("swiper-pagination-bullet")
+    );
+
+    const bulletIndex = bullets.indexOf(bullet);
+
+    if (bulletIndex !== -1) {
+      event.preventDefault();
+
+      const slideIndex =
+        bulletIndex * swiper.params.slidesPerGroup;
+
+      if (swiper.params.loop) {
+        swiper.slideToLoop(slideIndex, 0);
+      } else {
+        swiper.slideTo(slideIndex, 0);
+      }
+    }
+  }
+
+  return;
+}
+
+
           const listOfResize = document.querySelectorAll(".top-center, .center-left, .center-right, .bottom-center");
           const resizeDiv = document.querySelector(".resize");
           const wresizeDiv = resizeDiv.offsetWidth;
@@ -5957,6 +6015,7 @@ let resizeDown = function (event) {
 
         let node = self.selectedEl;
         if (!node || !node.parentNode) return false;
+        if (deleteSwiperSlide(node)) return false;
 
         // Handle navbar <li>
         const liParent = node.closest("li");
@@ -6009,6 +6068,8 @@ let resizeDown = function (event) {
 
         let nodeCard = hoveredCard;
         if (!nodeCard) return;
+
+        if (deleteSwiperSlide(nodeCard)) return false;
          // Do not create an undo mutation for an already removed card.
         if (!nodeCard || !nodeCard.isConnected || !nodeCard.parentNode) {
           hoveredCard = null;
@@ -6835,9 +6896,11 @@ setTimeout(applyInsertPanelLayoutMode, 250);
       doc
         .querySelectorAll(".add-card-btn[data-vvveb-helpers]")
         .forEach((btn) => btn.remove());
-      doc
-        .querySelectorAll(".vvveb-add-slide-btn")
-        .forEach((btn) => btn.remove());
+    doc
+  .querySelectorAll(
+    ".vvveb-add-slide-helper, .vvveb-add-slide-btn"
+  )
+  .forEach((el) => el.remove());
     } catch (e) {
       console.error("cleanupAddLinkHelpersDom error", e);
     }
@@ -6939,6 +7002,103 @@ setTimeout(applyInsertPanelLayoutMode, 250);
     // Jayanti added code for swipers
     // Remove runtime initialization markers before saving.
 // These components must initialize again when the live page loads.
+
+
+const liveSwipers = Array.from(
+  liveDoc.querySelectorAll(".swiper")
+);
+
+const clonedSwipers = Array.from(
+  doc.querySelectorAll(".swiper")
+);
+
+clonedSwipers.forEach((container, index) => {
+  const swiper = liveSwipers[index]?.swiper;
+
+  if (!swiper || swiper.destroyed) return;
+  if (swiper.params.virtual?.enabled) return;
+
+  const wrapper = container.querySelector(
+    ":scope > .swiper-wrapper"
+  );
+
+  if (!wrapper) return;
+
+  // Remove runtime-generated blank slides in loop mode
+  if (swiper.params.loop) {
+    Array.from(wrapper.children).forEach((slide) => {
+      if (
+        slide.classList.contains(
+          swiper.params.slideBlankClass || "swiper-slide-blank"
+        )
+      ) {
+        slide.remove();
+      }
+    });
+  }
+
+  const slides = Array.from(wrapper.children).filter(
+    (slide) => slide.classList.contains("swiper-slide")
+  );
+
+  // Preserve logical slide order when saving from preview
+  if (swiper.params.loop) {
+    const indexedSlides = slides.map((slide) => ({
+      slide,
+      index: slide.hasAttribute("data-swiper-slide-index")
+        ? Number(slide.getAttribute("data-swiper-slide-index"))
+        : -1,
+    }));
+
+    const validIndexes = indexedSlides.every(
+      (item) => Number.isInteger(item.index) && item.index >= 0
+    );
+
+    const uniqueIndexes =
+      new Set(indexedSlides.map((item) => item.index)).size ===
+      indexedSlides.length;
+
+    if (validIndexes && uniqueIndexes) {
+      indexedSlides
+        .sort((a, b) => a.index - b.index)
+        .forEach((item) => wrapper.appendChild(item.slide));
+    }
+  }
+
+  // Allow Swiper to initialize again on reload
+  container.classList.remove("swiper-initialized");
+
+  slides.forEach((slide) => {
+    slide.classList.remove(
+      "swiper-slide-active",
+      "swiper-slide-next",
+      "swiper-slide-prev",
+      "swiper-slide-visible",
+      "swiper-slide-fully-visible"
+    );
+
+    slide.removeAttribute("data-swiper-slide-index");
+  });
+
+  // Remove generated wrapper navigation position
+  if (
+    swiper.params.effect === "slide" &&
+    !swiper.params.cssMode &&
+    !swiper.params.virtualTranslate
+  ) {
+    if (wrapper.style.transform.startsWith("translate3d(")) {
+      wrapper.style.removeProperty("transform");
+      wrapper.style.removeProperty("transition-duration");
+      wrapper.style.removeProperty("transition-delay");
+    }
+  }
+
+  // Remove generated accessibility notifications
+  container
+    .querySelectorAll(":scope > .swiper-notification")
+    .forEach((el) => el.remove());
+});
+
 const runtimeStateAttributes = [
   "data-swiper-initialized",
   "data-swiper-ready",
@@ -7344,49 +7504,65 @@ function isLinkList(ul) {
   return hasLinkItem;
 }
 
-function addSliderHelpers(frameDoc) {
-  if (!frameDoc) return;
 
-  // Find all Swiper wrappers
-  const swiperWrappers = frameDoc.querySelectorAll(".swiper-wrapper");
+function addSliderHelpers(frameDoc) {
+  if (!frameDoc || Vvveb.Builder.isPreview) return;
+
+  const swiperWrappers =
+    frameDoc.querySelectorAll(".swiper-wrapper");
 
   swiperWrappers.forEach((wrapper) => {
-    // Avoid adding multiple helpers
-    if (wrapper.querySelector(".vvveb-add-slide-helper")) return;
-
-    // Create the helper slide
-    // We wrap it in a div that won't be treated as a slide by Swiper if possible,
-    // or we place it after the wrapper if the structure allows.
-    const helperBtn = frameDoc.createElement("div");
-    helperBtn.className = "vvveb-add-slide-helper";
-    helperBtn.setAttribute("data-vvveb-helpers", "true");
-    helperBtn.setAttribute("contenteditable", "false");
-    helperBtn.setAttribute("draggable", "false");
-    helperBtn.style.textAlign = "left";
-
-    helperBtn.innerHTML = `
-      <button type="button" class="vvveb-add-slide-btn vvv-enhanced-btn" data-vvveb-helpers="true">
-        <span class="vvveb-add-btn-plus">+</span>
-        <span class="vvveb-add-btn-text">Add Slide</span>
-      </button>
-    `;
-
-    // Append it to the swiper container (parent of wrapper) so it doesn't break the slide flow
     const swiperContainer = wrapper.closest(".swiper");
-    if (swiperContainer) {
+
+    if (!swiperContainer) return;
+
+    // Avoid duplicate helpers
+    const helpers = Array.from(
+      swiperContainer.children
+    ).filter((el) =>
+      el.classList.contains("vvveb-add-slide-helper")
+    );
+
+    helpers.slice(1).forEach((el) => el.remove());
+
+    if (!helpers.length) {
+      const helperBtn = frameDoc.createElement("div");
+
+      helperBtn.className = "vvveb-add-slide-helper";
+      helperBtn.setAttribute("data-vvveb-helpers", "true");
+      helperBtn.setAttribute("contenteditable", "false");
+      helperBtn.setAttribute("draggable", "false");
+      helperBtn.style.textAlign = "left";
+
+      helperBtn.innerHTML = `
+        <button type="button" class="vvveb-add-slide-btn vvv-enhanced-btn" data-vvveb-helpers="true">
+          <span class="vvveb-add-btn-plus">+</span>
+          <span class="vvveb-add-btn-text">Add Slide</span>
+        </button>
+      `;
+
       swiperContainer.appendChild(helperBtn);
+    }
 
-      // Set initial disable state (same pattern as add-btn / watchAddBtnContainer)
-      updateAddSlideBtnState(swiperContainer);
+    updateAddSlideBtnState(swiperContainer);
 
-      // Watch for slide additions/removals and keep button state in sync
-      const slideObs = new MutationObserver(() => {
-        updateAddSlideBtnState(swiperContainer);
+    // Register only one observer per wrapper
+    if (!wrapper.__zigrowSlideObserver) {
+      wrapper.__zigrowSlideObserver = new MutationObserver(() => {
+        if (Vvveb.Builder.isPreview) return;
+
+        updateAddSlideBtnState(
+          wrapper.closest(".swiper")
+        );
       });
-      slideObs.observe(wrapper, { childList: true });
+
+      wrapper.__zigrowSlideObserver.observe(wrapper, {
+        childList: true,
+      });
     }
   });
 }
+
 
 function removeSliderHelpers(frameDoc) {
   if (!frameDoc) return;
@@ -7409,28 +7585,40 @@ function setHelperButtonState(btn, enabled, enabledTitle, disabledTitle) {
   btn.title             = enabled ? enabledTitle : disabledTitle;
 }
 
+
 function updateAddSlideBtnState(swiperContainer) {
   if (!swiperContainer) return;
 
-  const addBtn = swiperContainer.querySelector(".vvveb-add-slide-btn");
-  if (!addBtn) return;
+  const addBtn = swiperContainer.querySelector(
+    ":scope > .vvveb-add-slide-helper .vvveb-add-slide-btn"
+  );
 
-  const wrapper = swiperContainer.querySelector(".swiper-wrapper");
+  const wrapper = swiperContainer.querySelector(
+    ":scope > .swiper-wrapper"
+  );
+
+  if (!addBtn || !wrapper) return;
+
   const slides = Array.from(wrapper.children).filter(
     (el) =>
       el.classList.contains("swiper-slide") &&
+      !el.classList.contains("swiper-slide-blank") &&
+      !el.classList.contains("swiper-slide-duplicate") &&
       !el.hasAttribute("data-vvveb-helpers")
   );
 
   const enabled = slides.length > 0 && slides.length < 10;
+
   setHelperButtonState(
     addBtn,
     enabled,
     "Add Slide",
-    slides.length === 0 ? "No slides to clone" : "Maximum 10 slides allowed"
+    slides.length === 0
+      ? "No slides to clone"
+      : "Maximum 10 slides allowed"
   );
-  document.getElementById("select-box").style.display = "none";
 }
+
 
 function addClonableCardHelpers(frameDoc) {
   if (!frameDoc) return;
@@ -8473,6 +8661,7 @@ Vvveb.Gui = {
          // Hide YouTube overlays in preview mode
         window.__zigrowBuilderEditMode = false;
         applyIframeEditModeState(iframeDoc, false);
+syncSwiperMode(iframeDoc, false);
       } else {
         // Exiting preview — restore editor helpers
         if (typeof window._zpRestoreEditorHelpers === 'function') {
@@ -8484,7 +8673,9 @@ Vvveb.Gui = {
         }
         // Show YouTube overlays in edit mode
         window.__zigrowBuilderEditMode = true;
-        applyIframeEditModeState(iframeDoc, true);
+    applyIframeEditModeState(iframeDoc, true);
+syncSwiperMode(iframeDoc, true);
+addSliderHelpers(iframeDoc);
       }
     }
 
@@ -18381,6 +18572,315 @@ document.addEventListener("DOMContentLoaded", () => {
     document.addEventListener("vvveb.insertpanel.blocksReady", once);
   });
 });
+
+
+function deleteSwiperSlide(node) {
+  if (!node?.matches(".swiper-slide")) return false;
+
+  const wrapper = node.parentElement;
+
+  if (!wrapper?.matches(".swiper-wrapper")) return false;
+
+  const swiperContainer = wrapper.closest(".swiper");
+  const swiper = swiperContainer?.swiper;
+
+  // Loop Swipers will be handled separately
+  if (!swiper || swiper.params.loop) return false;
+
+  const slides = Array.from(wrapper.children).filter(
+    (el) =>
+      el.classList.contains("swiper-slide") &&
+      !el.hasAttribute("data-vvveb-helpers")
+  );
+
+
+let minimumSlides = 1;
+
+const state = swiper.__zigrowEditState;
+
+if (state) {
+  const originalParams = {
+    ...swiper.originalParams,
+    loop: state.originalLoop,
+  };
+
+  const configurations = [
+    originalParams,
+    ...Object.values(
+      state.originalBreakpoints || {}
+    ).map((config) => ({
+      ...originalParams,
+      ...config,
+    })),
+  ];
+
+  configurations.forEach((config) => {
+    if (!config.loop) return;
+
+    const slidesPerView =
+      config.slidesPerView === "auto"
+        ? Math.max(1, swiper.slidesPerViewDynamic())
+        : Math.max(1, Math.ceil(Number(config.slidesPerView) || 1));
+
+    const slidesPerGroup = config.slidesPerGroupAuto
+      ? slidesPerView
+      : Math.max(1, Number(config.slidesPerGroup) || 1);
+
+    const loopMinimum = Math.max(
+      slidesPerView * 2,
+      slidesPerView +
+        slidesPerGroup +
+        (Number(config.loopAdditionalSlides) || 0) +
+        (config.centeredSlides ? 1 : 0)
+    );
+
+    minimumSlides = Math.max(
+      minimumSlides,
+      loopMinimum
+    );
+  });
+}
+
+// Prevent deletion below the minimum slide count
+if (slides.length <= minimumSlides) {
+  if (typeof showDynamicModal === "function") {
+    showDynamicModal({
+      message: `Minimum ${minimumSlides} slide(s) required.`,
+      type: "error",
+      autoCloseDelay: 3000,
+    });
+  }
+
+  return true;
+}
+
+
+  const mutation = {
+    type: "childList",
+    target: wrapper,
+    removedNodes: [node],
+    previousSibling: node.previousSibling,
+    nextSibling: node.nextSibling,
+    swiperActiveIndexBefore: swiper.activeIndex,
+    swiperActiveIndexAfter: Math.max(
+      0,
+      Math.min(swiper.activeIndex, slides.length - 2)
+    ),
+  };
+
+  Vvveb.Undo.addMutation(mutation);
+
+  node.remove();
+
+  refreshSwiperUI(wrapper, mutation, false);
+
+  document.getElementById("select-box").style.display = "none";
+
+  Vvveb.TreeList.loadComponents();
+  Vvveb.SectionList.loadSections();
+
+  return true;
+}
+
+function syncSwiperMode(frameDoc, isEditMode = true) {
+  if (!frameDoc) return;
+
+  frameDoc.querySelectorAll(".swiper").forEach((container) => {
+    const swiper = container.swiper;
+
+    if (!swiper || swiper.destroyed || !swiper.initialized) return;
+    if (!swiper.originalParams || swiper.params.virtual?.enabled) return;
+
+    const state = swiper.__zigrowEditState;
+
+    if (isEditMode) {
+      // Already configured for editing
+      if (state) return;
+
+      // Preserve original Swiper configuration
+      swiper.__zigrowEditState = {
+        loop: swiper.params.loop,
+        allowTouchMove: swiper.params.allowTouchMove,
+        runtimeTouchMove: swiper.allowTouchMove,
+        breakpoints: swiper.params.breakpoints,
+        originalLoop: swiper.originalParams.loop,
+        originalAllowTouchMove: swiper.originalParams.allowTouchMove,
+        originalBreakpoints: swiper.originalParams.breakpoints,
+        currentBreakpoint: swiper.currentBreakpoint,
+      };
+
+      // Stop autoplay during editing
+      if (swiper.autoplay?.running) {
+        swiper.autoplay.stop();
+      }
+
+      // Restore logical slide order before disabling loop
+      if (swiper.params.loop) {
+        swiper.loopDestroy();
+
+        // Remove runtime-generated blank slides
+        Array.from(swiper.wrapperEl.children).forEach((slide) => {
+          if (
+            slide.classList.contains(
+              swiper.params.slideBlankClass || "swiper-slide-blank"
+            )
+          ) {
+            slide.remove();
+          }
+        });
+      }
+
+      swiper.params.loop = false;
+      swiper.originalParams.loop = false;
+
+      // Prevent mouse/touch sliding during editing
+      swiper.params.allowTouchMove = false;
+      swiper.originalParams.allowTouchMove = false;
+      swiper.allowTouchMove = false;
+
+      // Preserve edit-mode settings across responsive breakpoints
+      if (swiper.params.breakpoints) {
+        const breakpoints = {};
+
+        Object.entries(swiper.params.breakpoints).forEach(
+          ([key, config]) => {
+            breakpoints[key] = {
+              ...config,
+              loop: false,
+              allowTouchMove: false,
+            };
+          }
+        );
+
+        swiper.params.breakpoints = breakpoints;
+        swiper.originalParams.breakpoints = breakpoints;
+      }
+
+      // Keep autoplay stopped after breakpoint changes
+      swiper.__zigrowEditState.onBreakpoint = function () {
+        if (swiper.autoplay?.running) {
+          swiper.autoplay.stop();
+        }
+
+        swiper.allowTouchMove = false;
+      };
+
+      swiper.on(
+        "breakpoint",
+        swiper.__zigrowEditState.onBreakpoint
+      );
+
+      if (swiper.__zigrowEditState.loop) {
+        swiper.recalcSlides?.();
+        swiper.update();
+        swiper.slideTo(0, 0, false);
+        swiper.pagination?.render();
+        swiper.pagination?.update();
+      }
+
+    } else {
+      if (!state) return;
+
+      // Restore original responsive settings
+      swiper.params.breakpoints = state.breakpoints;
+      swiper.originalParams.breakpoints = state.originalBreakpoints;
+      swiper.originalParams.loop = state.originalLoop;
+      swiper.originalParams.allowTouchMove = state.originalAllowTouchMove;
+
+      const breakpoint =
+        state.breakpoints?.[swiper.currentBreakpoint];
+
+      const breakpointChanged =
+        swiper.currentBreakpoint !== state.currentBreakpoint;
+
+      const restoreLoop = breakpointChanged
+        ? (breakpoint?.loop ?? state.originalLoop)
+        : state.loop;
+
+      const restoreTouchMove = breakpointChanged
+        ? (
+            breakpoint?.allowTouchMove ??
+            state.originalAllowTouchMove
+          )
+        : state.allowTouchMove;
+
+      swiper.params.allowTouchMove = restoreTouchMove;
+
+      swiper.allowTouchMove = breakpointChanged
+        ? restoreTouchMove
+        : state.runtimeTouchMove;
+
+      swiper.off("breakpoint", state.onBreakpoint);
+
+      // Restore original loop behavior
+      if (restoreLoop) {
+        swiper.recalcSlides?.();
+        swiper.slideTo(0, 0, false);
+
+        swiper.params.loop = true;
+        swiper.loopCreate(0);
+
+        swiper.update();
+        swiper.pagination?.render();
+        swiper.pagination?.update();
+      } else {
+        swiper.params.loop = false;
+      }
+
+      delete swiper.__zigrowEditState;
+
+      // Restart only originally configured autoplay
+      if (
+        swiper.params.autoplay?.enabled &&
+        swiper.autoplay &&
+        !swiper.autoplay.running
+      ) {
+        swiper.autoplay.start();
+      }
+    }
+  });
+
+  // Handle newly initialized Swipers in the builder
+  if (!frameDoc.__zigrowSwiperModeObserver) {
+    frameDoc.__zigrowSwiperModeObserver = new MutationObserver(
+      (mutations) => {
+        if (Vvveb.Builder.isPreview) return;
+
+        const shouldSync = mutations.some((mutation) => {
+          if (mutation.type === "attributes") {
+            return (
+              mutation.target.matches(".swiper.swiper-initialized") &&
+              mutation.target.swiper &&
+              !mutation.target.swiper.__zigrowEditState
+            );
+          }
+
+          return Array.from(mutation.addedNodes).some(
+            (node) =>
+              node.nodeType === 1 &&
+              (
+                node.matches(".swiper") ||
+                node.querySelector(".swiper")
+              )
+          );
+        });
+
+        if (shouldSync) {
+          syncSwiperMode(frameDoc, true);
+        }
+      }
+    );
+
+    frameDoc.__zigrowSwiperModeObserver.observe(frameDoc.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+  }
+}
+
+
 
 function refreshSwiperIfRequired(element) {
   if (!element) return;
