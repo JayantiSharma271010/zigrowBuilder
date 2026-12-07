@@ -1,0 +1,1226 @@
+// Sanjeevani General Hospital - general hospital template
+// Fonts: Inter (headings, buttons) and Lato (body, navigation, labels), loaded in index.html.
+
+:root {
+  --primary-colors: #1a85ff;
+  --secondary-colors: #0f2a3a;
+  --territory-colors: #eef8fd;
+}
+
+// Theme roles: primary = hospital blue (buttons, links, CTA band, accents), secondary = deep navy
+// (headings, text, dark overlays), territory = pale blue (alternate section surfaces and panels).
+// Every other colour is derived from these three variables with color-mix().
+$primary: var(--primary-colors, #1a85ff);
+$secondary: var(--secondary-colors, #0f2a3a);
+$territory: var(--territory-colors, #eef8fd);
+
+$font-head: "Inter", "Helvetica Neue", Arial, sans-serif;
+$font-body: "Lato", "Helvetica Neue", Arial, sans-serif;
+$ink: $secondary;
+$text: color-mix(in srgb, #{$secondary} 78%, white);
+$muted: color-mix(in srgb, #{$secondary} 66%, white);
+$line: color-mix(in srgb, #{$secondary} 14%, white);
+$card-line: color-mix(in srgb, #{$secondary} 12%, white);
+$primary-text: color-mix(in srgb, #{$primary} 80%, black);
+$primary-btn: color-mix(in srgb, #{$primary} 84%, black);
+$primary-btn-hover: color-mix(in srgb, #{$primary} 66%, black);
+$primary-band: color-mix(in srgb, #{$primary} 86%, black);
+$photo-box: color-mix(in srgb, #{$secondary} 13%, #{$territory});
+$overlay: color-mix(in srgb, #{$secondary} 35%, black);
+$on-dark: color-mix(in srgb, white 90%, #{$territory});
+$shadow: color-mix(in srgb, #{$secondary} 7%, transparent);
+
+// ---------- Foundation ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: $text;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-head;
+  font-weight: 700;
+  color: $ink;
+}
+
+img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    --bs-gutter-x: 30px;
+    max-width: 1096px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 1100;
+  padding: 10px 16px;
+  background-color: #ffffff;
+  color: $ink;
+  font-weight: 700;
+  text-decoration: none;
+
+  &:focus {
+    top: 16px;
+  }
+}
+
+main {
+  display: block;
+}
+
+main > section {
+  position: relative;
+}
+
+.section-header {
+  margin-bottom: 40px;
+  text-align: center;
+
+  h2 {
+    margin-bottom: 0;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+}
+
+.eyebrow {
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+// ---------- Buttons and links ----------
+.zg-align-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+%btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  font-family: $font-head;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.2px;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-primary {
+  @extend %btn-base;
+  border-color: $primary-btn;
+  background-color: $primary-btn;
+  color: #ffffff;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $primary-btn-hover;
+    background-color: $primary-btn-hover;
+  }
+}
+
+.btn-outline {
+  @extend %btn-base;
+  border-color: $primary;
+  background-color: transparent;
+  color: $primary-text;
+
+  &:hover,
+  &:focus-visible {
+    border-color: $primary-btn;
+    background-color: $primary-btn;
+    color: #ffffff;
+  }
+}
+
+.btn-light-outline {
+  @extend %btn-base;
+  border-color: #ffffff;
+  background-color: transparent;
+  color: #ffffff;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #ffffff;
+    color: $primary-text;
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 15px;
+  line-height: 1.4;
+  text-decoration: none;
+  color: $primary-text;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+.arrow-icon,
+.info-icon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  line-height: 1;
+}
+
+// ---------- Header ----------
+.site-header {
+  position: relative;
+  z-index: 100;
+  background-color: #ffffff;
+}
+
+.topbar {
+  padding-block: 7px;
+  background-color: $primary-band;
+  text-align: center;
+}
+
+.topbar-text {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+
+  a {
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+.header-main {
+  padding-block: 21px;
+}
+
+.header-row {
+  align-items: center;
+}
+
+.brand-logo,
+.footer-brand-logo {
+  display: inline-flex;
+  line-height: 0;
+  text-decoration: none;
+
+  img {
+    width: 160px;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+.header-nav-col {
+  display: flex;
+  justify-content: center;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.site-menu {
+  display: flex;
+  align-items: center;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px 29px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-block: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+    white-space: nowrap;
+    color: $text;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+      color: $primary-text;
+    }
+  }
+}
+
+.header-cta-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid $line;
+  border-radius: 4px;
+  background-color: transparent;
+  color: $ink;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+  .header-row {
+    row-gap: 12px;
+  }
+
+  .header-cta-col {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-nav {
+    justify-content: flex-end;
+  }
+
+  .site-menu {
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    display: none;
+    padding: 12px 24px 18px;
+    border: 1px solid $card-line;
+    border-radius: 6px;
+    background-color: #ffffff;
+    box-shadow: 0 14px 30px $shadow;
+  }
+
+  .site-header.menu-open .site-menu {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+
+    li {
+      width: 100%;
+    }
+
+    a {
+      width: 100%;
+      padding-block: 10px;
+    }
+  }
+}
+
+// ---------- Hero ----------
+.hero-section {
+  display: flex;
+  min-height: 656px;
+  padding-block: 150px 0;
+  background-image: url("https://images.unsplash.com/photo-1758691462878-6edc3d3da1be?auto=format&fit=crop&w=2400&h=1100&q=80");
+  background-position: center 30%;
+  background-size: cover;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: $overlay;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  > .container {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+}
+
+.hero-copy {
+  max-width: 760px;
+
+  h1 {
+    margin-bottom: 26px;
+    font-size: 51px;
+    line-height: 1.24;
+    letter-spacing: -1px;
+    color: #ffffff;
+  }
+
+  p {
+    margin-bottom: 30px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: $on-dark;
+  }
+}
+
+.hero-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 30px;
+  margin-top: 70px;
+  padding-block: 36px 42px;
+  border-top: 1px solid color-mix(in srgb, white 32%, transparent);
+}
+
+.hero-info-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 16px;
+  color: #ffffff;
+
+  .info-icon {
+    font-size: 18px;
+  }
+
+  a {
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ---------- Quick links ----------
+.quick-section {
+  padding-block: 80px 82px;
+}
+
+.quick-row > .clonable-card,
+.services-row > .clonable-card,
+.team-row > .clonable-card,
+.stories-row > .clonable-card {
+  padding-block: 8px;
+}
+
+.quick-row {
+  --bs-gutter-x: 44px;
+}
+
+.quick-card {
+  height: 100%;
+  padding: 28px 28px 30px;
+  border: 1px solid $card-line;
+  border-radius: 6px;
+  background-color: #ffffff;
+  box-shadow: 0 30px 50px $shadow;
+
+  h2 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+}
+
+.quick-dash {
+  display: block;
+  width: 28px;
+  margin-bottom: 28px;
+  border-top: 2px solid $primary;
+}
+
+// ---------- About ----------
+.about-section {
+  padding-block: 92px 88px;
+  background-color: $territory;
+}
+
+.about-header {
+  max-width: 700px;
+  margin-inline: auto;
+}
+
+.about-row {
+  --bs-gutter-x: 36px;
+  align-items: center;
+}
+
+.about-media {
+  line-height: 0;
+  text-align: center;
+
+  // Rounding sits on the image itself so it follows any Builder resize.
+  img {
+    width: 100%;
+    height: 590px;
+    border-radius: 8px;
+  }
+}
+
+.about-copy-col {
+  p {
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+}
+
+.about-lead {
+  margin-bottom: 26px;
+  font-family: $font-head;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: $ink;
+}
+
+.about-actions {
+  margin-top: 30px;
+}
+
+// ---------- Services ----------
+.services-section {
+  padding-block: 92px 82px;
+}
+
+.services-row {
+  --bs-gutter-x: 22px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid $card-line;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 30px 50px $shadow;
+}
+
+.service-media {
+  line-height: 0;
+
+  img {
+    width: 100%;
+    height: 212px;
+  }
+}
+
+.service-body {
+  padding: 30px 28px 32px;
+
+  h3 {
+    margin-bottom: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  p {
+    margin-bottom: 18px;
+    font-size: 14.5px;
+    line-height: 1.6;
+  }
+}
+
+// ---------- CTA band ----------
+.cta-section {
+  padding-block: 90px;
+  background-color: $primary-band;
+}
+
+.cta-row {
+  align-items: center;
+  row-gap: 24px;
+
+  h2 {
+    max-width: 500px;
+    margin: 0;
+    font-size: 28px;
+    line-height: 1.35;
+    color: #ffffff;
+  }
+}
+
+.cta-actions {
+  justify-content: flex-end;
+}
+
+// ---------- Why choose us ----------
+.why-section {
+  padding-block: 80px 100px;
+}
+
+.why-row {
+  --bs-gutter-x: 36px;
+  align-items: center;
+}
+
+.why-header {
+  margin-bottom: 30px;
+  text-align: left;
+
+  h2 {
+    margin-bottom: 14px;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+.why-item {
+  padding-block: 20px 22px;
+
+  & + & {
+    border-top: 1px solid $line;
+  }
+
+  h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+    line-height: 1.6;
+  }
+}
+
+.why-media-col {
+  line-height: 0;
+}
+
+// The pale offset panel is drawn by two box-shadows on the photo itself (no wrapper
+// background), so it always follows the photo when the image is resized in the Builder.
+.why-panel {
+  --panel-x: 63px;
+  --panel-y: 53px;
+  padding: 0 0 var(--panel-y) var(--panel-x);
+  line-height: 0;
+  text-align: center;
+
+  img {
+    width: 100%;
+    height: 532px;
+    border-radius: 8px;
+    box-shadow: calc(-1 * var(--panel-x)) var(--panel-y) 0 0 $territory, -12px var(--panel-y) 0 0 $territory;
+  }
+}
+
+// ---------- Team ----------
+.team-section {
+  padding-block: 92px 82px;
+  background-color: $territory;
+}
+
+.team-row {
+  --bs-gutter-x: 29px;
+}
+
+// Negative margin + matching padding keeps the layout identical while giving
+// a safe inner gap if a background colour is applied to the card.
+.team-card {
+  height: calc(100% + 24px);
+  margin: -12px;
+  padding: 12px;
+  border-radius: 8px;
+
+  h3 {
+    margin: 22px 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14.5px;
+    color: $muted;
+  }
+}
+
+.team-photo {
+  line-height: 0;
+  text-align: center;
+
+  // The pale photo box and rounding belong to the image itself, so they always match its size.
+  img {
+    width: 100%;
+    height: 320px;
+    border-radius: 8px;
+    background-color: $photo-box;
+  }
+}
+
+// ---------- Patient stories ----------
+.stories-section {
+  padding-block: 92px 82px;
+}
+
+.stories-header {
+  text-align: left;
+}
+
+.stories-row {
+  --bs-gutter-x: 36px;
+  row-gap: 20px;
+}
+
+.story-card {
+  height: 100%;
+  padding: 28px 28px 32px;
+  border: 1px solid $card-line;
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0 30px 50px $shadow;
+
+  p {
+    margin-bottom: 20px;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: $ink;
+  }
+}
+
+.stars {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  line-height: 1;
+  color: #e8a200;
+}
+
+.story-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14.5px;
+  color: $text;
+
+  img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+  }
+}
+
+// ---------- Need help ----------
+.help-section {
+  padding-block: 100px;
+  background-image: url("https://images.unsplash.com/photo-1579684453401-966b11832744?auto=format&fit=crop&w=2400&h=700&q=80");
+  background-position: center 30%;
+  background-size: cover;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: $overlay;
+    opacity: 0.72;
+    pointer-events: none;
+  }
+}
+
+.help-row {
+  align-items: center;
+  row-gap: 30px;
+}
+
+.help-copy-col {
+  h2 {
+    margin-bottom: 14px;
+    font-size: 40px;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+
+  p {
+    max-width: 400px;
+    margin: 0;
+    line-height: 1.55;
+    color: $on-dark;
+  }
+}
+
+.help-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 0;
+}
+
+.help-number {
+  padding-right: 36px;
+
+  & + & {
+    padding-left: 36px;
+    padding-right: 0;
+    border-left: 1px solid color-mix(in srgb, white 35%, transparent);
+  }
+
+  p {
+    margin-bottom: 4px;
+    color: $on-dark;
+  }
+
+  a {
+    font-family: $font-head;
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+// ---------- Footer ----------
+.site-footer {
+  padding-top: 42px;
+  background-color: #ffffff;
+}
+
+.footer-row {
+  row-gap: 30px;
+  padding-bottom: 28px;
+}
+
+.footer-address,
+.footer-contact {
+  margin: 16px 0 0;
+  line-height: 1.55;
+  color: $text;
+
+  a {
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      color: $primary-text;
+    }
+  }
+}
+
+.footer-title {
+  margin-bottom: 18px;
+  font-family: $font-body;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: $ink;
+}
+
+.footer-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li + li {
+    margin-top: 4px;
+  }
+
+  a {
+    color: $text;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $primary-text;
+    }
+  }
+}
+
+.footer-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  padding-block: 24px;
+  border-top: 1px solid $line;
+}
+
+.footer-copy {
+  margin: 0;
+}
+
+.footer-bottom-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+
+  > a {
+    color: $text;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $primary-text;
+    }
+  }
+}
+
+.powered-by-zigrow-row {
+  display: flex;
+}
+
+.powered-by-zigrow {
+  color: $muted;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    color: $primary-text;
+    text-decoration: underline;
+  }
+}
+
+// ---------- Back to top ----------
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: 4px;
+  background-color: $primary-btn;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $primary-btn-hover;
+  }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1199.98px) {
+  .hero-copy h1 {
+    font-size: 48px;
+  }
+
+  .why-panel {
+    --panel-x: 40px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .container {
+    --bs-gutter-x: 40px;
+  }
+
+  .hero-section {
+    min-height: 0;
+    padding-top: 110px;
+  }
+
+  .hero-copy h1 {
+    font-size: 46px;
+  }
+
+  .quick-section {
+    padding-block: 80px 60px;
+  }
+
+  .quick-row {
+    --bs-gutter-x: 20px;
+  }
+
+  .quick-card {
+    padding: 24px 20px 26px;
+  }
+
+  .about-section,
+  .services-section,
+  .team-section,
+  .stories-section {
+    padding-block: 72px 64px;
+  }
+
+  .section-header h2,
+  .help-copy-col h2 {
+    font-size: 38px;
+  }
+
+  .about-media img {
+    height: 460px;
+  }
+
+  .about-copy-col {
+    margin-top: 36px;
+  }
+
+  .services-row,
+  .team-row {
+    row-gap: 16px;
+  }
+
+  .cta-section {
+    padding-block: 64px;
+  }
+
+  .cta-actions {
+    justify-content: flex-start;
+  }
+
+  .why-media-col {
+    margin-top: 30px;
+  }
+
+  .why-panel {
+    max-width: 560px;
+  }
+
+  .help-section {
+    padding-block: 80px;
+  }
+
+  .help-copy-col p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .header-main {
+    padding-block: 16px;
+  }
+
+  .hero-section {
+    padding-top: 80px;
+  }
+
+  .hero-copy h1 {
+    font-size: 38px;
+  }
+
+  .hero-info {
+    margin-top: 50px;
+    padding-block: 28px 32px;
+  }
+
+  .quick-row {
+    row-gap: 12px;
+  }
+
+  .section-header {
+    margin-bottom: 30px;
+  }
+
+  .section-header h2,
+  .help-copy-col h2 {
+    font-size: 32px;
+  }
+
+  .about-media img {
+    height: 360px;
+  }
+
+  .cta-row h2 {
+    font-size: 24px;
+  }
+
+  .why-panel {
+    --panel-x: 30px;
+    --panel-y: 30px;
+
+    img {
+      height: 420px;
+    }
+  }
+
+  .team-photo img {
+    height: 320px;
+  }
+
+  .help-numbers {
+    flex-direction: column;
+  }
+
+  .help-number + .help-number {
+    padding-left: 0;
+    padding-top: 20px;
+    border-left: 0;
+    border-top: 1px solid color-mix(in srgb, white 35%, transparent);
+  }
+}
+
+@media (max-width: 399.98px) {
+  .brand-logo img {
+    width: 136px;
+  }
+
+  .topbar-text {
+    font-size: 13px;
+  }
+
+  .hero-copy h1 {
+    font-size: 32px;
+  }
+
+  .section-header h2,
+  .help-copy-col h2 {
+    font-size: 28px;
+  }
+
+  .quick-card,
+  .service-body,
+  .story-card {
+    padding-inline: 20px;
+  }
+
+  .about-media img {
+    height: 300px;
+  }
+
+  .why-panel {
+    --panel-x: 20px;
+    --panel-y: 20px;
+
+    img {
+      height: 340px;
+    }
+  }
+
+  .footer-bottom-links {
+    gap: 8px 16px;
+  }
+}
