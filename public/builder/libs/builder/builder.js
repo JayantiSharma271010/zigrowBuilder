@@ -5422,9 +5422,29 @@ self.loadNodeComponent(selectionTarget);
     self.frameBody.addEventListener(
       "click",
       (event) => {
-        // if (Vvveb.Builder.isPreview == false) {
         event.preventDefault();
-        // }
+
+        if (!Vvveb.Builder.isPreview)  return;
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        if(link.matches(
+           '[data-bs-toggle], [data-toggle], [data-bs-slide], [data-slide], [role="tab"]'
+        )){ return;}
+        
+        const href = link.getAttribute("href")
+        if (!href || href === "#") return;
+        let targetId = href.slice(1);
+
+        try{
+          targetId = decodeURIComponent(targetId);
+        }catch(e){
+
+        }
+
+        const target = self.frameDoc.getElementById(targetId);
+        if (target){
+          target.scrollIntoView({behavior: "smooth", block: "center"});
+        }
       },
       true
     );
