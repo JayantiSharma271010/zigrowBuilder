@@ -860,19 +860,18 @@ main > section::before {
 
 .contact-social {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   gap: 9px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.contact-social li {
   min-width: 0;
   max-width: 100%;
+  box-sizing: border-box;
 }
 .contact-social a {
   display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;

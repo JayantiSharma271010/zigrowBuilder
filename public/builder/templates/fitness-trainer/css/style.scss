@@ -947,23 +947,22 @@ main > section {
   margin-bottom: 40px;
 }
 
+// Icon-group structure: div.social-icons > a > i (no ul/li), so the Builder offers Add Icon, not a text Add Link.
 .contact-social {
   display: flex;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   gap: 9px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  li {
-    min-width: 0;
-    max-width: 100%;
-  }
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 
   // Generic anchor grows with Builder-added text; icon-only links keep the square look.
   a {
     display: inline-flex;
+    flex: 0 0 auto;
+    flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;

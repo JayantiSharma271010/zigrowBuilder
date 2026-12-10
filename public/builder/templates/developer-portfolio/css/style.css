@@ -436,10 +436,10 @@ main > section {
 
 .about-media {
   position: relative;
-  width: 336px;
-  max-width: calc(100% - 24px);
+  width: max-content;
+  max-width: min(336px, 100% - 24px);
   margin: 0 23px 0 auto;
-  aspect-ratio: 336/427;
+  line-height: 0;
 }
 .about-media::before {
   content: "";
@@ -456,7 +456,8 @@ main > section {
   position: relative;
   z-index: 1;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 336/427;
   border-radius: 8px;
   object-fit: cover;
   vertical-align: top;
@@ -722,11 +723,12 @@ main > section {
   margin: 0 auto;
   overflow: hidden;
   border-radius: 50%;
-  background-color: #f1e2df;
 }
 .testimonial-avatar img {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
+  background-color: #f1e2df;
   object-fit: cover;
   vertical-align: top;
 }

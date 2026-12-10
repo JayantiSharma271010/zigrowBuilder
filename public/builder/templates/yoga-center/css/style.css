@@ -745,17 +745,17 @@ main > section {
 }
 
 .reviews-media {
+  --ring: 26px;
   max-width: 493px;
   aspect-ratio: 1/1;
-  padding: 26px;
-  border-radius: 50%;
-  background-color: var(--territory-colors, #f5f3f0);
+  padding: var(--ring);
   text-align: center;
 }
 .reviews-media img {
   width: 100%;
   height: 100%;
   border-radius: 50%;
+  box-shadow: 0 0 0 var(--ring) var(--territory-colors, #f5f3f0);
   object-fit: cover;
   object-position: center 25%;
 }
@@ -1346,7 +1346,7 @@ form[data-zigrow-form] .form-submit-message:empty {
     height: 360px;
   }
   .reviews-media {
-    padding: 16px;
+    --ring: 16px;
   }
 }
 @media (max-width: 359.98px) {

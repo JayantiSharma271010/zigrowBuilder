@@ -1,0 +1,1069 @@
+// Chitra Media - media / advertising agency template
+// Font: Montserrat (all text), loaded in index.html.
+
+:root {
+  --primary-colors: #ee4b46;
+  --secondary-colors: #222222;
+  --territory-colors: #f4a06d;
+}
+
+// Theme roles: primary = coral red (service cards, play ring, stats, social tiles, CTA tile),
+// secondary = charcoal (page sections, footer), territory = peach (alternate service cards,
+// stat labels). Every other colour is derived from these three variables with color-mix().
+$primary: var(--primary-colors, #ee4b46);
+$secondary: var(--secondary-colors, #222222);
+$territory: var(--territory-colors, #f4a06d);
+
+$font: "Montserrat", "Helvetica Neue", Arial, sans-serif;
+// Small white text on the coral needs a slightly deeper coral for 4.5:1 contrast;
+// peach cards keep their colour and use dark text instead.
+$red-deep: color-mix(in srgb, #{$primary} 85%, black);
+$red-hover: color-mix(in srgb, #{$primary} 68%, black);
+$peach-ink: color-mix(in srgb, #{$secondary} 92%, black);
+$peach-text: color-mix(in srgb, #{$territory} 52%, black);
+$footer-bg: color-mix(in srgb, #{$secondary} 6%, black);
+$text-light: color-mix(in srgb, white 92%, #{$secondary});
+$text-soft: color-mix(in srgb, white 76%, #{$secondary});
+$line-dark: color-mix(in srgb, white 22%, #{$secondary});
+$line-light: color-mix(in srgb, #{$secondary} 14%, white);
+
+// ---------- Foundation ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: $text-light;
+  background-color: $secondary;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font;
+  color: #ffffff;
+}
+
+img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    --bs-gutter-x: 30px;
+    max-width: 1096px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 1100;
+  padding: 10px 16px;
+  background-color: #ffffff;
+  color: $secondary;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: 16px;
+  }
+}
+
+main {
+  display: block;
+}
+
+main > section {
+  position: relative;
+}
+
+// ---------- Buttons and links ----------
+.zg-align-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 207px;
+  min-height: 42px;
+  padding: 10px 26px;
+  border: 2px solid #ffffff;
+  background-color: transparent;
+  font-family: $font;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 1.8px;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #ffffff;
+    color: $secondary;
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+// ---------- Header ----------
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: transparent;
+}
+
+.header-container {
+  padding-inline: 30px 44px;
+}
+
+.header-row {
+  align-items: center;
+  min-height: 76px;
+}
+
+.brand-logo,
+.footer-brand-logo {
+  display: inline-flex;
+  line-height: 0;
+  text-decoration: none;
+
+  img {
+    width: 186px;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+.header-nav-col {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.site-nav {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.site-menu {
+  display: flex;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px 27px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-block: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    color: $text-soft;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+      font-weight: 600;
+      color: #ffffff;
+    }
+  }
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, white 50%, transparent);
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+  .header-container {
+    padding-inline: 20px;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-menu {
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    display: none;
+    padding: 10px 24px 16px;
+    border: 1px solid $line-dark;
+    background-color: $secondary;
+  }
+
+  .site-header.menu-open .site-menu {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+
+    li {
+      width: 100%;
+    }
+
+    a {
+      width: 100%;
+      padding-block: 11px;
+    }
+  }
+}
+
+// ---------- Hero ----------
+.hero-section {
+  display: flex;
+  align-items: center;
+  min-height: 715px;
+  padding-block: 150px 110px;
+  background-image: url("https://images.unsplash.com/photo-1682546938812-85544283f344?auto=format&fit=crop&w=2400&h=1430&q=80");
+  background-position: 70% center;
+  background-size: cover;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in srgb, #{$secondary} 30%, black);
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  > .container {
+    width: 100%;
+  }
+}
+
+.hero-row {
+  align-items: center;
+}
+
+.hero-kicker {
+  margin-bottom: 22px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.hero-copy-col h1 {
+  max-width: 620px;
+  margin-bottom: 40px;
+  font-size: 82px;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.5px;
+}
+
+.hero-play-col {
+  display: flex;
+  justify-content: center;
+}
+
+.play-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 76px;
+  height: 76px;
+  margin-left: -60px;
+  border: 3px solid $primary;
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+  color: $primary;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $primary;
+    color: #ffffff;
+  }
+}
+
+// ---------- Services ----------
+.services-section {
+  padding-block: 10px 110px;
+  background-color: $secondary;
+}
+
+.services-row {
+  --bs-gutter-x: 18px;
+  max-width: 1083px;
+  margin-inline: auto;
+  row-gap: 0;
+}
+
+.services-row > .clonable-card {
+  padding-block: 9px;
+}
+
+.service-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 401px;
+  padding: 30px 31px 38px;
+  background-color: $red-deep;
+  color: #ffffff;
+
+  h2 {
+    margin: 10px 0 6px;
+    max-width: 250px;
+    font-size: 31px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: inherit;
+  }
+}
+
+// Alternate cards use the peach theme colour with dark text for readability.
+.services-row > .clonable-card:nth-child(even) .service-card {
+  background-color: $territory;
+  color: $peach-ink;
+}
+
+.service-icon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.service-number {
+  margin-bottom: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.service-text {
+  max-width: 160px;
+  margin: 0 0 40px auto;
+  font-size: 14px;
+  line-height: 1.52;
+  text-align: right;
+}
+
+.service-card .text-link {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+// ---------- About ----------
+.about-section {
+  padding-block: 0 90px;
+  background-color: $secondary;
+}
+
+.about-row {
+  row-gap: 40px;
+}
+
+.about-copy-col {
+  padding-top: 25px;
+
+  h2 {
+    max-width: 420px;
+    margin-bottom: 20px;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  p {
+    max-width: 410px;
+    margin-bottom: 40px;
+    line-height: 1.55;
+    color: $text-light;
+  }
+}
+
+.about-media {
+  max-width: 400px;
+  line-height: 0;
+  text-align: center;
+
+  img {
+    width: 100%;
+    height: 488px;
+  }
+}
+
+// Social icons use the approved icon-group structure: div.social-icons > a > i (no ul/li).
+// Anchors use minimum sizes, not fixed sizes, so a newly added text link grows instead of
+// being squeezed into an icon tile.
+.social-icons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  margin-top: 18px;
+  padding-left: 3px;
+  box-sizing: border-box;
+
+  a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 35px;
+    min-height: 35px;
+    max-width: 100%;
+    padding: 4px 9px;
+    box-sizing: border-box;
+    background-color: $red-deep;
+    font-size: 17px;
+    line-height: 1.3;
+    color: #ffffff;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color 0.25s ease;
+
+    &:hover,
+    &:focus-visible {
+      background-color: $red-hover;
+    }
+  }
+}
+
+// ---------- Stats ----------
+.stats-section {
+  padding-block: 90px;
+  background-color: #ffffff;
+}
+
+.stats-row > .clonable-card {
+  padding-block: 8px;
+}
+
+.stats-row > .clonable-card + .clonable-card .stat {
+  border-left: 1px solid $line-light;
+}
+
+.stat {
+  padding: 12px;
+  text-align: center;
+}
+
+.stat-number {
+  margin: 0 0 6px;
+  font-size: 64px;
+  font-weight: 600;
+  line-height: 1;
+  color: $primary;
+}
+
+.stat-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: $peach-text;
+}
+
+// ---------- Clients ----------
+.clients-section {
+  padding-block: 88px 90px;
+  background-color: $secondary;
+}
+
+.clients-title {
+  margin-bottom: 52px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.clients-row {
+  --bs-gutter-x: 0;
+}
+
+.clients-row > .clonable-card {
+  padding: 8px 0;
+}
+
+.client-cell {
+  position: relative;
+  padding-top: 70px;
+  padding-bottom: 60px;
+
+  // Short decorative rule above each logo.
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 127px;
+    border-top: 1px solid $line-dark;
+    transform: translateX(-50%);
+  }
+}
+
+.client-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 128px;
+  border-left: 1px solid $line-dark;
+  text-align: center;
+
+  img {
+    width: auto;
+    max-width: min(130px, 90%);
+    height: auto;
+    max-height: 60px;
+    object-fit: contain;
+  }
+}
+
+// ---------- Portfolio ----------
+.portfolio-section {
+  background-color: $secondary;
+}
+
+.portfolio-row {
+  --bs-gutter-x: 0;
+}
+
+.portfolio-row > .clonable-card {
+  padding: 0;
+}
+
+.work-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  min-height: 428px;
+  padding: 31px 31px 30px;
+  background-position: center;
+  background-size: cover;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: color-mix(in srgb, #{$secondary} 60%, black);
+    opacity: 0.38;
+    pointer-events: none;
+  }
+
+  h3 {
+    margin-bottom: 6px;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+}
+
+.work-tile-1 {
+  background-image: url("https://images.unsplash.com/photo-1758526348199-8008e0d8c2f8?auto=format&fit=crop&w=600&h=856&q=80");
+}
+
+.work-tile-2 {
+  background-image: url("https://images.unsplash.com/photo-1639257014815-0fef6195ce44?auto=format&fit=crop&w=600&h=856&q=80");
+}
+
+.work-tile-3 {
+  background-image: url("https://images.unsplash.com/photo-1576426863848-c21f53c60b19?auto=format&fit=crop&w=600&h=856&q=80");
+}
+
+.work-tile-4 {
+  background-image: url("https://images.unsplash.com/photo-1527697911963-20cb424e9608?auto=format&fit=crop&w=600&h=856&q=80");
+}
+
+.work-tile-5 {
+  background-image: url("https://images.unsplash.com/photo-1562145259-610b3d3ca6ab?auto=format&fit=crop&w=600&h=856&q=80");
+}
+
+.work-tile-6 {
+  background-image: url("https://images.unsplash.com/photo-1661780679207-616c1108723b?auto=format&fit=crop&w=600&h=856&q=80");
+}
+
+.work-tile-7 {
+  background-image: url("https://images.unsplash.com/photo-1588774583125-bac783343696?auto=format&fit=crop&w=600&h=856&q=80");
+}
+
+.portfolio-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-height: 428px;
+  padding: 40px 30px;
+  background-color: $red-deep;
+  text-align: center;
+
+  h2 {
+    max-width: 230px;
+    margin-bottom: 36px;
+    font-size: 31px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+}
+
+.portfolio-cta-actions {
+  justify-content: center;
+}
+
+// ---------- Footer ----------
+.site-footer {
+  position: relative;
+  background-color: $footer-bg;
+}
+
+.footer-row {
+  position: relative;
+  row-gap: 40px;
+  padding-block: 54px 110px;
+}
+
+// Vertical divider between the two footer columns.
+@media (min-width: 992px) {
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 72px;
+    left: 50%;
+    border-left: 1px solid $line-dark;
+  }
+
+  .footer-contact-col {
+    padding-left: 134px;
+  }
+}
+
+.footer-label {
+  margin-bottom: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.footer-follow {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, auto);
+  column-gap: 108px;
+  row-gap: 0;
+
+  a {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.46;
+    color: color-mix(in srgb, white 72%, #{$footer-bg});
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $primary;
+    }
+  }
+}
+
+.office {
+  & + & {
+    margin-top: 46px;
+  }
+
+  h3 {
+    margin: 22px 0 16px;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.72;
+    color: $text-soft;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  a {
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &:hover,
+    &:focus-visible {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  }
+}
+
+.footer-bottom {
+  border-top: 1px solid $line-dark;
+}
+
+.footer-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 6px;
+  padding-block: 22px 30px;
+  font-size: 14px;
+  color: $text-soft;
+}
+
+.footer-brand-logo {
+  margin-right: 12px;
+
+  img {
+    width: 114px;
+  }
+}
+
+.footer-copy {
+  margin: 0;
+}
+
+.powered-by-zigrow-row {
+  display: flex;
+}
+
+.powered-by-zigrow {
+  color: $text-soft;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    color: #ffffff;
+    text-decoration: underline;
+  }
+}
+
+// ---------- Back to top ----------
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 13px;
+  border: 0;
+  background-color: $red-deep;
+  color: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $red-hover;
+  }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1199.98px) {
+  .hero-copy-col h1 {
+    font-size: 70px;
+  }
+
+  .service-card h2 {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .container {
+    --bs-gutter-x: 40px;
+  }
+
+  .hero-section {
+    min-height: 0;
+    padding-block: 150px 100px;
+  }
+
+  .hero-copy-col h1 {
+    font-size: 58px;
+  }
+
+  .hero-play-col {
+    justify-content: flex-start;
+    margin-top: 40px;
+  }
+
+  .play-link {
+    margin-left: 0;
+  }
+
+  .services-section {
+    padding-top: 40px;
+  }
+
+  .service-card {
+    min-height: 360px;
+  }
+
+  .about-copy-col {
+    padding-top: 0;
+  }
+
+  .stats-row > .clonable-card:nth-child(3) .stat {
+    border-left: 0;
+  }
+
+  .work-tile,
+  .portfolio-cta {
+    min-height: 360px;
+  }
+
+  .footer-row {
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-copy-col h1 {
+    font-size: 46px;
+  }
+
+  .about-copy-col h2 {
+    font-size: 32px;
+  }
+
+  .about-media img {
+    height: 400px;
+  }
+
+  .stat-number {
+    font-size: 48px;
+  }
+
+  .client-cell {
+    padding-top: 50px;
+    padding-bottom: 36px;
+  }
+
+  .client-logo {
+    height: 100px;
+  }
+
+  .work-tile {
+    min-height: 300px;
+    padding: 22px 18px;
+
+    h3 {
+      font-size: 19px;
+    }
+
+    p {
+      font-size: 11px;
+      letter-spacing: 1.4px;
+    }
+  }
+
+  .portfolio-cta {
+    min-height: 300px;
+    padding: 30px 18px;
+
+    h2 {
+      font-size: 25px;
+    }
+  }
+
+  .portfolio-cta .btn-outline {
+    min-width: 0;
+    padding-inline: 16px;
+    letter-spacing: 1.2px;
+  }
+
+  .footer-follow {
+    column-gap: 48px;
+
+    a {
+      font-size: 24px;
+    }
+  }
+}
+
+@media (max-width: 399.98px) {
+  .brand-logo img {
+    width: 150px;
+  }
+
+  .hero-copy-col h1 {
+    font-size: 38px;
+  }
+
+  .service-card {
+    padding-inline: 22px;
+  }
+
+  .work-tile,
+  .portfolio-cta {
+    min-height: 260px;
+  }
+
+  .work-tile h3 {
+    font-size: 16px;
+  }
+
+  .portfolio-cta h2 {
+    font-size: 21px;
+  }
+
+  .footer-follow {
+    column-gap: 30px;
+
+    a {
+      font-size: 20px;
+    }
+  }
+}

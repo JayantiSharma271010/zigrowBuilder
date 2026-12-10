@@ -792,16 +792,19 @@ main > section {
 }
 
 // Red duotone: a greyscale photo multiplied onto the brand red.
+// The red duotone needs the wrapper colour behind the blended photo, so the wrapper
+// shrink-wraps the photo (max-content) and its colour follows any Builder resize.
 .contact-photo {
-  width: 302px;
-  max-width: 100%;
+  width: max-content;
+  max-width: min(302px, 100%);
   margin-left: auto;
   background-color: var(--primary-colors, #d70e1e);
-  aspect-ratio: 1 / 1;
+  line-height: 0;
 
   img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     vertical-align: top;
     filter: grayscale(1) contrast(1.15);

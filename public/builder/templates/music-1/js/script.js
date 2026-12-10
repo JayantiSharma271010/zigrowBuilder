@@ -90,7 +90,7 @@
   gsap.registerPlugin(window.ScrollTrigger);
 
   // Template-specific targets; headings, card groups and button rows are found automatically.
-  var config = {"hero":[".hero-copy > *",".hero-info"],"blocks":[".quick-row",".about-header",".about-media-col",".about-copy-col",".services-header",".services-row",".cta-row",".why-copy-col",".why-media-col",".team-header",".team-row",".stories-header",".stories-row",".help-row"]};
+  var config = {hero: [".hero-copy > *", ".hero-bottom"], blocks: [".about-copy", ".testimonials-intro", ".review-feature", ".reviews-panel-col", ".reviews-media-col", ".projects-row", ".contact-copy"]};
 
   var ease = 'power2.out';
   var cleanup = 'opacity,transform';

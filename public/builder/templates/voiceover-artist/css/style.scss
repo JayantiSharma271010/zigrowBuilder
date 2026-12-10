@@ -644,12 +644,12 @@ main > section {
 
 .service-media {
   aspect-ratio: 252 / 165;
-  background-color: #dfe7ee;
   overflow: hidden;
 
   img {
     width: 100%;
     height: 100%;
+    background-color: #dfe7ee;
     object-fit: cover;
     vertical-align: top;
     transition: transform 0.5s ease;
@@ -692,11 +692,12 @@ main > section {
   aspect-ratio: 427 / 405;
   overflow: hidden;
   border-radius: 12px;
-  background-color: #1d2430;
 
   img {
     width: 100%;
     height: 100%;
+    border-radius: 12px;
+    background-color: #1d2430;
     object-fit: cover;
     vertical-align: top;
     transition: transform 0.5s ease;
@@ -772,11 +773,12 @@ main > section {
   height: 71px;
   overflow: hidden;
   border-radius: 12px;
-  background-color: #dfe7ee;
 
   img {
     width: 100%;
     height: 100%;
+    border-radius: 12px;
+    background-color: #dfe7ee;
     object-fit: cover;
     vertical-align: top;
   }
@@ -879,13 +881,14 @@ main > section {
   max-width: 100%;
   margin-left: auto;
   aspect-ratio: 450 / 550;
-  background-color: #dbe8f1;
   overflow: hidden;
   border-radius: 225px 225px 0 0;
 
   img {
     width: 100%;
     height: 100%;
+    border-radius: 225px 225px 0 0;
+    background-color: #dbe8f1;
     object-fit: cover;
     object-position: center 20%;
     vertical-align: top;

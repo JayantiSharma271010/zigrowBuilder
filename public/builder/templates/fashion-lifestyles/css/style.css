@@ -276,14 +276,16 @@ main > section {
 }
 
 .header-social {
+  flex-direction: row;
   gap: 8px 14px;
-}
-.header-social li {
   min-width: 0;
   max-width: 100%;
+  box-sizing: border-box;
 }
 .header-social a {
   display: inline-flex;
+  flex: 0 0 auto;
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;

@@ -383,18 +383,22 @@ main > section {
 
 // The host photo is shown as a theme duotone: the frame paints the primary colour and the
 // photo contributes only its light and shade, so the whole right side follows the theme.
+// The theme duotone needs the wrapper colour behind the blended photo, so the wrapper
+// shrink-wraps the photo (max-content) and its colour follows any Builder resize.
 .hero-photo {
-  width: 430px;
-  max-width: 100%;
-  aspect-ratio: 430 / 755;
+  width: max-content;
+  max-width: min(430px, 100%);
   margin-right: 3px;
   overflow: hidden;
   background-color: $primary-deep;
   isolation: isolate;
+  line-height: 0;
 
   img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 430 / 755;
+    vertical-align: top;
     object-position: center top;
     filter: grayscale(1) contrast(1.08) brightness(1.08);
     mix-blend-mode: luminosity;
@@ -623,6 +627,7 @@ main > section {
   img {
     width: 100%;
     height: 100%;
+    border-radius: 50%;
   }
 }
 
@@ -1003,7 +1008,7 @@ form[data-zigrow-form] .form-submit-message {
   }
 
   .hero-photo {
-    width: 320px;
+    max-width: min(320px, 100%);
     margin-right: 0;
   }
 
@@ -1091,7 +1096,7 @@ form[data-zigrow-form] .form-submit-message {
   }
 
   .hero-photo {
-    width: 270px;
+    max-width: min(270px, 100%);
   }
 
   .learn-item {
@@ -1121,6 +1126,6 @@ form[data-zigrow-form] .form-submit-message {
   }
 
   .hero-photo {
-    width: 240px;
+    max-width: min(240px, 100%);
   }
 }

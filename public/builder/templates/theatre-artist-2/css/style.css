@@ -450,11 +450,11 @@ main > section {
 }
 
 .role-media {
-  background-color: #000000;
   text-align: center;
 }
 .role-media img {
   width: 100%;
+  background-color: #000000;
   aspect-ratio: 315/472;
   object-fit: cover;
 }
@@ -548,11 +548,11 @@ main > section {
 }
 
 .show-media {
-  background-color: #000000;
   text-align: center;
 }
 .show-media img {
   width: 100%;
+  background-color: #000000;
   aspect-ratio: 448/300;
   object-fit: cover;
 }

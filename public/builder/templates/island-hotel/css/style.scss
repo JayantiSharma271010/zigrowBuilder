@@ -1,0 +1,1083 @@
+// Samudra Stays - island hotel template
+// Fonts: DM Serif Display (headings, text logo), Open Sans (body).
+
+:root {
+  --primary-colors: #212121;
+  --secondary-colors: #1c3d5a;
+  --territory-colors: #ffffff;
+}
+
+// Theme roles: primary = charcoal (buttons, headings, stars), secondary = deep sea blue
+// (photo overlays on the hero and booking band), territory = white (page, light buttons).
+// Every other colour is derived from these three variables with color-mix().
+$primary: var(--primary-colors, #212121);
+$secondary: var(--secondary-colors, #1c3d5a);
+$territory: var(--territory-colors, #ffffff);
+
+$font-head: "DM Serif Display", Georgia, "Times New Roman", serif;
+$font-body: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+
+$heading: $primary;
+$body-text: color-mix(in srgb, #{$primary} 78%, #{$territory});
+$muted: color-mix(in srgb, #{$primary} 72%, #{$territory});
+$line: color-mix(in srgb, #{$primary} 12%, #{$territory});
+$btn-hover: color-mix(in srgb, #{$primary} 78%, #{$secondary});
+
+// ---------- Foundation ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: $body-text;
+  background-color: $territory;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: $font-head;
+  font-weight: 400;
+  color: $heading;
+}
+
+img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    --bs-gutter-x: 30px;
+    max-width: 1096px;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 1100;
+  padding: 10px 16px;
+  background-color: $territory;
+  color: $primary;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:focus {
+    top: 16px;
+  }
+}
+
+main {
+  display: block;
+}
+
+main > section {
+  position: relative;
+}
+
+// ---------- Shared type ----------
+.section-title {
+  margin-bottom: 0;
+  font-size: 36px;
+  line-height: 1.18;
+}
+
+.section-text {
+  margin-bottom: 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: $muted;
+}
+
+// ---------- Buttons and links ----------
+.zg-align-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+%btn-base {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  min-height: 43px;
+  padding: 10px 30px;
+  border: 1px solid transparent;
+  font-family: $font-body;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+
+  .bi {
+    font-size: 15px;
+    line-height: 1;
+  }
+}
+
+.btn-dark {
+  @extend %btn-base;
+  min-height: 47px;
+  background-color: $primary;
+  color: $territory;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $btn-hover;
+  }
+}
+
+.btn-light {
+  @extend %btn-base;
+  font-weight: 600;
+  background-color: $territory;
+  color: $primary;
+
+  &:hover,
+  &:focus-visible {
+    background-color: color-mix(in srgb, #{$territory} 86%, #{$secondary});
+  }
+}
+
+.btn-outline-light {
+  @extend %btn-base;
+  min-width: 155px;
+  min-height: 42px;
+  border-color: color-mix(in srgb, white 85%, transparent);
+  background-color: transparent;
+  color: #ffffff;
+
+  &:hover,
+  &:focus-visible {
+    background-color: #ffffff;
+    color: $primary;
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: $primary;
+  text-decoration: none;
+
+  // Underline on the label only, as in the screenshot.
+  text-decoration-line: underline;
+  text-underline-offset: 3px;
+
+  .bi {
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $secondary;
+  }
+}
+
+// ---------- Header ----------
+.site-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: transparent;
+}
+
+.header-row {
+  align-items: center;
+  min-height: 62px;
+  padding-top: 10px;
+}
+
+.brand-logo,
+.footer-brand-logo {
+  font-family: $font-head;
+  font-size: 22px;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.brand-logo {
+  color: #ffffff;
+}
+
+.header-nav-col {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 30px;
+  padding-left: 62px;
+}
+
+.site-menu {
+  display: flex;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 4px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    padding-block: 6px;
+    font-size: 14px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #ffffff;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-current="page"] {
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .header-nav-col {
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+
+  .header-actions {
+    min-width: 0;
+    justify-content: flex-end;
+  }
+}
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid color-mix(in srgb, white 60%, transparent);
+  background-color: transparent;
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media (max-width: 991.98px) {
+  .header-nav-col {
+    justify-content: flex-end;
+    padding-left: 12px;
+  }
+
+  .site-nav {
+    order: 2;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-menu {
+    position: absolute;
+    top: 100%;
+    left: 12px;
+    right: 12px;
+    display: none;
+    padding: 10px 24px 16px;
+    background-color: color-mix(in srgb, #{$secondary} 85%, black);
+  }
+
+  .site-header.menu-open .site-menu {
+    display: flex;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    width: 100%;
+
+    li {
+      width: 100%;
+    }
+
+    a {
+      width: 100%;
+      padding-block: 11px;
+    }
+  }
+}
+
+// ---------- Hero ----------
+.hero-section {
+  display: flex;
+  align-items: center;
+  min-height: 802px;
+  padding-block: 132px 168px;
+  background-image: url("https://images.unsplash.com/photo-1604145195376-e2c8195adf29?auto=format&fit=crop&w=2400&h=1600&q=80");
+  background-position: center 60%;
+  background-size: cover;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: $secondary;
+    opacity: 0.42;
+    pointer-events: none;
+  }
+
+  > .container {
+    width: 100%;
+  }
+
+  h1 {
+    max-width: 600px;
+    margin-bottom: 14px;
+    font-size: 58px;
+    line-height: 1.17;
+    color: #ffffff;
+  }
+}
+
+.hero-text {
+  max-width: 640px;
+  margin-bottom: 26px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #ffffff;
+}
+
+// ---------- About ----------
+.about-section {
+  padding-block: 93px 140px;
+  background-color: transparent;
+}
+
+.about-left-col {
+  padding-right: 27px;
+}
+
+.about-media {
+  line-height: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    vertical-align: top;
+  }
+}
+
+.about-text {
+  max-width: 470px;
+  margin-block: 37px 33px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.about-right-col {
+  padding-left: 27px;
+
+  .section-title {
+    max-width: 380px;
+    margin-bottom: 18px;
+  }
+}
+
+.about-lead {
+  max-width: 500px;
+  margin-bottom: 36px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: color-mix(in srgb, #{$primary} 84%, #{$territory});
+}
+
+.about-media-2 {
+  max-width: 448px;
+  margin-left: 29px;
+}
+
+// ---------- Amenities ----------
+.amenities-section {
+  padding-block: 0 100px;
+  background-color: transparent;
+}
+
+.amenities-head-row {
+  align-items: flex-end;
+  margin-bottom: 32px;
+
+  .section-title {
+    margin-bottom: 18px;
+  }
+
+  .section-text {
+    max-width: 480px;
+  }
+}
+
+.amenities-head-action .amenities-actions {
+  justify-content: flex-end;
+}
+
+.amenities-actions .btn-dark {
+  min-height: 44px;
+  min-width: 123px;
+}
+
+.amenity-cards-row {
+  --bs-gutter-x: 42px;
+}
+
+.amenity-cards-row > .clonable-card {
+  padding-block: 8px;
+}
+
+// On wide screens the row also absorbs the 12px card padding, so card content lines up
+// with the section headings exactly as in the screenshot.
+@media (min-width: 1200px) {
+  .amenity-cards-row {
+    --bs-gutter-x: 18px;
+  }
+
+  .reviews-row {
+    --bs-gutter-x: 58px;
+  }
+
+  .amenity-cards-row,
+  .reviews-row {
+    margin-inline: calc(var(--bs-gutter-x) * -0.5 - 12px);
+  }
+}
+
+.amenity-card {
+  height: 100%;
+  // Inner padding replaces part of the column gutter, so image positions match the
+  // screenshot and content keeps a gap if a background colour is added.
+  padding: 12px;
+
+  h3 {
+    margin-block: 24px 10px;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  p {
+    margin-bottom: 18px;
+    font-size: 15px;
+    line-height: 1.45;
+    color: $muted;
+  }
+}
+
+.amenity-media {
+  line-height: 0;
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 327 / 388;
+    vertical-align: top;
+  }
+}
+
+// ---------- Gallery ----------
+.gallery-section {
+  padding-block: 0 132px;
+  background-color: transparent;
+}
+
+.gallery-intro,
+.reviews-intro {
+  margin-bottom: 38px;
+  text-align: center;
+
+  .section-title {
+    margin-bottom: 18px;
+  }
+}
+
+.gallery-row {
+  --bs-gutter-x: 22px;
+
+  & + & {
+    margin-top: 22px;
+  }
+}
+
+.gallery-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.gallery-item {
+  line-height: 0;
+
+  img {
+    width: 100%;
+    vertical-align: top;
+  }
+}
+
+.gallery-item-small img {
+  height: 212px;
+}
+
+.gallery-item-large img {
+  height: 446px;
+}
+
+// ---------- Reviews ----------
+.reviews-section {
+  padding-block: 0 56px;
+  background-color: transparent;
+
+  .reviews-intro {
+    margin-bottom: 38px;
+  }
+}
+
+.reviews-row {
+  --bs-gutter-x: 82px;
+}
+
+.reviews-row > .clonable-card {
+  padding-block: 8px;
+}
+
+.review {
+  height: 100%;
+  padding: 12px 12px 26px;
+}
+
+.review-stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: $primary;
+}
+
+.review-text {
+  margin-bottom: 20px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: color-mix(in srgb, #{$primary} 82%, #{$territory});
+}
+
+.review-person {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  img {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+}
+
+.review-name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: $primary;
+}
+
+// ---------- Booking band ----------
+.booking-section {
+  display: flex;
+  align-items: center;
+  min-height: 580px;
+  padding-block: 110px;
+  background-image: url("https://images.unsplash.com/photo-1602584386319-fa8eb4361c2c?auto=format&fit=crop&w=2400&h=1160&q=80");
+  background-position: center;
+  background-size: cover;
+  isolation: isolate;
+  text-align: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: $secondary;
+    opacity: 0.62;
+    pointer-events: none;
+  }
+
+  > .container {
+    width: 100%;
+  }
+}
+
+.booking-inner {
+  max-width: 620px;
+  margin: 0 auto;
+
+  .section-title {
+    margin-bottom: 22px;
+    color: #ffffff;
+  }
+}
+
+.booking-text {
+  margin-bottom: 70px;
+  font-size: 14px;
+  color: #ffffff;
+}
+
+.booking-label {
+  margin-bottom: 14px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.booking-phone {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 16px;
+  font-size: 40px;
+  line-height: 1.2;
+  color: #ffffff;
+  text-decoration: none;
+
+  .bi {
+    font-size: 34px;
+    line-height: 1;
+  }
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+// ---------- Footer ----------
+.site-footer {
+  padding-top: 70px;
+  background-color: $territory;
+  color: $body-text;
+}
+
+.footer-row {
+  padding-bottom: 72px;
+}
+
+.footer-col {
+  padding-block: 8px;
+}
+
+.footer-brand-logo,
+.footer-title {
+  display: inline-block;
+  margin-bottom: 24px;
+  font-family: $font-head;
+  font-size: 20px;
+  line-height: 1.2;
+  color: color-mix(in srgb, #{$primary} 86%, #{$territory});
+}
+
+.footer-about,
+.footer-address {
+  max-width: 240px;
+  margin-bottom: 26px;
+  font-size: 15px;
+  line-height: 1.35;
+
+  a {
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  a {
+    font-size: 15px;
+    line-height: 1.3;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: $primary;
+      text-decoration: underline;
+    }
+  }
+}
+
+// Social icons use the approved icon-group structure: div.social-icons > a > i (no ul/li).
+// Anchors use minimum sizes, not fixed sizes, so a newly added text link grows instead of
+// being squeezed into an icon tile.
+.social-icons {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: -8px;
+
+  a {
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 30px;
+    min-height: 30px;
+    max-width: 100%;
+    padding: 4px 6px;
+    font-size: 15px;
+    line-height: 1.3;
+    color: color-mix(in srgb, #{$primary} 86%, #{$territory});
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: color 0.25s ease;
+
+    .bi {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: $secondary;
+    }
+  }
+}
+
+.footer-bottom {
+  border-top: 1px solid $line;
+}
+
+.footer-bottom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  padding-block: 26px 28px;
+  font-size: 14px;
+  color: $muted;
+}
+
+.footer-copy {
+  margin: 0;
+}
+
+.powered-by-zigrow-row {
+  display: flex;
+}
+
+.powered-by-zigrow {
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover,
+  &:focus-visible {
+    color: $primary;
+    text-decoration: underline;
+  }
+}
+
+// ---------- Back to top ----------
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 90;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 13px;
+  border: 0;
+  background-color: $primary;
+  color: $territory;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background-color: $btn-hover;
+  }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 1199.98px) {
+  .about-left-col {
+    padding-right: 30px;
+  }
+
+  .about-right-col {
+    padding-left: 15px;
+  }
+
+  .about-media-2 {
+    margin-left: 0;
+  }
+
+  .gallery-item-large img {
+    height: 380px;
+  }
+
+  .gallery-item-small img {
+    height: 179px;
+  }
+
+  .reviews-row {
+    --bs-gutter-x: 50px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .container {
+    --bs-gutter-x: 40px;
+  }
+
+  .hero-section {
+    min-height: 640px;
+
+    h1 {
+      font-size: 48px;
+    }
+  }
+
+  .about-section {
+    padding-block: 80px 90px;
+  }
+
+  .about-left-col {
+    padding-right: calc(var(--bs-gutter-x) * 0.5);
+  }
+
+  .about-right-col {
+    padding-top: 40px;
+    padding-left: calc(var(--bs-gutter-x) * 0.5);
+
+    .section-title {
+      max-width: none;
+    }
+  }
+
+  .about-media-1 {
+    max-width: 560px;
+  }
+
+  .amenities-section,
+  .gallery-section {
+    padding-bottom: 90px;
+  }
+
+  .amenities-head-action .amenities-actions {
+    justify-content: flex-start;
+    margin-top: 22px;
+  }
+
+  .amenity-cards-row {
+    --bs-gutter-x: 30px;
+  }
+
+  .gallery-item-large img {
+    height: 290px;
+  }
+
+  .gallery-item-small img {
+    height: 134px;
+  }
+
+  .reviews-row {
+    --bs-gutter-x: 40px;
+  }
+
+  .booking-section {
+    min-height: 0;
+    padding-block: 90px;
+  }
+
+  .booking-text {
+    margin-bottom: 44px;
+  }
+
+  .footer-row {
+    padding-bottom: 50px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .hero-section {
+    min-height: 600px;
+    padding-top: 130px;
+
+    h1 {
+      font-size: 40px;
+    }
+  }
+
+  .section-title {
+    font-size: 31px;
+  }
+
+  .gallery-row,
+  .gallery-stack {
+    row-gap: 16px;
+  }
+
+  .gallery-row + .gallery-row {
+    margin-top: 16px;
+  }
+
+  .gallery-stack {
+    gap: 16px;
+  }
+
+  .gallery-item-large img,
+  .gallery-item-small img {
+    height: auto;
+    aspect-ratio: 3 / 2;
+  }
+
+  .booking-phone {
+    font-size: 32px;
+
+    .bi {
+      font-size: 27px;
+    }
+  }
+}
+
+@media (max-width: 399.98px) {
+  .brand-logo {
+    font-size: 19px;
+  }
+
+  .header-actions .btn-outline-light {
+    min-width: 0;
+    padding-inline: 12px;
+    letter-spacing: 1px;
+  }
+
+  .hero-section h1 {
+    font-size: 34px;
+  }
+
+  .section-title {
+    font-size: 27px;
+  }
+
+  .booking-phone {
+    font-size: 26px;
+
+    .bi {
+      font-size: 22px;
+    }
+  }
+}

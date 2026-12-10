@@ -359,15 +359,14 @@ main > section {
 .hero-portrait {
   position: relative;
   flex: 0 0 auto;
-  width: 470px;
-  max-width: 100%;
-  aspect-ratio: 1/1;
+  width: max-content;
+  max-width: min(var(--portrait-w, 470px), 100%);
   margin-left: -20px;
   margin-bottom: -10px;
 }
 @media (min-width: 992px) {
   .hero-portrait {
-    max-width: none;
+    max-width: var(--portrait-w, 470px);
     margin-bottom: -100px;
   }
 }
@@ -382,7 +381,8 @@ main > section {
 }
 .hero-portrait img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 1/1;
   border-radius: 50%;
   object-position: center top;
 }
@@ -544,11 +544,12 @@ main > section {
   margin-right: -70px;
   border-radius: 50%;
   overflow: hidden;
-  background-color: color-mix(in srgb, var(--territory-colors, #f6e8e5) 6%, white);
 }
 .about-portrait img {
   width: 100%;
   height: 100%;
+  border-radius: 50%;
+  background-color: color-mix(in srgb, var(--territory-colors, #f6e8e5) 6%, white);
   object-position: center top;
 }
 
@@ -1136,7 +1137,7 @@ form.contact-form[data-zigrow-form] > button[type=submit] {
 
 @media (max-width: 1199.98px) {
   .hero-portrait {
-    width: 330px;
+    --portrait-w: 330px;
     margin-left: 0;
   }
   .about-portrait {
@@ -1180,7 +1181,7 @@ form.contact-form[data-zigrow-form] > button[type=submit] {
     padding-top: 50px;
   }
   .hero-portrait {
-    width: 380px;
+    --portrait-w: 380px;
     margin-left: 0;
   }
   .videos-head h2 {
@@ -1266,7 +1267,7 @@ form.contact-form[data-zigrow-form] > button[type=submit] {
     font-size: 34px;
   }
   .hero-portrait {
-    width: 300px;
+    --portrait-w: 300px;
   }
   .videos-head {
     padding: 16px 20px;
@@ -1310,7 +1311,7 @@ form.contact-form[data-zigrow-form] > button[type=submit] {
     font-size: 30px;
   }
   .hero-portrait {
-    width: 250px;
+    --portrait-w: 250px;
   }
   .social-item h3 {
     font-size: 22px;

@@ -303,17 +303,19 @@ main > section {
   list-style: none;
 }
 
+// Icon-group structure: div.social-icons > a > i (no ul/li), so the Builder offers Add Icon, not a text Add Link.
 .header-social {
+  flex-direction: row;
   gap: 8px 14px;
-
-  li {
-    min-width: 0;
-    max-width: 100%;
-  }
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
 
   // Generic anchor grows with Builder-added text; icon-only links stay compact.
   a {
     display: inline-flex;
+    flex: 0 0 auto;
+    flex-direction: row;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;

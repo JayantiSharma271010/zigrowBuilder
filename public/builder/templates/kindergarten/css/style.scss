@@ -549,16 +549,18 @@ main > section {
   justify-content: flex-end;
 }
 
+// The frame lines are a pseudo-element of .about-media; the wrapper shrink-wraps the photo
+// (max-content) so the lines follow the photo when it is resized in the Builder.
 .about-media {
   position: relative;
-  width: 330px;
-  max-width: 100%;
-  aspect-ratio: 330 / 505;
+  width: max-content;
+  max-width: min(330px, 100%);
   margin-right: 8px;
 
   img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 330 / 505;
   }
 
   // Hand-drawn style frame lines from the design.

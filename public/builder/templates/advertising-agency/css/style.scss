@@ -726,6 +726,7 @@ main > section {
   img {
     width: 100%;
     height: 100%;
+    border-radius: 50%;
     object-position: center top;
     vertical-align: middle;
   }
@@ -828,9 +829,12 @@ main > section {
   color: #555555;
 }
 
+// The decorative hatch accents are pseudo-elements of .case-media; the wrapper shrink-wraps
+// the photo (fit-content) so the accents follow the photo when it is resized in the Builder.
 .case-media {
   position: relative;
-  max-width: 479px;
+  width: fit-content;
+  max-width: min(479px, 100%);
   margin-left: auto;
 
   &::before,
@@ -866,14 +870,14 @@ main > section {
 .case-media-frame {
   position: relative;
   z-index: 1;
-  aspect-ratio: 479 / 320;
-  overflow: hidden;
+  line-height: 0;
   text-align: center;
 
   img {
     width: 100%;
-    height: 100%;
-    vertical-align: middle;
+    height: auto;
+    aspect-ratio: 479 / 320;
+    vertical-align: top;
   }
 }
 
