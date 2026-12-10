@@ -250,6 +250,34 @@
   top: 8%;
 }
 
+#link-popup .vvv-link-appearance {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 8px 14px;
+  border: 1px solid #d9d0ff;
+  border-radius: 6px;
+  background: #f5f2ff;
+  color: var(--zigrow-primary-color, #5b3df2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#link-popup .vvv-link-appearance i {
+  font-size: 16px;
+  line-height: 1;
+}
+
+#link-popup .vvv-link-appearance:hover {
+  background: #ebe5ff;
+}
+#link-popup .vvv-link-appearance:hover {
+  text-decoration: none;
+}
+
 #link-popup .link-invalid {
   border: 1px solid #dc3545 !important;
   background-image: none !important;

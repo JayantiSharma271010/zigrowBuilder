@@ -1460,17 +1460,18 @@ Vvveb.WysiwygEditor = {
       if (selection && selection.rangeCount > 0) {
         range = selection.getRangeAt(0);
 
-        if (selection.isCollapsed) {
-          element = selection.anchorNode && selection.anchorNode.parentNode;
-        } else if (
-          selection.anchorNode === selection.focusNode &&
-          selection.anchorOffset === 0 &&
-          (selection.focusNode.nodeType === 3
-            ? selection.focusOffset === selection.focusNode.length
-            : selection.focusOffset === selection.focusNode.childNodes.length)
-        ) {
-          element = selection.anchorNode.parentNode;
-        } else {
+     if (selection.isCollapsed) {
+  element = selection.anchorNode && selection.anchorNode.parentNode;
+} else if (
+  tag !== "a" &&
+  selection.anchorNode === selection.focusNode &&
+  selection.anchorOffset === 0 &&
+  (selection.focusNode.nodeType === 3
+    ? selection.focusOffset === selection.focusNode.length
+    : selection.focusOffset === selection.focusNode.childNodes.length)
+) {
+  element = selection.anchorNode.parentNode;
+} else {
           // collect fully-selected ancestors
           (function collectFullySelectedAncestors() {
             let common = range.commonAncestorContainer;
@@ -1574,15 +1575,19 @@ Vvveb.WysiwygEditor = {
               if (element.parentNode) element.parentNode.normalize();
             } catch (e) { }
 
-            // remove adjacent whitespace text nodes first
-            removeAdjacentWhitespaceText(element);
-
-            // remove empty siblings around the new element
-            removeEmptyElementSiblings(element);
+            // Preserve surrounding text and formatting during link creation
+if (tag !== "a") {
+  removeAdjacentWhitespaceText(element);
+  removeEmptyElementSiblings(element);
+}
 
             // If an ancestor that we recorded now contains ONLY the inserted element (and maybe whitespace),
             // replace that ancestor with the element to remove the empty wrapper.
-            for (let i = 0; i < ancestorsFullySelected.length; i++) {
+           for (
+  let i = 0;
+  tag !== "a" && i < ancestorsFullySelected.length;
+  i++
+) {
               const anc = ancestorsFullySelected[i];
               if (!anc || !anc.parentNode) continue;
               if (anc === element || anc.contains(element) === false) {
@@ -1864,36 +1869,53 @@ Vvveb.WysiwygEditor = {
     const dropdownMenuButton = document.getElementById("dropdownMenuButton");
 
     // visually-disabled style + click-block are already handled by CSS + the disabled prop
-    function setLinkBtnEnabled(enabled) {
-      if (enabled) {
-        linkBtn.classList.remove("toolbar-btn-disabled");
-        textAlignButtondiv.classList.add("toolbar-btn-disabled");
-        if (Vvveb.Builder?.selectedEl?.tagName === "A") {
-          linkBtn.setAttribute("data-bs-original-title", "Edit Link");
-        } else {
-          linkBtn.setAttribute("data-bs-original-title", "Create Link");
-        }
+  function getActiveTextLink() {
+  const el = self.isActive ? self.element : null;
 
-        dropdownMenuButton.disabled = true;
-        textAlignButtondiv.setAttribute(
-          "data-bs-original-title",
-          "Remove highlight to enable it"
-        );
-      } else {
-        linkBtn.classList.add("toolbar-btn-disabled");
-        if (Vvveb.Builder?.selectedEl?.tagName === "A") {
-          linkBtn.setAttribute("data-bs-original-title", "Edit Link");
-        } else {
-          linkBtn.setAttribute(
-            "data-bs-original-title",
-            "Select text to enable this feature"
-          );
-        }
-        textAlignButtondiv.classList.remove("toolbar-btn-disabled");
-        dropdownMenuButton.disabled = false;
-        textAlignButtondiv.setAttribute("data-bs-original-title", "Text Align");
-      }
-    }
+  if (!el || el.tagName !== "A") return null;
+
+  return Vvveb.LinkEditor?.canEditAppearance(el)
+    ? el
+    : null;
+}
+
+function setLinkBtnEnabled(enabled) {
+  const activeLink = getActiveTextLink();
+  const canEditLink = Boolean(activeLink);
+
+  linkBtn.classList.toggle(
+    "toolbar-btn-disabled",
+    !enabled && !canEditLink
+  );
+
+  linkBtn.classList.toggle(
+    "texteditortoolbaractive",
+    canEditLink
+  );
+
+  const title = canEditLink
+    ? "Edit link settings"
+    : enabled
+      ? "Create link"
+      : "Select text to enable this feature";
+
+  linkBtn.setAttribute("data-bs-original-title", title);
+  linkBtn.setAttribute("aria-label", title);
+
+  textAlignButtondiv.classList.toggle(
+    "toolbar-btn-disabled",
+    enabled
+  );
+
+  dropdownMenuButton.disabled = enabled;
+
+  textAlignButtondiv.setAttribute(
+    "data-bs-original-title",
+    enabled
+      ? "Remove highlight to enable it"
+      : "Text Align"
+  );
+}
 
     function hasNonEmptySelectionInIframe() {
       try {
@@ -1910,6 +1932,8 @@ Vvveb.WysiwygEditor = {
     function updateLinkBtnState() {
       setLinkBtnEnabled(hasNonEmptySelectionInIframe());
     }
+
+    self.updateLinkBtnState = updateLinkBtnState;
 
     // hook selection changes inside the editable iframe
     (function attachIframeSelectionListeners() {
@@ -1934,86 +1958,70 @@ Vvveb.WysiwygEditor = {
     // For the selection change enable/disable the link-btn
 
     // Amit has made some changes that starts from here
-    document.getElementById("link-btn").addEventListener("click", function (e) {
-      e.preventDefault();
+   // Link Editor - Create or edit selected text link
+if (!linkBtn._zgLinkClickBound) {
+  linkBtn._zgLinkClickBound = true;
+linkBtn.addEventListener("click", function (e) {
+  e.preventDefault();
 
-      // call the editor helper if available
-      if (typeof self.atageditorSetStyle === "function") {
-        self.atageditorSetStyle("a");
-      } else {
-        console.warn("atageditorSetStyle is not available");
-      }
+  const activeLink = getActiveTextLink();
 
-      // allow a short time for the editor to create/select the <a>
-      setTimeout(function () {
-        // try to read selection from editor iframe if present, otherwise from main doc
-        const frameWin =
-          (window.Vvveb && Vvveb.Builder && Vvveb.Builder.frameWindow) || null;
-        const sel = frameWin
-          ? frameWin.getSelection && frameWin.getSelection()
-          : window.getSelection && window.getSelection();
+  if (activeLink) {
+    Vvveb.LinkEditor.open(activeLink);
+    return;
+  }
 
-        // get the selected element (editor usually tracks this)
-        let selected =
-          (window.Vvveb && Vvveb.Builder && Vvveb.Builder.selectedEl) || null;
+  if (!hasNonEmptySelectionInIframe()) return;
 
-        // DOM elements for popup inputs
-        const linkInput = document.getElementById("popup-link-input");
-        const linkTarget = document.getElementById("popup-link-target");
-        const popup = document.getElementById("link-popup");
+    const win = Vvveb.Builder?.iframe?.contentWindow;
+    const selection = win?.getSelection();
+    const editEl = self.element;
 
-        if (!popup || !linkInput) return; // required elements missing
+    if (!selection || !selection.rangeCount || !editEl) return;
 
-        // if selected isn't an anchor, try to find an <a> at the caret/selection
-        if (!selected || selected.tagName !== "A") {
-          if (sel && sel.rangeCount) {
-            let node = sel.anchorNode;
-            // climb out of text nodes
-            while (node && node.nodeType === 3) node = node.parentNode;
-            // climb ancestors to find nearest <a>
-            let anchor = node;
-            while (
-              anchor &&
-              anchor !== (frameWin ? frameWin.document : document) &&
-              anchor.tagName !== "A"
-            ) {
-              anchor = anchor.parentNode;
-            }
-            if (anchor && anchor.tagName === "A") {
-              selected = anchor;
-              // update builder selected element if available
-              if (window.Vvveb && Vvveb.Builder)
-                Vvveb.Builder.selectedEl = anchor;
-            }
-          }
-        }
+    const range = selection.getRangeAt(0);
 
-        if (!selected || selected.tagName !== "A") {
-          // nothing to edit (optionally you could create a new <a> here)
-          return;
-        }
+    if (!editEl.contains(range.commonAncestorContainer)) return;
 
-        // fill popup fields
-        linkInput.value = selected.getAttribute("href") || "";
-        if (linkTarget)
-          linkTarget.checked = selected.getAttribute("target") === "_blank";
+    const startEl =
+      range.startContainer.nodeType === 3
+        ? range.startContainer.parentElement
+        : range.startContainer;
 
-        // show popup (replace with your modal API if needed)
-        popup.style.display = "block";
+    const endEl =
+      range.endContainer.nodeType === 3
+        ? range.endContainer.parentElement
+        : range.endContainer;
 
-        // focus input
-        setTimeout(function () {
-          try {
-            linkInput.focus();
-            linkInput.select && linkInput.select();
-          } catch (err) {
-            console.warn("Could not focus link input", err);
-          }
-        }, 80);
-      }, 80); // adjust delay if necessary; prefer a real event if atageditorSetStyle emits one
+    const startLink = startEl.closest?.("a");
+    const endLink = endEl.closest?.("a");
 
-      return false;
-    });
+    // Open existing link instead of creating a nested anchor
+    if (startLink && startLink === endLink) {
+      Vvveb.Builder.selectNode(startLink);
+      Vvveb.LinkEditor.open(startLink);
+      return;
+    }
+
+    // Do not create a new link across an existing link
+    const hasExistingLink = Array.from(
+      editEl.querySelectorAll("a")
+    ).some((link) => range.intersectsNode(link));
+
+    if (startLink || endLink || hasExistingLink) return;
+
+    const linkEl = self.atageditorSetStyle("a");
+
+    if (!linkEl || linkEl.tagName !== "A") return;
+
+    // Allow existing builder selection logic to complete
+    setTimeout(() => {
+      if (!linkEl.isConnected) return;
+
+      Vvveb.LinkEditor.open(linkEl);
+    }, 0);
+  });
+}
     // Amit has made some changes that ends here
 
     // Custom Modification - Jayanti Changes - For important color and font size
@@ -2477,6 +2485,7 @@ Vvveb.WysiwygEditor = {
     document.getElementById("form-edit-options").style.display = "none";
     document.getElementById("hovering-options").style.display = "none";
     document.getElementById("mask-popup").style.display = "none";
+    this.updateLinkBtnState?.();
     // === custom patch end ===
     // Custom Modification Ends Here - Jayanti - 25-09-25 (Fix for issue when clicking on text element the select box is not shown properly)
   },
@@ -2497,6 +2506,7 @@ Vvveb.WysiwygEditor = {
       if (editorUi) editorUi.style.display = "none";
 
       this.isActive = false;
+      this.updateLinkBtnState?.();
 
       // Prefer getAttribute('style') (preserves original attribute text). Fallback to cssText.
       const getStyleText = (el) => {
@@ -19136,12 +19146,12 @@ init() {
         this._buttonToggleUndoSnapshot = this.el.parentElement.innerHTML;
     }
 
-    this.pendingButtonMode = !!e.target.checked;
+  this.pendingButtonMode = !!e.target.checked;
 
-    this.toggleButtonCustomization(this.pendingButtonMode);
+// Live preview only. Undo mutation will be committed on Apply.
+this.applyButtonShellFromToggle(this.pendingButtonMode);
 
-    // Live preview only. Undo mutation will be committed on Apply.
-    this.applyButtonShellFromToggle(this.pendingButtonMode);
+this.toggleButtonCustomization(this.pendingButtonMode);
 });
     }
 
@@ -19153,6 +19163,35 @@ init() {
       e.preventDefault();
       this.apply();
     });
+    const editAppearance = this.modal.querySelector(
+  "#link-edit-appearance"
+);
+
+if (editAppearance && !editAppearance._bound) {
+  editAppearance._bound = true;
+
+  editAppearance.addEventListener("click", (e) => {
+    e.preventDefault();
+
+    if (
+      this.pendingButtonMode ||
+      !this.canEditAppearance()
+    ) {
+      return;
+    }
+
+    // Save current link changes before opening Text Editor
+    const linkEl = this.apply();
+
+    if (!linkEl || !linkEl.isConnected) return;
+
+    Vvveb.Builder.selectNode(linkEl);
+
+    Vvveb.WysiwygEditor._lastDblClickCoords = null;
+
+    Vvveb.WysiwygEditor.edit(linkEl);
+  });
+}
     const close = () => this.close();
     this.modal.querySelector("#link-cancel").addEventListener("click", close);
     this.modal.querySelector("#link-close-x").addEventListener("click", close);
@@ -19380,8 +19419,27 @@ this.styleCleared.borderColor = true;
     });
   },
 
-  open(el) {
-    this.el = el;
+open(el) {
+  if (!el) return;
+
+  if (
+    Vvveb.WysiwygEditor.isActive &&
+    Vvveb.WysiwygEditor.element === el
+  ) {
+    TextLiveTracker.flush();
+
+    Vvveb.WysiwygEditor.destroy(el);
+
+    Vvveb.Builder.texteditEl = null;
+    Vvveb.Builder.selectPadding = 0;
+
+    document.getElementById("select-box")
+      ?.classList.remove("text-edit");
+
+    Vvveb.Builder.selectNode(el);
+  }
+
+  this.el = el;
 
     this.wasBuilderConvertedButton =
       this.el.getAttribute("data-btn-converted") === "true";
@@ -20256,13 +20314,109 @@ const oldLinkParent =
             const newText = (textInput.value || "").trim();
             if (!newText) return;
 
-            const linkEl = this.el;
-            const iconEl = linkEl.querySelector("i");
+           const linkEl = this.el;
 
-            if (!iconEl) {
-                linkEl.textContent = newText;
-                return;
-            }
+// Preserve formatting for normal text links
+if (
+    !linkEl.hasAttribute("data-btn") &&
+    !this.pendingButtonMode &&
+    !this.wasBuilderConvertedButton
+) {
+    const currentText = linkEl.textContent || "";
+
+    // Do not replace HTML when link text is unchanged
+    if (currentText.trim() === newText) return;
+
+    const doc = linkEl.ownerDocument;
+    const walker = doc.createTreeWalker(
+        linkEl,
+        NodeFilter.SHOW_TEXT
+    );
+
+    const textNodes = [];
+    let node;
+
+    while ((node = walker.nextNode())) {
+        textNodes.push(node);
+    }
+
+    if (!textNodes.length) {
+        linkEl.appendChild(doc.createTextNode(newText));
+        return;
+    }
+
+    const updatedText = currentText.trim()
+        ? currentText.match(/^\s*/)[0] +
+          newText +
+          currentText.match(/\s*$/)[0]
+        : newText;
+
+    let start = 0;
+    let oldEnd = currentText.length;
+    let newEnd = updatedText.length;
+
+    // Preserve unchanged text and its formatting
+    while (
+        start < oldEnd &&
+        start < newEnd &&
+        currentText[start] === updatedText[start]
+    ) {
+        start++;
+    }
+
+    while (
+        oldEnd > start &&
+        newEnd > start &&
+        currentText[oldEnd - 1] === updatedText[newEnd - 1]
+    ) {
+        oldEnd--;
+        newEnd--;
+    }
+
+    const replacement = updatedText.slice(start, newEnd);
+    let offset = 0;
+    let inserted = false;
+
+    textNodes.forEach((textNode) => {
+        const value = textNode.nodeValue || "";
+        const length = value.length;
+
+        const left = Math.max(
+            0,
+            Math.min(length, start - offset)
+        );
+
+        const right = Math.max(
+            0,
+            Math.min(length, oldEnd - offset)
+        );
+
+        let updatedValue = value.slice(0, left);
+
+        if (!inserted && start <= offset + length) {
+            updatedValue += replacement;
+            inserted = true;
+        }
+
+        updatedValue += value.slice(right);
+
+        if (value !== updatedValue) {
+            textNode.nodeValue = updatedValue;
+        }
+
+        offset += length;
+    });
+
+    return;
+}
+
+// Existing button and icon functionality
+const iconEl = linkEl.querySelector("i");
+
+if (!iconEl) {
+    linkEl.textContent = newText;
+    return;
+}
 
             const iconHTML = iconEl.outerHTML;
             const trimmedOld = (oldHtml || "").trim();
@@ -20518,9 +20672,14 @@ const newLinkParent = linkUndoTarget.innerHTML;
         newValue: newLinkParent,
       });
     }
-    this.el.removeAttribute("data-temp-link");
-    this.wasTemporaryLink = false;
-    this.close(true);
+   this.el.removeAttribute("data-temp-link");
+this.wasTemporaryLink = false;
+
+const appliedLink = this.el;
+
+this.close(true);
+
+return appliedLink;
   },
 
   _sectionsOptions() {
@@ -20973,6 +21132,52 @@ ${sel}:active::after {
     return color; // fallback
   },
 
+  canEditAppearance(el = this.el) {
+  if (!el || el.tagName !== "A") return false;
+
+  if (
+    el.hasAttribute("data-btn") ||
+    el.hasAttribute("data-btn-converted") ||
+    el.hasAttribute("data-zg-image-link") ||
+    el.closest("[data-logo]") ||
+    el.querySelector("img, picture, video, iframe")
+  ) {
+    return false;
+  }
+
+  const hasTemplateButtonClass =
+    el.classList.contains("btn") ||
+    el.className.toLowerCase().includes("button") ||
+    el.className.toLowerCase().includes("btn-");
+
+  if (hasTemplateButtonClass) return false;
+
+  return Boolean(el.textContent.trim());
+},
+
+canEditAppearance(el = this.el) {
+  if (!el || el.tagName !== "A") return false;
+
+  if (
+    el.hasAttribute("data-btn") ||
+    el.hasAttribute("data-btn-converted") ||
+    el.hasAttribute("data-zg-image-link") ||
+    el.closest("[data-logo]") ||
+    el.querySelector("img, picture, video, iframe")
+  ) {
+    return false;
+  }
+
+  const hasTemplateButtonClass =
+    el.classList.contains("btn") ||
+    el.className.toLowerCase().includes("button") ||
+    el.className.toLowerCase().includes("btn-");
+
+  if (hasTemplateButtonClass) return false;
+
+  return Boolean(el.textContent.trim());
+}, 
+
   toggleButtonCustomization(show) {
     if (!this.modal) return;
 
@@ -21006,6 +21211,17 @@ ${sel}:active::after {
         ? "What do you want this button to do?"
         : "What do you want this link to do?";
     }
+
+    const editAppearance = this.modal.querySelector(
+  "#link-edit-appearance"
+);
+
+if (editAppearance) {
+  editAppearance.style.display =
+    !show && this.canEditAppearance()
+      ? "inline-flex"
+      : "none";
+}
 
     wrap.style.display = show ? "" : "none";
   },
@@ -21513,18 +21729,6 @@ shouldShowButtonToggle() {
   Vvveb.LinkEditor.init();
 })();
 
-// Amit has started code added for the link inputs pop up when we add the anchor tag
-const btn = document.getElementById("link-btn");
-btn.addEventListener("click", () => {
-  setTimeout(() => {
-    const el = Vvveb?.Builder?.selectedEl;
-    if (!el || el.tagName !== "A") return;
-    Vvveb.LinkEditor.open(el);
-    // init once DOM is ready
-    Vvveb.LinkEditor.init();
-  }, 80);
-});
-// Amit has ended code added for the link inputs pop up when we add the anchor tag
 
 // Amit's code for the save-btn reset
 document.getElementById("save-btn").addEventListener("click", () => {
@@ -30548,20 +30752,9 @@ if (iconContext?.iconEl) {
 
   //   4) Links -> open link editor
 // Header/Nav/Footer text links -> open Link Editor
+// Text links -> open Link Editor
 CanvasInteractions.register({
-  selector: `
-    nav a:not([data-btn]),
-    footer ul a:not([data-btn]),
-    footer ol a:not([data-btn]),
-    [data-section="footer"] ul a:not([data-btn]),
-    [data-section="footer"] ol a:not([data-btn]),
-    [data-section="footer-section"] ul a:not([data-btn]),
-    [data-section="footer-section"] ol a:not([data-btn]),
-    #footer ul a:not([data-btn]),
-    #footer ol a:not([data-btn]),
-    #footer-section ul a:not([data-btn]),
-    #footer-section ol a:not([data-btn])
-  `,
+  selector: "a:not([data-btn]):not([data-bs-toggle]):not([data-toggle]):not([data-bs-slide]):not([data-slide]):not([data-bs-slide-to]):not([data-slide-to]):not([role='tab'])",
   tip: "Double click to edit link",
 
   resolveTarget(matchEl, originalTarget) {
@@ -30928,25 +31121,34 @@ const TextLiveTracker = {
     });
   },
 
-  record: function () {
-    clearTimeout(this.timer);
-    this.timer = setTimeout(() => {
-      const newContent = this.activeElement.innerHTML
-        .replace(/\u00A0/g, "")
-        .trim();
+ record: function () {
+  clearTimeout(this.timer);
 
-      if (this.oldContent !== newContent) {
-        Vvveb.Undo.addMutation({
-          type: "characterData",
-          target: this.activeElement,
-          oldValue: this.oldContent,
-          newValue: newContent,
-        });
+  this.timer = setTimeout(() => {
+    this.flush();
+  }, 300);
+},
 
-        this.oldContent = newContent;
-      }
-    }, 300);
-  },
+flush: function () {
+  clearTimeout(this.timer);
+
+  if (!this.activeElement) return;
+
+  const newContent = this.activeElement.innerHTML
+    .replace(/\u00A0/g, "")
+    .trim();
+
+  if (this.oldContent !== newContent) {
+    Vvveb.Undo.addMutation({
+      type: "characterData",
+      target: this.activeElement,
+      oldValue: this.oldContent,
+      newValue: newContent,
+    });
+
+    this.oldContent = newContent;
+  }
+},
 
   stop: function () {
     if (this.observer) this.observer.disconnect();
