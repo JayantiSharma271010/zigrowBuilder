@@ -29295,6 +29295,228 @@ html[data-bs-theme="dark"] .color-divider {
 #global-style-panel .vvv-step-title {
   font-weight: 700;
 }
+/* Custom Modification - Jayanti - Global Font Size */
+
+/* Responsive device controls */
+
+#global-step-font-size .vvv-font-size-device-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+#global-step-font-size .vvv-font-size-device {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 5px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #5d637c;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#global-step-font-size .vvv-font-size-device i {
+  font-size: 17px;
+}
+
+#global-step-font-size .vvv-font-size-device.active {
+  border-color: var(--zigrow-primary-color, #5b3df2);
+  background: #f4f0fc;
+  color: var(--zigrow-primary-color, #5b3df2);
+}
+
+/* Font size detection message */
+
+#global-step-font-size .vvv-font-size-status {
+  background: #f4f0fc;
+  color: #5b3df2;
+  padding: 9px 10px;
+  border-radius: 7px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* Custom Modification - Jayanti - Font Size Scroll */
+
+#global-style-panel.is-font-size-step {
+  flex-direction: column;
+  min-height: 0;
+  max-height: calc(
+    100dvh - var(--builder-header-top-height, 35px)
+    - var(--builder-bottom-panel-height, 35px) - 12px
+  );
+  overflow: hidden;
+}
+
+#global-style-panel.is-font-size-step > .card-header {
+  flex-shrink: 0;
+}
+
+#global-style-panel.is-font-size-step > .card-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+#global-style-panel.is-font-size-step .sub-header {
+  flex-shrink: 0;
+}
+
+#global-step-font-size {
+  flex-direction: column;
+  min-height: 0;
+}
+
+#global-step-font-size > :not(#global-font-size-list) {
+  flex-shrink: 0;
+}
+
+#global-font-size-list {
+  flex: 0 1 365px;
+  min-height: 0;
+  padding: 6px 12px;
+  overscroll-behavior-y: contain;
+}
+
+/* Custom Modification Ends Here - Jayanti */
+
+/* Font size input rows */
+
+#global-step-font-size .vvv-font-size-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+#global-step-font-size .vvv-font-size-row:last-child {
+  border-bottom: 0;
+}
+
+#global-step-font-size .vvv-font-size-row label {
+  margin-bottom: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #5d637c;
+}
+
+#global-step-font-size .vvv-font-size-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#global-step-font-size .vvv-font-size-input {
+  width: 76px;
+  text-align: center;
+}
+
+#global-step-font-size .vvv-font-size-note {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+/* Global Color Override */
+
+#global-step-colors .vvv-global-color-override {
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #e8e1fa;
+  border-radius: 8px;
+  background: #f4f0fc;
+}
+
+#global-step-colors .vvv-color-override-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #262626;
+  margin-bottom: 0;
+}
+
+#global-step-colors .vvv-color-override-description {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #6b6b85;
+  margin-top: 6px;
+}
+
+/* Color override switch */
+
+#global-step-colors .vvv-color-switch {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 34px;
+  height: 19px;
+  cursor: pointer;
+}
+
+#global-step-colors .vvv-color-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  z-index: 1;
+  cursor: inherit;
+}
+
+#global-step-colors .vvv-color-switch-track {
+  position: absolute;
+  inset: 0;
+  background: #c4c6cf;
+  border-radius: 20px;
+  transition: background 0.2s ease;
+}
+
+#global-step-colors .vvv-color-switch-track::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s ease;
+}
+
+#global-step-colors .vvv-color-switch input:checked
++ .vvv-color-switch-track {
+  background: var(--zigrow-primary-color, #5b3df2);
+}
+
+#global-step-colors .vvv-color-switch input:checked
++ .vvv-color-switch-track::before {
+  transform: translateX(15px);
+}
+
+#global-step-colors .vvv-color-switch input:focus-visible
++ .vvv-color-switch-track {
+  outline: 2px solid #5b3df2;
+  outline-offset: 3px;
+}
+
+#global-step-colors .vvv-color-switch input:disabled {
+  cursor: default;
+}
+
+/* Custom Modification Ends Here - Jayanti */
 
 .global-logo-card {
   border: 1px solid #e9e9f3;
