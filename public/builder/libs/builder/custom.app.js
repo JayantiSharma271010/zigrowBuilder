@@ -1837,6 +1837,59 @@ this.button.setAttribute(
     this.selectedSurface = surface;
     this.element = surface;
     this.originalStyle = target.getAttribute("style") || "";
+
+    // Custom Modification - Jayanti - Global Surface Color Tracking
+
+this._globalSurfaceColorTracking = null;
+
+const colorOverride = window.Vvveb?.GlobalColorOverride;
+
+if (colorOverride) {
+
+    const originalStyle = target.getAttribute("style");
+
+    let originalRole = null;
+
+    try {
+
+        colorOverride.remember(target, "background-color");
+
+        originalRole = target.style
+            .getPropertyValue(
+                colorOverride.roleKey("background-color")
+            )
+            .trim();
+
+    } finally {
+
+        if (originalStyle === null) {
+            target.removeAttribute("style");
+        } else {
+            target.setAttribute("style", originalStyle);
+        }
+
+    }
+
+    this._globalSurfaceColorTracking = {
+
+        target,
+
+        role: originalRole,
+
+        colorEdited: false,
+
+        originalBackground: target.style.background,
+
+        originalColor: target.style.backgroundColor,
+
+        originalImage: target.style.backgroundImage
+
+    };
+
+}
+
+// Custom Modification Ends Here - Jayanti
+
     this.isPopupOpen = true;
     this.isMediaReturnHoverLocked = false;
     this.contrastRequestId += 1;
@@ -2437,6 +2490,16 @@ previewColor: function () {
 
     this.appliedMode = "color";
 
+    // Custom Modification - Jayanti - Track Surface Color Preview
+
+if (this._globalSurfaceColorTracking?.target === target) {
+
+    this._globalSurfaceColorTracking.colorEdited = true;
+
+}
+
+// Custom Modification Ends Here - Jayanti
+
     this.clearSurfaceBackground(target);
 
    
@@ -2503,7 +2566,65 @@ applyChanges: function () {
 
     if (!surface || !target) return;
 
-   
+   // Custom Modification - Jayanti - Commit Global Surface Color
+
+const tracking = this._globalSurfaceColorTracking;
+
+const colorOverride = window.Vvveb?.GlobalColorOverride;
+
+if (colorOverride && tracking?.target === target) {
+
+    const backgroundChanged =
+
+        tracking.originalBackground !== target.style.background ||
+
+        tracking.originalColor !== target.style.backgroundColor ||
+
+        tracking.originalImage !== target.style.backgroundImage;
+
+    if (backgroundChanged) {
+
+        const slot = "background-color";
+
+        target.style.removeProperty(
+            colorOverride.roleKey(slot)
+        );
+
+        target.style.removeProperty(
+            colorOverride.valueKey(slot)
+        );
+
+        if (
+
+            tracking.colorEdited &&
+
+            this.appliedMode === "color" &&
+
+            colorOverride.roles.includes(tracking.role) &&
+
+            target.ownerDocument.defaultView
+                .getComputedStyle(target)
+                .backgroundImage === "none"
+
+        ) {
+
+            target.style.setProperty(
+                colorOverride.roleKey(slot),
+                tracking.role
+            );
+
+            colorOverride.commit(target, slot);
+
+        }
+
+    }
+
+}
+
+this._globalSurfaceColorTracking = null;
+
+// Custom Modification Ends Here - Jayanti
+
     const mutationAdded = this.addUndoMutation(
         surface,
         target

@@ -2589,6 +2589,37 @@
                   <span class="vvv-step-title">Text</span>
                 </div>
 
+<div class="vvv-global-color-override">
+
+  <label
+    class="vvv-color-override-header"
+    for="global-preserve-custom-fonts"
+  >
+
+    <span>Preserve custom element fonts</span>
+
+    <span class="vvv-color-switch">
+
+      <input
+        type="checkbox"
+        role="switch"
+        id="global-preserve-custom-fonts"
+        checked
+      />
+
+      <span class="vvv-color-switch-track"></span>
+
+    </span>
+
+  </label>
+
+  <div class="vvv-color-override-description">
+    Keep your custom element fonts when changing
+    the global font family.
+  </div>
+
+</div>
+
                 <label class="form-label mb-1">Font pairing (Heading + Body)</label>
                 <div class="vvv-font-pair-box">
                   <ul id="font-pair-list" class="vvv-font-pair-list">
@@ -2661,8 +2692,28 @@
     Detecting template font sizes...
   </div>
 
- <div id="global-font-size-list" class="vvv-font-pair-box"></div>
+<div
+  id="global-font-size-list"
+  class="vvv-font-pair-box"
+></div>
 
+<!-- Custom Modification - Jayanti - Global Font Size Apply -->
+
+<div class="vvv-font-size-footer">
+
+  <button
+    type="button"
+    id="global-font-size-apply"
+    class="zg-btn-primary"
+    disabled
+  >
+    <i class="fa-solid fa-check me-1"></i>
+    Apply
+  </button>
+
+</div>
+
+<!-- Custom Modification Ends Here - Jayanti -->
 </div>
 
 <!-- Custom Modification Ends Here - Jayanti -->
@@ -2790,13 +2841,12 @@
 
       <span class="vvv-color-switch">
 
-        <input
-          type="checkbox"
-          role="switch"
-          id="global-preserve-custom-colors"
-          checked
-          disabled
-        />
+     <input
+  type="checkbox"
+  role="switch"
+  id="global-preserve-custom-colors"
+  checked
+/>
 
         <span class="vvv-color-switch-track"></span>
 
@@ -2942,7 +2992,7 @@
                     </div>
                   </div>
 
-                  <small class="text-grey d-block mt-2" style="font-size: 0.8rem">
+                  <small class="text-grey d-none mt-2" style="font-size: 0.8rem">
                     <span class="fw-bold">Note:</span>
                     Works best with AI designs.
                   </small>
@@ -9771,6 +9821,7 @@ if (panel.id === "global-style-panel") {
           "#zigrow-template-global-style",
           "[data-zigrow-global-style='1']",
           "#vvv-global-style[data-vvv-global='1']",
+          "#vvv-global-font-size",
           "#vvv-global-font-library-link",
           "link[data-zigrow-global-font='1']",
           "link[data-vvv-global-font='1']",

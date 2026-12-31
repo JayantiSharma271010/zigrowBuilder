@@ -196,6 +196,23 @@ Vvveb.Undo = {
 
   restore: function (mutation, undo) {
     switch (mutation.type) {
+      // Custom Modification - Jayanti - Global Color Undo/Redo
+
+case "zg-global-colors":
+
+  Vvveb.GlobalColorOverride
+    ?.restore(mutation, undo);
+
+  break;
+  
+  case "zg-global-font-family":
+
+  Vvveb.GlobalCustomVariable
+    ?._restoreFontPairMutation(mutation, undo);
+
+  break;
+
+// Custom Modification Ends Here - Jayanti
       case "childList":
         let addedNodes;
         let removedNodes;

@@ -29342,14 +29342,17 @@ html[data-bs-theme="dark"] .color-divider {
   margin-bottom: 10px;
 }
 
-/* Custom Modification - Jayanti - Font Size Scroll */
+/* Custom Modification - Jayanti - Font Size Layout */
 
 #global-style-panel.is-font-size-step {
   flex-direction: column;
+  height: var(--zg-font-size-panel-height, 75vh);
   min-height: 0;
   max-height: calc(
-    100dvh - var(--builder-header-top-height, 35px)
-    - var(--builder-bottom-panel-height, 35px) - 12px
+    100dvh
+    - var(--builder-header-top-height, 35px)
+    - var(--builder-bottom-panel-height, 35px)
+    - 12px
   );
   overflow: hidden;
 }
@@ -29361,7 +29364,9 @@ html[data-bs-theme="dark"] .color-divider {
 #global-style-panel.is-font-size-step > .card-body {
   display: flex;
   flex-direction: column;
+  flex: 1;
   min-height: 0;
+  overflow: hidden;
 }
 
 #global-style-panel.is-font-size-step .sub-header {
@@ -29370,6 +29375,7 @@ html[data-bs-theme="dark"] .color-divider {
 
 #global-step-font-size {
   flex-direction: column;
+  flex: 1;
   min-height: 0;
 }
 
@@ -29378,10 +29384,27 @@ html[data-bs-theme="dark"] .color-divider {
 }
 
 #global-font-size-list {
-  flex: 0 1 365px;
+  flex: 1 1 0;
+  height: auto;
   min-height: 0;
   padding: 6px 12px;
+  overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior-y: contain;
+}
+
+#global-step-font-size .vvv-font-size-footer {
+  flex-shrink: 0;
+  padding-top: 12px;
+}
+
+#global-font-size-apply {
+  width: 100%;
+}
+
+#global-font-size-apply:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 /* Custom Modification Ends Here - Jayanti */
@@ -29429,7 +29452,7 @@ html[data-bs-theme="dark"] .color-divider {
 
 /* Global Color Override */
 
-#global-step-colors .vvv-global-color-override {
+:is(#global-step-colors, #global-step-text) .vvv-global-color-override {
   padding: 12px;
   margin-bottom: 12px;
   border: 1px solid #e8e1fa;
@@ -29437,7 +29460,7 @@ html[data-bs-theme="dark"] .color-divider {
   background: #f4f0fc;
 }
 
-#global-step-colors .vvv-color-override-header {
+:is(#global-step-colors, #global-step-text) .vvv-color-override-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -29448,7 +29471,7 @@ html[data-bs-theme="dark"] .color-divider {
   margin-bottom: 0;
 }
 
-#global-step-colors .vvv-color-override-description {
+:is(#global-step-colors, #global-step-text) .vvv-color-override-description {
   font-size: 11px;
   line-height: 1.5;
   color: #6b6b85;
@@ -29457,7 +29480,7 @@ html[data-bs-theme="dark"] .color-divider {
 
 /* Color override switch */
 
-#global-step-colors .vvv-color-switch {
+:is(#global-step-colors, #global-step-text) .vvv-color-switch {
   position: relative;
   display: inline-flex;
   flex-shrink: 0;
@@ -29466,7 +29489,7 @@ html[data-bs-theme="dark"] .color-divider {
   cursor: pointer;
 }
 
-#global-step-colors .vvv-color-switch input {
+:is(#global-step-colors, #global-step-text) .vvv-color-switch input {
   position: absolute;
   opacity: 0;
   width: 100%;
@@ -29476,7 +29499,7 @@ html[data-bs-theme="dark"] .color-divider {
   cursor: inherit;
 }
 
-#global-step-colors .vvv-color-switch-track {
+:is(#global-step-colors, #global-step-text) .vvv-color-switch-track {
   position: absolute;
   inset: 0;
   background: #c4c6cf;
@@ -29484,7 +29507,7 @@ html[data-bs-theme="dark"] .color-divider {
   transition: background 0.2s ease;
 }
 
-#global-step-colors .vvv-color-switch-track::before {
+:is(#global-step-colors, #global-step-text) .vvv-color-switch-track::before {
   content: "";
   position: absolute;
   top: 3px;
@@ -29496,23 +29519,23 @@ html[data-bs-theme="dark"] .color-divider {
   transition: transform 0.2s ease;
 }
 
-#global-step-colors .vvv-color-switch input:checked
+:is(#global-step-colors, #global-step-text) .vvv-color-switch input:checked
 + .vvv-color-switch-track {
   background: var(--zigrow-primary-color, #5b3df2);
 }
 
-#global-step-colors .vvv-color-switch input:checked
+:is(#global-step-colors, #global-step-text) .vvv-color-switch input:checked
 + .vvv-color-switch-track::before {
   transform: translateX(15px);
 }
 
-#global-step-colors .vvv-color-switch input:focus-visible
+:is(#global-step-colors, #global-step-text) .vvv-color-switch input:focus-visible
 + .vvv-color-switch-track {
   outline: 2px solid #5b3df2;
   outline-offset: 3px;
 }
 
-#global-step-colors .vvv-color-switch input:disabled {
+:is(#global-step-colors, #global-step-text) .vvv-color-switch input:disabled {
   cursor: default;
 }
 
@@ -29593,6 +29616,16 @@ html[data-bs-theme="dark"] .color-divider {
   background: #fff;
   color: rgba(33, 37, 41, 0.75);
 }
+
+/* Custom Modification - Jayanti - Font Family List Height */
+
+#global-step-text .vvv-font-pair-box {
+  height: 285px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Custom Modification Ends Here - Jayanti */
 
 .vvv-font-pair-list {
   list-style: none;

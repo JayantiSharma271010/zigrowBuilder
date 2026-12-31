@@ -1350,7 +1350,37 @@ Vvveb.WysiwygEditor = {
         }
 
         // setProperty
-        element.style.setProperty(name, value, important ? "important" : "");
+      // Custom Modification - Jayanti - Global Color Tracking
+
+const colorSlot =
+  name === "color"
+    ? "text-color"
+    : name === "background" ||
+      name === "background-color"
+      ? "background-color"
+      : null;
+
+if (colorSlot) {
+
+  Vvveb.GlobalColorOverride
+    ?.remember(element, colorSlot);
+
+}
+
+element.style.setProperty(
+  name,
+  value,
+  important ? "important" : ""
+);
+
+if (colorSlot) {
+
+  Vvveb.GlobalColorOverride
+    ?.commit(element, colorSlot);
+
+}
+
+// Custom Modification Ends Here - Jayanti
       }
     }
 
@@ -2149,6 +2179,10 @@ linkBtn.addEventListener("click", function (e) {
       const oldStyle = target.getAttribute("style") || "";
 
       target.style.setProperty("font-family", fontFamily, "important");
+      target.style.setProperty(
+  "--zg-custom-font-family",
+  "1"
+);
 
       const newStyle = target.getAttribute("style") || "";
 
@@ -15058,10 +15092,20 @@ const hasUrl =
             finalColor = _hexToRgba(finalColor, opacity / 100);
         }
 
-        el.style.backgroundImage = "";
-        el.style.background = "";
-        el.style.backgroundColor = "";
-        el.style.background = finalColor;
+       // Custom Modification - Jayanti - Section Color Tracking
+
+Vvveb.GlobalColorOverride
+  ?.remember(el, "background-color");
+
+el.style.backgroundImage = "";
+el.style.background = "";
+el.style.backgroundColor = "";
+el.style.background = finalColor;
+
+Vvveb.GlobalColorOverride
+  ?.commit(el, "background-color");
+
+// Custom Modification Ends Here - Jayanti
 
         if (recordUndo && Vvveb.Undo && Vvveb.Undo.addMutation) {
             Vvveb.Undo.addMutation({
@@ -19608,12 +19652,31 @@ const border = alreadyButton ? (borderAttr || "") : "";
 
 
 
-    const selVal = (sel, val, fallback) => {
-      const input = this.modal.querySelector(sel);
-      if (input) {
-        input.value = val || fallback;
-      }
-    };
+  // Custom Modification - Jayanti - Resolve Button Theme Colors
+
+const selVal = (sel, val, fallback) => {
+
+  const input = this.modal.querySelector(sel);
+
+  if (input) {
+
+    const value = val || fallback;
+
+    input.value =
+      Vvveb.GlobalColorOverride.directRole(value)
+        ? this._normalizeColor(
+            Vvveb.GlobalColorOverride.displayColor(
+              this.el,
+              value
+            )
+          )
+        : value;
+
+  }
+
+};
+
+// Custom Modification Ends Here - Jayanti
 
        selVal("#link-style-bg", bg, defaultBtnBg);
         selVal("#link-style-text", color, defaultBtnText);
@@ -20563,19 +20626,47 @@ if (!iconEl) {
             const oldBorder = this.el.getAttribute("data-btn-border");
 
             // Set / clear attributes
-            const setAttr = (name, val, oldVal) => {
-                if (val) this.el.setAttribute(name, val);
-                else this.el.removeAttribute(name);
+       // Custom Modification - Jayanti - Button Color Tracking
 
-                //
-                // Vvveb.Undo.addMutation({
-                //   type: "attributes",
-                //   target: this.el,
-                //   attributeName: name,
-                //   oldValue: oldVal,
-                //   newValue: val || null,
-                // });
-            };
+const setAttr = (name, val, oldVal) => {
+
+  const colorSlots = {
+    "data-btn-bg": "btn-bg",
+    "data-btn-color": "btn-text",
+    "data-btn-border-color": "btn-border",
+    "data-btn-hover-bg": "btn-hover-bg",
+    "data-btn-hover-color": "btn-hover-text"
+  };
+
+  const slot = colorSlots[name];
+
+  if (slot) {
+
+    Vvveb.GlobalColorOverride
+      ?.remember(this.el, slot);
+
+  }
+
+  if (val) {
+
+    this.el.setAttribute(name, val);
+
+  } else {
+
+    this.el.removeAttribute(name);
+
+  }
+
+  if (slot) {
+
+    Vvveb.GlobalColorOverride
+      ?.commit(this.el, slot);
+
+  }
+
+};
+
+// Custom Modification Ends Here - Jayanti
 
             const t = this.styleTouched || {};
             const cl = this.styleCleared || {};
@@ -23242,6 +23333,556 @@ document.addEventListener("DOMContentLoaded", async () => {
 // Custom Modification - Jayanti - 07-10-25
 // == Global Style Controller ==
 
+// Custom Modification - Jayanti - Global Color Override
+
+Vvveb.GlobalColorOverride = {
+
+  roles: [
+    "--primary-colors",
+    "--secondary-colors",
+    "--territory-colors"
+  ],
+
+  slots: {
+    "text-color": {
+      prop: "color"
+    },
+    "background-color": {
+      prop: "background-color"
+    },
+    "btn-bg": {
+      attr: "data-btn-bg",
+      prop: "background-color"
+    },
+    "btn-text": {
+      attr: "data-btn-color",
+      prop: "color"
+    },
+    "btn-border": {
+      attr: "data-btn-border-color",
+      prop: "border-color"
+    },
+    "btn-hover-bg": {
+      attr: "data-btn-hover-bg",
+      hover: true
+    },
+    "btn-hover-text": {
+      attr: "data-btn-hover-color",
+      hover: true
+    },
+    "icon-hover": {
+      attr: "data-zg-icon-hover-color",
+      hover: true
+    }
+  },
+
+  roleKey(slot) {
+    return `--zg-original-${slot}-role`;
+  },
+
+  valueKey(slot) {
+    return `--zg-last-${slot}`;
+  },
+
+  read(el, slot) {
+
+    const spec = this.slots[slot];
+
+    return spec.attr
+      ? (el.getAttribute(spec.attr) || "")
+      : el.style.getPropertyValue(spec.prop).trim();
+
+  },
+
+  directRole(value) {
+
+    const match = String(value || "")
+      .trim()
+      .match(
+        /^var\(\s*(--[\w-]+)(?:\s*,[\s\S]+)?\s*\)$/
+      );
+
+    return match && this.roles.includes(match[1])
+      ? match[1]
+      : null;
+
+  },
+
+  detect(el, prop) {
+
+    const doc = el.ownerDocument;
+    const win = doc.defaultView;
+    const root = doc.documentElement;
+
+    if (!win || !root || !prop) return null;
+
+    if (
+      prop === "background-color" &&
+      win.getComputedStyle(el).backgroundImage !== "none"
+    ) {
+      return null;
+    }
+
+    const oldStyle = root.getAttribute("style");
+    const oldTargetStyle = el.getAttribute("style");
+
+    const matched = [];
+
+    try {
+
+      el.style.setProperty(
+        "transition",
+        "none",
+        "important"
+      );
+
+      for (const role of this.roles) {
+
+        if (
+          !win.getComputedStyle(root)
+            .getPropertyValue(role).trim()
+        ) continue;
+
+        let matches = true;
+
+        for (
+          const color of [
+            "rgb(1, 2, 3)",
+            "rgb(4, 5, 6)"
+          ]
+        ) {
+
+          root.style.setProperty(
+            role,
+            color,
+            "important"
+          );
+
+          try {
+
+            if (
+              win.getComputedStyle(el)
+                .getPropertyValue(prop).trim() !== color
+            ) {
+              matches = false;
+            }
+
+          } finally {
+
+            if (oldStyle === null) {
+              root.removeAttribute("style");
+            } else {
+              root.setAttribute("style", oldStyle);
+            }
+
+          }
+
+        }
+
+        if (matches) matched.push(role);
+
+      }
+
+    } finally {
+
+      if (oldStyle === null) {
+        root.removeAttribute("style");
+      } else {
+        root.setAttribute("style", oldStyle);
+      }
+
+      win.getComputedStyle(el).getPropertyValue(prop);
+
+      if (oldTargetStyle === null) {
+        el.removeAttribute("style");
+      } else {
+        el.setAttribute("style", oldTargetStyle);
+      }
+
+    }
+
+    return matched.length === 1
+      ? matched[0]
+      : null;
+
+  },
+
+  remember(el, slot) {
+
+    const spec = this.slots[slot];
+
+    if (
+      !spec ||
+      !el?.isConnected ||
+      el.ownerDocument !==
+        Vvveb.Builder?.iframe?.contentDocument ||
+      el.closest(
+        "[data-logo], [data-builder-only], [data-vvveb-helpers]"
+      )
+    ) return;
+
+    if (
+      !spec.attr &&
+      el.closest("[data-btn], button")
+    ) return;
+
+    if (
+      spec.prop === "background-color" &&
+      el.ownerDocument.defaultView
+        .getComputedStyle(el).backgroundImage !== "none"
+    ) return;
+
+    const current = this.read(el, slot);
+
+    const saved = el.style
+      .getPropertyValue(this.roleKey(slot))
+      .trim();
+
+    const last = el.style
+      .getPropertyValue(this.valueKey(slot))
+      .trim();
+
+    if (
+      this.roles.includes(saved) &&
+      (!last || last === JSON.stringify(current))
+    ) return;
+
+    el.style.removeProperty(this.roleKey(slot));
+    el.style.removeProperty(this.valueKey(slot));
+
+    let role = null;
+
+    if (spec.hover) {
+
+      const fallback =
+        spec.attr &&
+        el.getAttribute(`${spec.attr}-original`);
+
+      role = this.directRole(current || fallback);
+
+    } else if (
+      !spec.attr ||
+      !current ||
+      this.directRole(current)
+    ) {
+
+      role = this.detect(el, spec.prop);
+
+    }
+
+    if (role) {
+
+      el.style.setProperty(
+        this.roleKey(slot),
+        role
+      );
+
+    }
+
+  },
+
+  commit(el, slot) {
+
+    if (!this.slots[slot] || !el?.style) return;
+
+    if (
+      !this.roles.includes(
+        el.style
+          .getPropertyValue(this.roleKey(slot))
+          .trim()
+      )
+    ) return;
+
+    const value = this.read(el, slot);
+
+    if (!value) {
+
+      el.style.removeProperty(this.roleKey(slot));
+      el.style.removeProperty(this.valueKey(slot));
+
+      return;
+
+    }
+
+    el.style.setProperty(
+      this.valueKey(slot),
+      JSON.stringify(value)
+    );
+
+  },
+
+  displayColor(el, value) {
+
+    const role = this.directRole(value);
+
+    if (!role) return value;
+
+    return el.ownerDocument.defaultView
+      .getComputedStyle(el)
+      .getPropertyValue(role)
+      .trim() || value;
+
+  },
+
+  path(el) {
+
+    const path = [];
+
+    for (
+      let node = el;
+      node && node !== el.ownerDocument.body;
+      node = node.parentElement
+    ) {
+
+      if (!node.parentElement) return null;
+
+      path.unshift(
+        Array.from(node.parentElement.children)
+          .indexOf(node)
+      );
+
+    }
+
+    return path;
+
+  },
+
+  reset(doc) {
+
+    const changes = [];
+
+    doc.body
+      .querySelectorAll('[style*="--zg-original-"]')
+      .forEach(el => {
+
+        if (
+          el.closest(
+            "[data-logo], [data-builder-only], [data-vvveb-helpers]"
+          )
+        ) return;
+
+        const oldStyle = el.getAttribute("style");
+        const path = this.path(el);
+
+        for (
+          const [slot, spec] of Object.entries(this.slots)
+        ) {
+
+          const role = el.style
+            .getPropertyValue(this.roleKey(slot))
+            .trim();
+
+          const last = el.style
+            .getPropertyValue(this.valueKey(slot))
+            .trim();
+
+          const current = this.read(el, slot);
+
+          if (
+            !this.roles.includes(role) ||
+            !current ||
+            last !== JSON.stringify(current)
+          ) continue;
+
+          if (
+            !doc.defaultView
+              .getComputedStyle(doc.documentElement)
+              .getPropertyValue(role).trim()
+          ) continue;
+
+          if (
+            !spec.attr &&
+            el.closest("[data-btn], button")
+          ) continue;
+
+          if (
+            spec.attr?.startsWith("data-btn-") &&
+            !el.hasAttribute("data-btn")
+          ) continue;
+
+          if (
+            spec.prop === "background-color" &&
+            doc.defaultView
+              .getComputedStyle(el).backgroundImage !== "none"
+          ) continue;
+
+          const value = `var(${role})`;
+
+          if (spec.attr) {
+
+            const oldValue =
+              el.getAttribute(spec.attr);
+
+            el.setAttribute(spec.attr, value);
+
+            if (oldValue !== value) {
+
+              changes.push({
+                target: el,
+                path,
+                attributeName: spec.attr,
+                oldValue,
+                newValue: value
+              });
+
+            }
+
+          } else {
+
+            el.style.setProperty(
+              spec.prop,
+              value,
+              el.style.getPropertyPriority(spec.prop)
+            );
+
+          }
+
+          el.style.removeProperty(this.roleKey(slot));
+          el.style.removeProperty(this.valueKey(slot));
+
+        }
+
+        const newStyle = el.getAttribute("style");
+
+        if (oldStyle !== newStyle) {
+
+          changes.push({
+            target: el,
+            path,
+            attributeName: "style",
+            oldValue: oldStyle,
+            newValue: newStyle
+          });
+
+        }
+
+      });
+
+    return changes;
+
+  },
+
+  restore(mutation, undo) {
+
+    const doc =
+      Vvveb.Builder?.iframe?.contentDocument;
+
+    if (
+      !doc ||
+      mutation.target.ownerDocument !== doc ||
+      !mutation.target.isConnected
+    ) return;
+
+    mutation.target.textContent = undo
+      ? mutation.oldValue
+      : mutation.newValue;
+
+    for (const change of mutation.changes || []) {
+
+      const value = undo
+        ? change.oldValue
+        : change.newValue;
+
+      const expected = undo
+        ? change.newValue
+        : change.oldValue;
+
+      let el = change.target;
+
+      if (!el?.isConnected || el.ownerDocument !== doc) {
+
+        el = change.path?.reduce(
+          (node, index) => node?.children[index],
+          doc.body
+        );
+
+        if (
+          !el ||
+          el.tagName !== change.target.tagName ||
+          el.getAttribute(change.attributeName) !== expected
+        ) continue;
+
+        change.target = el;
+
+      }
+
+      if (value === null) {
+
+        el.removeAttribute(change.attributeName);
+
+      } else {
+
+        el.setAttribute(
+          change.attributeName,
+          value
+        );
+
+      }
+
+    }
+
+    // Custom Modification - Jayanti
+// Restore Global Palette Selection
+
+if (Object.hasOwn(mutation, "oldPaletteCard")) {
+
+  const selectedCard = undo
+    ? mutation.oldPaletteCard
+    : mutation.newPaletteCard;
+
+  document
+    .querySelectorAll(".palette-card")
+    .forEach(card => {
+      card.classList.toggle(
+        "active",
+        card === selectedCard
+      );
+    });
+
+  if (Vvveb.GlobalCustomVariable) {
+
+    Vvveb.GlobalCustomVariable.selectedPalette =
+      selectedCard?.isConnected
+        ? Array.from(
+            selectedCard.querySelectorAll(".color-swatch")
+          )
+        : null;
+
+  }
+}
+
+// Custom Modification Ends Here - Jayanti
+
+    Vvveb.IconSettings
+      ?._rebuildIconHoverStyles?.();
+
+    this.refresh(doc);
+
+  },
+
+  refresh(doc) {
+
+    const controller = Vvveb.GlobalCustomVariable;
+
+    if (controller) {
+
+      controller.doc = doc;
+
+      window.__zigrowGlobalStyles =
+        controller.serializeGlobalStyles();
+
+    }
+
+    document.dispatchEvent(
+      new CustomEvent("zigrow:global-colors-updated")
+    );
+
+  }
+
+};
+
+// Custom Modification Ends Here - Jayanti
+
 Vvveb.GlobalCustomVariable = {
   doc: null,
   panel: null,
@@ -24182,39 +24823,198 @@ Vvveb.GlobalCustomVariable = {
   //   }
   // },
 
+  // Custom Modification - Jayanti - Restore Custom Font Families
+
+_resetCustomFontFamilies(doc) {
+
+  const changes = [];
+
+  if (!doc?.body) return changes;
+
+  doc.body
+    .querySelectorAll('[style*="--zg-custom-font-family"]')
+    .forEach((el) => {
+
+      const marker = el.style
+        .getPropertyValue("--zg-custom-font-family")
+        .trim();
+
+      if (
+        marker !== "1" ||
+        !el.style.getPropertyValue("font-family")
+      ) {
+        return;
+      }
+
+      const oldValue = el.getAttribute("style");
+
+      el.style.removeProperty("font-family");
+
+      el.style.removeProperty(
+        "--zg-custom-font-family"
+      );
+
+      const newValue = el.getAttribute("style");
+
+      if (oldValue !== newValue) {
+
+        changes.push({
+          target: el,
+          oldValue,
+          newValue
+        });
+
+      }
+
+    });
+
+  return changes;
+
+},
+
+_restoreFontPairMutation(mutation, undo) {
+
+  const doc =
+    Vvveb.Builder?.iframe?.contentDocument;
+
+  if (
+    !doc ||
+    !mutation.target?.isConnected ||
+    mutation.target.ownerDocument !== doc
+  ) {
+    return;
+  }
+
+  this.doc = doc;
+
+  mutation.target.textContent = undo
+    ? mutation.oldValue
+    : mutation.newValue;
+
+  for (const change of mutation.changes || []) {
+
+    const el = change.target;
+
+    if (
+      !el?.isConnected ||
+      el.ownerDocument !== doc
+    ) {
+      continue;
+    }
+
+    const value = undo
+      ? change.oldValue
+      : change.newValue;
+
+    if (value === null) {
+
+      el.removeAttribute("style");
+
+    } else {
+
+      el.setAttribute("style", value);
+
+    }
+
+  }
+
+  const pairKey = undo
+    ? mutation.oldPairKey
+    : mutation.newPairKey;
+
+  document
+    .querySelectorAll("#font-pair-list .vvv-font-pair-item")
+    .forEach((item) => {
+
+      item.classList.toggle(
+        "active",
+        Boolean(pairKey) &&
+        item.dataset.key === pairKey
+      );
+
+    });
+
+  window.__zigrowGlobalStyles =
+    this.serializeGlobalStyles();
+
+},
+
+
 _applyFontPair(pair) {
-  if (!this.doc || !pair) return;
 
-  const doc = this.doc || window.FrameDocument;
-  if (!doc || !doc.head) return;
+  if (!pair) return;
 
-  // Keep global font library alive even if iframe head was reloaded/replaced.
-  this._ensureGlobalFontLibrary(this.fontPairs || [], doc);
+  const doc =
+    Vvveb.Builder?.iframe?.contentDocument ||
+    this.doc ||
+    window.FrameDocument;
 
-  const styleEl = this._ensureGlobalFontStyleEl(doc);
+  if (!doc?.head || !doc?.body) return;
+
+  this.doc = doc;
+
+  this._ensureGlobalFontLibrary(
+    this.fontPairs || [],
+    doc
+  );
+
+  const styleEl =
+    this._ensureGlobalFontStyleEl(doc);
+
   if (!styleEl) return;
 
-  const oldContent = styleEl.textContent || "";
+  const oldContent =
+    styleEl.textContent || "";
 
-  // Only this changes on font pair selection.
-  // Undo records this style tag only, not the full head.
+  const oldPairKey =
+    document.querySelector(
+      "#font-pair-list .vvv-font-pair-item.active"
+    )?.dataset.key || null;
+
+  const preserveCustomFonts =
+    document.getElementById(
+      "global-preserve-custom-fonts"
+    )?.checked !== false;
+
+  const changes = preserveCustomFonts
+    ? []
+    : this._resetCustomFontFamilies(doc);
+
   this._syncGlobalFontHead(pair);
 
-  const newContent = styleEl.textContent || "";
+  const newContent =
+    styleEl.textContent || "";
 
-  if (Vvveb?.Undo?.addMutation && oldContent !== newContent) {
+  if (
+    Vvveb.Undo?.addMutation &&
+    (oldContent !== newContent || changes.length)
+  ) {
+
     Vvveb.Undo.addMutation({
-      type: "characterData",
+
+      type: "zg-global-font-family",
+
       target: styleEl,
+
       oldValue: oldContent,
+
       newValue: newContent,
+
+      oldPairKey,
+
+      newPairKey: pair.key || null,
+
+      changes
+
     });
+
   }
 
-  if (Vvveb?.Builder?.setDirty) {
-    Vvveb.Builder.setDirty(true);
-  }
+  Vvveb.Builder?.setDirty?.(true);
+
 },
+
+
   _getVar(name) {
     try {
       const cs = this.doc?.defaultView?.getComputedStyle(
@@ -24269,55 +25069,131 @@ _applyFontPair(pair) {
   // },
 
   // Amit has added this to solve the three colors theme change
-  applyPalette() {
-    if (!this.selectedPalette || this.selectedPalette.length < 3) {
-      console.warn("No palette selected!");
-      return;
-    }
+ // Custom Modification - Jayanti - Global Palette Override
 
-    const frameDoc = Vvveb.Builder?.iframe?.contentDocument || document;
-    const head = frameDoc.head || frameDoc.querySelector("head");
-    if (!head) return;
+applyPalette() {
+  if (
+    !this.selectedPalette ||
+    this.selectedPalette.length < 3
+  ) {
+    console.warn("No palette selected!");
+    return;
+  }
 
-    const paletteArray = Array.isArray(this.selectedPalette)
-      ? this.selectedPalette
-      : Array.from(this.selectedPalette || []);
+  const frameDoc =
+    Vvveb.Builder?.iframe?.contentDocument;
 
-    const colors = paletteArray.map(
-      (el) => frameDoc.defaultView.getComputedStyle(el).backgroundColor
+  if (!frameDoc?.head || !frameDoc?.body) return;
+
+  this.doc = frameDoc;
+
+  const paletteArray = Array.from(
+    this.selectedPalette
+  );
+
+  const colors = paletteArray
+    .slice(0, 3)
+    .map(el =>
+      el.ownerDocument.defaultView
+        .getComputedStyle(el).backgroundColor
     );
 
-    const STYLE_ID = "dynamic-palette-style";
+  const preserveCustomColors =
+    document.getElementById(
+      "global-preserve-custom-colors"
+    )?.checked !== false;
 
-    let styleTag = frameDoc.getElementById(STYLE_ID);
+  const STYLE_ID = "dynamic-palette-style";
 
-    let oldContent = styleTag ? styleTag.textContent : "";
+  let styleTag = frameDoc.getElementById(
+    STYLE_ID
+  );
 
-    if (!styleTag) {
-      styleTag = frameDoc.createElement("style");
-      styleTag.id = STYLE_ID;
-      head.appendChild(styleTag);
+  const oldContent = styleTag
+    ? styleTag.textContent
+    : "";
+
+  if (!styleTag) {
+
+    styleTag = frameDoc.createElement("style");
+
+    styleTag.id = STYLE_ID;
+
+    frameDoc.head.appendChild(styleTag);
+
+  }
+
+  // Reset only verified custom theme colors.
+
+  const changes = preserveCustomColors
+    ? []
+    : Vvveb.GlobalColorOverride.reset(frameDoc);
+
+  const newContent = `
+    :root {
+      --primary-colors: ${colors[0]} !important;
+      --secondary-colors: ${colors[1]} !important;
+      --territory-colors: ${colors[2]} !important;
     }
+  `;
 
-    const newContent = `
-      :root {
-        --primary-colors: ${colors[0]} !important;
-        --secondary-colors: ${colors[1]} !important;
-        --territory-colors: ${colors[2]} !important;
-      }
-    `;
+  styleTag.textContent = newContent;
 
-    styleTag.textContent = newContent;
+  // Refresh generated button CSS only when required.
 
-    if (Vvveb?.Undo?.addMutation && oldContent != newContent) {
-      Vvveb.Undo.addMutation({
-        type: "characterData",
-        target: styleTag,
-        oldValue: oldContent,
-        newValue: newContent,
-      });
-    }
-  },
+  if (
+    changes.some(change =>
+      change.attributeName?.startsWith("data-btn-")
+    )
+  ) {
+
+    Vvveb.LinkEditor
+      ?._rebuildButtonStyles?.();
+
+  }
+
+  // Refresh icon hover CSS only when required.
+
+  if (
+    changes.some(change =>
+      change.attributeName ===
+        "data-zg-icon-hover-color"
+    )
+  ) {
+
+    Vvveb.IconSettings
+      ?._rebuildIconHoverStyles?.();
+
+  }
+
+  // One palette selection = one Undo operation.
+
+  if (
+    Vvveb.Undo?.addMutation &&
+    (oldContent !== newContent || changes.length)
+  ) {
+
+ Vvveb.Undo.addMutation({
+  type: "zg-global-colors",
+  target: styleTag,
+  oldValue: oldContent,
+  newValue: newContent,
+
+  oldPaletteCard: document.querySelector(
+    ".palette-card.active"
+  ),
+
+  newPaletteCard:
+    paletteArray[0]?.closest(".palette-card") || null,
+
+  changes
+});
+
+  }
+
+},
+
+// Custom Modification Ends Here - Jayanti
   // Apply Logo From Here
 
   _getFrameDocument() {
@@ -25090,7 +25966,11 @@ detectTemplateFontSizes(
 
     const counts = new Map();
 
-    doc.body.querySelectorAll(tag).forEach((element) => {
+   // Custom Modification - Jayanti - Detect Text Group Sizes
+
+const selector = this._getGlobalFontSizeSelector(tag);
+
+doc.body.querySelectorAll(selector).forEach((element) => {
 
       // Exclude logos, buttons and hidden elements.
 
@@ -25144,14 +26024,25 @@ detectTemplateFontSizes(
 // Custom Modification - Jayanti - Responsive Font Size
 // Custom Modification - Jayanti - Global Font Size Inputs
 
+// Custom Modification - Jayanti - Global Font Size Inputs
+
 renderFontSizeInputs(sizes = {}) {
 
-  const container =
-    document.getElementById("global-font-size-list");
+  const container = document.getElementById(
+    "global-font-size-list"
+  );
 
   if (!container) return;
 
   container.replaceChildren();
+
+  const device = this.fontSizeDevice;
+
+  const applied =
+    this._readGlobalFontSizes()[device] || {};
+
+  const pending =
+    this.fontSizeDraft[device] || {};
 
   const labels = {
     h1: "Heading 1 (H1)",
@@ -25160,7 +26051,7 @@ renderFontSizeInputs(sizes = {}) {
     h4: "Heading 4 (H4)",
     h5: "Heading 5 (H5)",
     h6: "Heading 6 (H6)",
-    p: "Paragraph",
+p: "Body Text",
   };
 
   Object.entries(labels).forEach(([tag, name]) => {
@@ -25176,14 +26067,21 @@ renderFontSizeInputs(sizes = {}) {
     label.htmlFor = `global-font-size-${tag}`;
     label.textContent = name;
 
+if (tag === "p") {
+  label.title =
+    "Includes paragraphs, spans, small text, list items, quotations, labels and regular text links.";
+}
+
+
     if (detected.mixed) {
 
       const note = document.createElement("small");
 
       note.className = "vvv-font-size-note";
+
       note.textContent = "Mixed sizes detected";
 
-      note.title = detected.values
+      note.title = (detected.values || [])
         .map((size) => `${size}px`)
         .join(", ");
 
@@ -25210,15 +26108,62 @@ renderFontSizeInputs(sizes = {}) {
     input.max = "128";
     input.step = "any";
 
-    input.value = detected.value ?? "";
+    // Priority:
+    // 1. Pending value
+    // 2. Applied global value
+    // 3. Detected template value
+
+    input.value = Object.hasOwn(pending, tag)
+      ? pending[tag]
+      : Object.hasOwn(applied, tag)
+        ? applied[tag]
+        : detected.value ?? "";
+
     input.placeholder = "N/A";
 
-    // Read-only during Phase 1.
-    input.readOnly = true;
+    input.readOnly = false;
+
+    const updateValidation = () => {
+
+      const hasPending = Object.hasOwn(
+        this.fontSizeDraft[device] || {},
+        tag
+      );
+
+      input.classList.toggle(
+        "is-invalid",
+        hasPending &&
+        !this._isValidFontSize(input.value)
+      );
+
+    };
+
+    input.addEventListener("input", () => {
+
+      this.stageGlobalFontSize(
+        device,
+        tag,
+        input.value
+      );
+
+      updateValidation();
+
+    });
+
+    input.addEventListener("keydown", (event) => {
+
+      if (event.key === "Enter") {
+        event.preventDefault();
+      }
+
+    });
+
+    updateValidation();
 
     const unit = document.createElement("span");
 
     unit.className = "small text-muted";
+
     unit.textContent = "px";
 
     control.append(input, unit);
@@ -25229,9 +26174,10 @@ renderFontSizeInputs(sizes = {}) {
 
   });
 
+  this._updateFontSizeApplyButton();
+
 },
 
-// Custom Modification Ends Here - Jayanti
 
 onOpenFontSize(device = null) {
 
@@ -25344,6 +26290,30 @@ onOpenFontSize(device = null) {
         return;
       }
 
+      // Custom Modification - Jayanti - Device Validation
+
+const expectedMedia =
+  this.fontSizeMedia[selectedDevice];
+
+if (
+  expectedMedia &&
+  !currentDocument.defaultView
+    .matchMedia(expectedMedia).matches
+) {
+
+  this.renderFontSizeInputs({});
+
+  if (status) {
+    status.textContent =
+      "Selected viewport unavailable. Adjust the canvas width to detect font sizes.";
+  }
+
+  return;
+
+}
+
+// Custom Modification Ends Here - Jayanti
+
       const sizes =
         this.detectTemplateFontSizes(currentDocument);
 
@@ -25367,6 +26337,525 @@ onOpenFontSize(device = null) {
 
 },
 
+// Custom Modification - Jayanti - Global Font Size Engine
+
+fontSizeAllowedTags: [
+  "h1", "h2", "h3", "h4", "h5", "h6", "p"
+],
+
+// Custom Modification - Jayanti - Global Font Size Text Groups
+
+_getGlobalFontSizeSelector(tag) {
+
+  if (!this.fontSizeAllowedTags.includes(tag)) {
+    return "";
+  }
+
+  const inlineText =
+    "span,small,strong,em,b,u,s,mark,a";
+
+  const headings =
+    "h1,h2,h3,h4,h5,h6";
+
+  const selector = tag === "p"
+
+    ? `:is(p,span,small,li,blockquote,label,a,strong,em,b,u,s,mark)
+       :not(:where(:is(${headings}) *))`
+        .replace(/\n\s*/g, "")
+
+    : `:is(${tag},${tag} :is(${inlineText}))`;
+
+  const exclusions = `
+    :not(:where(
+      [data-logo], [data-logo] *,
+      [data-btn], [data-btn] *,
+      button, button *,
+      nav, nav *,
+      .navbar, .navbar *,
+      .nav, .nav *,
+      [data-builder-only], [data-builder-only] *,
+      [data-vvveb-helpers], [data-vvveb-helpers] *,
+      [aria-hidden="true"], [aria-hidden="true"] *,
+      [data-icon], [data-icon] *,
+      .fa, .fas, .far, .fab,
+      .fa-solid, .fa-regular, .fa-brands,
+      .la,
+      .material-icons,
+      .material-symbols-outlined,
+      .vvveb-add-btn-text,
+      .vvveb-add-btn-plus
+    ))
+  `.trim();
+
+  return selector + exclusions;
+
+},
+
+// Custom Modification Ends Here - Jayanti
+
+fontSizeMedia: {
+  desktop: "(width >= 992px)",
+  tablet: "(576px <= width < 992px)",
+  mobile: "(width < 576px)"
+},
+
+fontSizeDraft: {},
+
+fontSizeDraftDocument: null,
+
+_isValidFontSize(raw) {
+
+  if (
+    typeof raw !== "number" &&
+    typeof raw !== "string"
+  ) {
+    return false;
+  }
+
+  const value = Number(raw);
+
+  return (
+    String(raw).trim() !== "" &&
+    Number.isFinite(value) &&
+    value >= 1 &&
+    value <= 128
+  );
+
+},
+
+_normalizeGlobalFontSizes(sizes = {}) {
+
+  const result = {};
+
+  Object.keys(this.fontSizeMedia).forEach((device) => {
+
+    const deviceSizes = sizes?.[device];
+
+    if (!deviceSizes) return;
+
+    this.fontSizeAllowedTags.forEach((tag) => {
+
+      const raw = deviceSizes[tag];
+
+      if (!this._isValidFontSize(raw)) return;
+
+      result[device] ??= {};
+
+      result[device][tag] =
+        Number(Number(raw).toFixed(2));
+
+    });
+
+  });
+
+  return result;
+
+},
+
+_ensureGlobalFontSizeStyleEl(
+  doc = Vvveb.Builder?.iframe?.contentDocument
+) {
+
+  if (!doc?.head) return null;
+
+  let styleEl =
+    doc.getElementById("vvv-global-font-size");
+
+  if (!styleEl) {
+
+    styleEl = doc.createElement("style");
+
+    styleEl.id = "vvv-global-font-size";
+
+    doc.head.appendChild(styleEl);
+
+  }
+
+  return styleEl;
+
+},
+
+_readGlobalFontSizes(
+  doc = Vvveb.Builder?.iframe?.contentDocument
+) {
+
+  const styleEl =
+    doc?.getElementById("vvv-global-font-size");
+
+  if (!styleEl) return {};
+
+  const match = styleEl.textContent.match(
+    /\/\* zg-font-sizes: (.*?) \*\//
+  );
+
+  if (!match) return {};
+
+  try {
+
+    return this._normalizeGlobalFontSizes(
+      JSON.parse(match[1])
+    );
+
+  } catch (error) {
+
+    return {};
+
+  }
+
+},
+
+_buildGlobalFontSizeCss(sizes = {}) {
+
+  const normalized =
+    this._normalizeGlobalFontSizes(sizes);
+
+  const specificity =
+    "body:not(#zg-fs-a#zg-fs-b#zg-fs-c#zg-fs-d)";
+
+  const css = [
+    `/* zg-font-sizes: ${JSON.stringify(normalized)} */`
+  ];
+
+  Object.entries(this.fontSizeMedia)
+    .forEach(([device, media]) => {
+
+      const values = normalized[device] || {};
+
+
+const rules = Object.entries(values)
+  .map(([tag, value]) => {
+
+    const selector =
+      this._getGlobalFontSizeSelector(tag);
+
+    if (!selector) return "";
+
+    return (
+      `${specificity} ${selector} {` +
+      `font-size: ${value}px;` +
+      `}`
+    );
+
+  })
+  .filter(Boolean);
+
+      if (rules.length) {
+
+        css.push(
+          `@media screen and ${media} {\n` +
+          rules.join("\n") +
+          `\n}`
+        );
+
+      }
+
+    });
+
+  return css.join("\n");
+
+},
+
+_syncGlobalFontSizes(
+  sizes = {},
+  doc = Vvveb.Builder?.iframe?.contentDocument
+) {
+
+  const styleEl =
+    this._ensureGlobalFontSizeStyleEl(doc);
+
+  if (!styleEl) return null;
+
+  styleEl.textContent =
+    this._buildGlobalFontSizeCss(sizes);
+
+  this._bindGlobalFontSizeUndo(doc);
+
+  return styleEl;
+
+},
+
+// Custom Modification - Jayanti - Global Font Size Draft
+
+beginFontSizeDraft() {
+
+  this.fontSizeDraft = {};
+
+  this.fontSizeDraftDocument =
+    Vvveb.Builder?.iframe?.contentDocument || null;
+
+  this._updateFontSizeApplyButton();
+
+},
+
+discardFontSizeDraft() {
+
+  this.fontSizeDraft = {};
+
+  this.fontSizeDraftDocument = null;
+
+  // Cancel pending font size detection callbacks.
+
+  this.fontSizeDetectionId++;
+
+  this._updateFontSizeApplyButton();
+
+},
+
+stageGlobalFontSize(device, tag, rawValue) {
+
+  if (!Object.hasOwn(this.fontSizeMedia, device)) {
+    return;
+  }
+
+  if (!this.fontSizeAllowedTags.includes(tag)) {
+    return;
+  }
+
+  if (
+    !this.fontSizeDraftDocument ||
+    this.fontSizeDraftDocument !==
+      Vvveb.Builder?.iframe?.contentDocument
+  ) {
+    return;
+  }
+
+  this.fontSizeDraft[device] ??= {};
+
+  const applied = this._readGlobalFontSizes();
+
+  if (
+    this._isValidFontSize(rawValue) &&
+    Object.hasOwn(applied[device] || {}, tag) &&
+    Number(Number(rawValue).toFixed(2)) ===
+      applied[device][tag]
+  ) {
+
+    delete this.fontSizeDraft[device][tag];
+
+    if (!Object.keys(this.fontSizeDraft[device]).length) {
+      delete this.fontSizeDraft[device];
+    }
+
+  } else {
+
+    this.fontSizeDraft[device][tag] = rawValue;
+
+  }
+
+  this._updateFontSizeApplyButton();
+
+},
+
+_updateFontSizeApplyButton() {
+
+  const button = document.getElementById(
+    "global-font-size-apply"
+  );
+
+  if (!button) return;
+
+  const values = Object.values(
+    this.fontSizeDraft || {}
+  ).flatMap((deviceSizes) =>
+    Object.values(deviceSizes)
+  );
+
+  const hasChanges = values.length > 0;
+
+  const valid = values.every((value) =>
+    this._isValidFontSize(value)
+  );
+
+  button.disabled =
+    !this.fontSizeDraftDocument ||
+    !hasChanges ||
+    !valid;
+
+  button.title = !valid
+    ? "Enter valid font sizes between 1 and 128px."
+    : "";
+
+},
+
+applyFontSizeDraft() {
+
+  const doc =
+    Vvveb.Builder?.iframe?.contentDocument;
+
+  if (
+    !doc ||
+    this.fontSizeDraftDocument !== doc
+  ) {
+    return false;
+  }
+
+  const draft = this.fontSizeDraft || {};
+
+  const values = Object.values(draft)
+    .flatMap((deviceSizes) =>
+      Object.values(deviceSizes)
+    );
+
+  if (
+    !values.length ||
+    !values.every((value) =>
+      this._isValidFontSize(value)
+    )
+  ) {
+
+    this._updateFontSizeApplyButton();
+
+    return false;
+
+  }
+
+  const nextSizes = this._readGlobalFontSizes(doc);
+
+  Object.entries(draft)
+    .forEach(([device, deviceSizes]) => {
+
+      nextSizes[device] ??= {};
+
+      Object.entries(deviceSizes)
+        .forEach(([tag, value]) => {
+
+          nextSizes[device][tag] =
+            Number(Number(value).toFixed(2));
+
+        });
+
+    });
+
+  const styleEl =
+    this._ensureGlobalFontSizeStyleEl(doc);
+
+  if (!styleEl) return false;
+
+  const oldContent = styleEl.textContent;
+
+  this._syncGlobalFontSizes(nextSizes, doc);
+
+  const newContent = styleEl.textContent;
+
+  if (oldContent !== newContent) {
+
+    // One Undo mutation for the complete Apply action.
+
+    Vvveb.Undo?.addMutation?.({
+
+      type: "characterData",
+      target: styleEl,
+      oldValue: oldContent,
+      newValue: newContent
+
+    });
+
+    window.__zigrowGlobalStyles = {
+
+      ...(window.__zigrowGlobalStyles || {}),
+
+      fontSizes: this._readGlobalFontSizes(doc)
+
+    };
+
+    Vvveb.Builder?.setDirty?.(true);
+
+  }
+
+ 
+
+  this.fontSizeDraft = {};
+
+  this._updateFontSizeApplyButton();
+
+ 
+
+  const sizes = this.detectTemplateFontSizes(doc);
+
+  this.renderFontSizeInputs(sizes);
+
+  const status = document.getElementById(
+    "global-font-size-status"
+  );
+
+  if (status) {
+    status.textContent = "Global font sizes applied.";
+  }
+
+  return true;
+
+},
+
+// Custom Modification - Jayanti - Font Size Undo/Redo
+
+_bindGlobalFontSizeUndo(doc) {
+
+  const body = doc?.body;
+
+  if (!body) return;
+
+  if (body.__zgFontSizeUndoBound) return;
+
+  body.__zgFontSizeUndoBound = true;
+
+  body.addEventListener(
+    "vvveb.undo.restore",
+    (event) => {
+
+      const mutation = event.detail;
+
+      if (
+        mutation?.target !==
+          doc.getElementById("vvv-global-font-size")
+      ) {
+        return;
+      }
+
+      if (
+        Vvveb.Builder?.iframe?.contentDocument !== doc
+      ) {
+        return;
+      }
+
+      window.__zigrowGlobalStyles = {
+
+        ...(window.__zigrowGlobalStyles || {}),
+
+        fontSizes: this._readGlobalFontSizes(doc)
+
+      };
+
+      const panel = document.getElementById(
+        "global-step-font-size"
+      );
+
+      const globalPanel = document.getElementById(
+        "global-style-panel"
+      );
+
+      if (
+        panel &&
+        panel.style.display !== "none" &&
+        globalPanel?.classList.contains("is-open")
+      ) {
+
+        // Do not mix unapplied values with Undo/Redo.
+
+        this.discardFontSizeDraft();
+
+        this.beginFontSizeDraft();
+
+        this.onOpenFontSize();
+
+      }
+
+    }
+  );
+
+},
+
+// Custom Modification Ends Here - Jayanti
+
 _syncGlobalFontHead(pair) {
   const doc = this.doc || window.FrameDocument;
   if (!doc || !doc.head || !pair) return;
@@ -25388,6 +26877,9 @@ body p,
 body li,
 body a,
 body span,
+body small,
+body blockquote,
+body label,
 body button,
 body input,
 body textarea,
@@ -25400,11 +26892,15 @@ body h2,
 body h3,
 body h4,
 body h5,
-body h6 {
+body h6,
+body :is(h1,h2,h3,h4,h5,h6)
+:is(span,small,strong,em,b,u,s,mark,a)
+ {
   font-family: var(--vvv-font-h), sans-serif !important;
 }
   `.trim();
 },
+
 
 _ensureGlobalFontStyleEl(doc = this.doc || window.FrameDocument) {
   if (!doc || !doc.head) return null;
@@ -25499,6 +26995,12 @@ _ensureGlobalFontStyleEl(doc = this.doc || window.FrameDocument) {
       }
     } catch (e) {}
 
+
+result.fontSizes =
+  this._readGlobalFontSizes(
+    Vvveb.Builder?.iframe?.contentDocument
+  );
+
     return result;
   },
 
@@ -25565,6 +27067,18 @@ _ensureGlobalFontStyleEl(doc = this.doc || window.FrameDocument) {
         }
       } catch (e) {}
     }
+
+
+
+const fontSizes = Object.hasOwn(globalStyles, "fontSizes")
+  ? globalStyles.fontSizes
+  : this._readGlobalFontSizes(doc);
+
+this._syncGlobalFontSizes(
+  fontSizes || {},
+  doc
+);
+
 
     // ── 3. UI sync: highlight active font pair in list ──────────────
     const pairKey = globalStyles?.fonts?.pairKey;
@@ -25651,13 +27165,24 @@ _lastImageLogoSize: null,
     });
     // Custom Modification - Jayanti - Global Font Size
 
+
 $("open-global-font-size")?.addEventListener("click", () => {
 
   this.openStep("font-size");
 
+  Vvveb.GlobalCustomVariable?.beginFontSizeDraft?.();
+
   Vvveb.GlobalCustomVariable?.onOpenFontSize?.();
 
 });
+
+$("global-font-size-apply")?.addEventListener("click", () => {
+
+  Vvveb.GlobalCustomVariable?.applyFontSizeDraft?.();
+
+});
+
+// Custom Modification Ends Here - Jayanti
 
 document
   .querySelectorAll("#global-font-size-devices [data-device]")
@@ -25699,17 +27224,26 @@ document
 
   showList() {
     this.hideAll();
-    // Custom Modification - Jayanti - Font Size Scroll
+ // Custom Modification - Jayanti - Font Size Cleanup
+
+Vvveb.GlobalCustomVariable
+  ?.discardFontSizeDraft?.();
 
 if (this.panel?.classList.contains("is-font-size-step")) {
 
   this.panel.classList.remove("is-font-size-step");
+
+  this.panel.style.removeProperty(
+    "--zg-font-size-panel-height"
+  );
 
   if (this.panel.style.display === "flex") {
     this.panel.style.display = "block";
   }
 
 }
+
+// Custom Modification Ends Here - Jayanti
 
 // Custom Modification Ends Here - Jayanti
     if (this.stepList) this.stepList.style.display = "block";
@@ -25728,44 +27262,102 @@ if (this.panel?.classList.contains("is-font-size-step")) {
     );
   },
 
-  openStep(key) {
-    this.hideAll();
-    if (this.stepList) this.stepList.style.display = "none";
-   const el = this.steps[key];
+ openStep(key) {
 
-// Custom Modification - Jayanti - Font Size Scroll
+  this.hideAll();
 
-const isFontSize = key === "font-size";
-
-if (el) {
-  el.style.display = isFontSize ? "flex" : "block";
-}
-
-if (this.panel) {
-  this.panel.classList.toggle(
-    "is-font-size-step",
-    isFontSize
-  );
-
-  if (this.panel.style.display !== "none") {
-    this.panel.style.display =
-      isFontSize ? "flex" : "block";
+  if (this.stepList) {
+    this.stepList.style.display = "none";
   }
-}
 
-// Custom Modification Ends Here - Jayanti
+  const el = this.steps[key];
 
-    // const back = document.getElementById("global-back-home");
-    // if (back) back.style.display = "inline-block";
+  if (!el) return;
 
-    const backBtnId = `global-back-${key}`;
-    const backBtn = document.getElementById(backBtnId);
-    if (backBtn) backBtn.style.display = "inline-block";
-    if (key === "logo") {
-      this._initLogoUI();
-       this._syncLogoUIFromTemplate()
+  const isFontSize = key === "font-size";
+
+  // Custom Modification - Jayanti - Font Size Layout
+
+  if (this.panel) {
+
+    this.panel.classList.remove("is-font-size-step");
+
+    this.panel.style.removeProperty(
+      "--zg-font-size-panel-height"
+    );
+
+    this.panel.style.display = "block";
+
+    if (isFontSize) {
+
+      const textStep = this.steps.text;
+
+      const textBack = document.getElementById(
+        "global-back-text"
+      );
+
+      if (textStep) {
+
+        const oldDisplay = textStep.style.display;
+
+        const oldBackDisplay =
+          textBack?.style.display;
+
+        // Measure the existing Font Family popup.
+
+        textStep.style.display = "block";
+
+        if (textBack) {
+          textBack.style.display = "inline-block";
+        }
+
+        const height =
+          this.panel.getBoundingClientRect().height;
+
+        textStep.style.display = oldDisplay;
+
+        if (textBack) {
+          textBack.style.display = oldBackDisplay;
+        }
+
+        if (height > 0) {
+
+          this.panel.style.setProperty(
+            "--zg-font-size-panel-height",
+            `${height}px`
+          );
+
+        }
+
+      }
+
+      this.panel.classList.add("is-font-size-step");
+
+      this.panel.style.display = "flex";
+
     }
-  },
+
+  }
+
+  el.style.display = isFontSize ? "flex" : "block";
+
+  // Custom Modification Ends Here - Jayanti
+
+  const backBtnId = `global-back-${key}`;
+
+  const backBtn =
+    document.getElementById(backBtnId);
+
+  if (backBtn) {
+    backBtn.style.display = "inline-block";
+  }
+
+  if (key === "logo") {
+    this._initLogoUI();
+    this._syncLogoUIFromTemplate();
+  }
+
+},
 
   open() {
     // 🔒 lazy init: if panel/steps not wired yet, wire now
@@ -25793,6 +27385,8 @@ if (this.panel) {
 
   close() {
         if (!this.panel) return;
+        Vvveb.GlobalCustomVariable
+  ?.discardFontSizeDraft?.();
 
         const wasOpen =
             this.panel.classList.contains("is-open") ||
@@ -25936,43 +27530,87 @@ const logoUrlInput = $("global-logo-url");
 const logoUrlHint = $("global-logo-url-hint");
 
 function updateLogoUrlHint(value) {
-    if (!logoUrlHint) return;
+    const url = String(value || "").trim();
 
-    const url =
-        String(value || "").trim();
+    let valid = false;
+    let message = "Enter a valid page, section, or website URL.";
+
+    const looksLikeDomain =
+        /^(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#].*)?$/i.test(url);
 
     if (!url || url === "/") {
-        logoUrlHint.textContent =
-            "Link to a page, section, or another website.";
-        return;
-    }
+        valid = true;
+        message = "Link to the homepage.";
+    } else if (/[\s\\\u0000-\u001f\u007f]/.test(url)) {
+        message = "Please enter a valid URL.";
+    } else if (url.startsWith("#")) {
+        const frameDoc =
+            Vvveb.Builder?.iframe?.contentDocument;
 
-    if (url.startsWith("#")) {
-        logoUrlHint.textContent =
-            "Section on this page";
-        return;
-    }
+        try {
+            const id = decodeURIComponent(url.slice(1));
 
-    if (
-        url.startsWith("//") ||
-        /^https?:\/\//i.test(url) ||
-        /^(?:www\.)?(?:[a-z0-9-]+\.)+[a-z]{2,}(?::\d+)?(?:[/?#].*)?$/i.test(
-            url
-        )
+            valid = Boolean(
+                id && frameDoc?.getElementById(id)
+            );
+        } catch (error) {
+            valid = false;
+        }
+
+        message = valid
+            ? "Section on this page"
+            : "This section does not exist on the current page.";
+
+    } else if (
+        /^(?:https?:)?\/\/[^/?#]/i.test(url) ||
+        looksLikeDomain
     ) {
-        logoUrlHint.textContent =
-            "External website";
-        return;
+        try {
+            const normalizedUrl = looksLikeDomain
+                ? `https://${url}`
+                : url.startsWith("//")
+                    ? `https:${url}`
+                    : url;
+
+            const parsedUrl = new URL(normalizedUrl);
+
+            valid =
+                ["http:", "https:"].includes(parsedUrl.protocol) &&
+                Boolean(parsedUrl.hostname) &&
+                (
+                    parsedUrl.hostname.includes(".") ||
+                    parsedUrl.hostname === "localhost" ||
+                    parsedUrl.hostname.startsWith("[")
+                ) &&
+                !parsedUrl.username &&
+                !parsedUrl.password;
+
+        } catch (error) {
+            valid = false;
+        }
+
+        message = valid
+            ? "External website"
+            : "Please enter a valid website URL.";
+
+    } else if (
+        url.startsWith("/") &&
+        !url.startsWith("//")
+    ) {
+        valid = true;
+        message = "Page on this website";
     }
 
-    if (url.startsWith("/")) {
-        logoUrlHint.textContent =
-            "Page on this website";
-        return;
+    if (logoUrlHint) {
+        logoUrlHint.textContent = message;
     }
 
-    logoUrlHint.textContent =
-        "Use /page, #section, or a website like example.com";
+    logoUrlInput?.setAttribute(
+        "aria-invalid",
+        String(!valid)
+    );
+
+    return valid;
 }
 
 this._updateLogoUrlHint =
@@ -26243,26 +27881,27 @@ this._updateLogoUrlHint =
             }
         });
 
-    logoUrlInput?.addEventListener(
-    "input",
-    () => {
-        const value =
-            String(
-                logoUrlInput.value || ""
-            ).trim() || "/";
+  logoUrlInput?.addEventListener("input", () => {
+    updateLogoUrlHint(logoUrlInput.value);
+});
 
-        updateLogoUrlHint(
-            logoUrlInput.value
-        );
+logoUrlInput?.addEventListener("change", () => {
+    const value =
+        String(logoUrlInput.value || "").trim();
 
-        this._applyLogoUrlFromPanel(
-            value
-        );
-    }
-);
+    // Do not apply invalid URLs.
+    if (!updateLogoUrlHint(value)) return;
 
-   logoUrlInput?.addEventListener("change", () => {
+    this._applyLogoUrlFromPanel(value || "/");
+
     this._commitLogoUndoSession();
+});
+
+logoUrlInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        logoUrlInput.blur();
+    }
 });
 
         // ✅ first render
@@ -26685,14 +28324,15 @@ document.querySelectorAll(".palette-card").forEach((card) => {
   card.addEventListener("click", () => {
     const colors = Array.from(card.querySelectorAll(".color-swatch"));
 
-    Vvveb.GlobalCustomVariable.setPallette(colors);
+   Vvveb.GlobalCustomVariable.setPallette(colors);
 
-    document
-      .querySelectorAll(".palette-card")
-      .forEach((c) => c.classList.remove("active"));
-    card.classList.add("active");
+Vvveb.GlobalCustomVariable.applyPalette();
 
-    Vvveb.GlobalCustomVariable.applyPalette();
+document
+  .querySelectorAll(".palette-card")
+  .forEach((c) => c.classList.remove("active"));
+
+card.classList.add("active");
      // Update global styles state after palette change
     window.__zigrowGlobalStyles =
       Vvveb.GlobalCustomVariable.serializeGlobalStyles?.()
@@ -26785,7 +28425,7 @@ const finalColor =
 })();
 
 
-// ── Global styles: re-apply saved global font/color on every iframe load ──
+
 window.addEventListener("vvveb.iframe.loaded", function (event) {
   try {
     const doc = event.detail || window.FrameDocument;
@@ -26798,6 +28438,35 @@ window.addEventListener("vvveb.iframe.loaded", function (event) {
     }
   } catch (e) {}
 });
+
+// Custom Modification - Jayanti - Font Size Page Switching
+
+window.addEventListener(
+  "vvveb.iframe.loaded",
+  function (event) {
+
+    const controller =
+      Vvveb.GlobalCustomVariable;
+
+    const doc =
+      event.detail || window.FrameDocument;
+
+    if (
+      controller?.fontSizeDraftDocument &&
+      controller.fontSizeDraftDocument !== doc
+    ) {
+
+      controller.discardFontSizeDraft();
+
+      Vvveb.GlobalCustomSteps?.close?.();
+
+    }
+
+  }
+);
+
+// Custom Modification Ends Here - Jayanti
+
 
 // Rebuild Link Editor button styles after initial load and page switching.
 // Synced navbar/footer buttons already contain data-link-style-id and
@@ -28181,7 +29850,12 @@ this._iconClassTouched = false;
       this._getBaseComputedColor(iconEl) ||
       "rgb(0,0,0)";
 
-    const hex = this._rgbToHex(currentColor);
+ const hex = this._rgbToHex(
+  Vvveb.GlobalColorOverride.displayColor(
+    iconEl,
+    currentColor
+  )
+);
     this.stagedColor = hex;
 
     const currentHoverColor =
@@ -28190,7 +29864,12 @@ this._iconClassTouched = false;
     this._originalHoverColor =
       iconEl.getAttribute("data-zg-icon-hover-color") || "";
 
-    this.stagedHoverColor = this._rgbToHex(currentHoverColor);
+  this.stagedHoverColor = this._rgbToHex(
+  Vvveb.GlobalColorOverride.displayColor(
+    iconEl,
+    currentHoverColor
+  )
+);
 
     if (this.hoverColorInput) {
       this.hoverColorInput.value = this.stagedHoverColor;
@@ -28500,9 +30179,21 @@ const groupedUndoOldHtml =
       );
     }
 
-    if (this.stagedColor && this._colorTouched) {
-      el.style.color = this.stagedColor;
-    }
+ // Custom Modification - Jayanti - Icon Color Tracking
+
+if (this.stagedColor && this._colorTouched) {
+
+  Vvveb.GlobalColorOverride
+    ?.remember(el, "text-color");
+
+  el.style.color = this.stagedColor;
+
+  Vvveb.GlobalColorOverride
+    ?.commit(el, "text-color");
+
+}
+
+// Custom Modification Ends Here - Jayanti
 
     if (
   this.stagedBackgroundColor &&
@@ -28515,10 +30206,26 @@ const groupedUndoOldHtml =
   );
 }
 
-    if (this.stagedHoverColor && this._hoverColorTouched) {
-      ensureVvvebId(el);
-      el.setAttribute("data-zg-icon-hover-color", this.stagedHoverColor);
-    }
+  // Custom Modification - Jayanti - Icon Hover Color Tracking
+
+if (this.stagedHoverColor && this._hoverColorTouched) {
+
+  Vvveb.GlobalColorOverride
+    ?.remember(el, "icon-hover");
+
+  ensureVvvebId(el);
+
+  el.setAttribute(
+    "data-zg-icon-hover-color",
+    this.stagedHoverColor
+  );
+
+  Vvveb.GlobalColorOverride
+    ?.commit(el, "icon-hover");
+
+}
+
+// Custom Modification Ends Here - Jayanti
 
     const sizeClasses = [
       "fa-xs",
@@ -29109,7 +30816,15 @@ _applySmartIconBackground(
    * Do not clean wrapper.
    * Do not generate width, height, min-size or padding.
    */
-  surfaceEl.style.backgroundColor = color;
+
+Vvveb.GlobalColorOverride
+  ?.remember(surfaceEl, "background-color");
+
+surfaceEl.style.backgroundColor = color;
+
+Vvveb.GlobalColorOverride
+  ?.commit(surfaceEl, "background-color");
+
 
   const win =
     surfaceEl.ownerDocument?.defaultView ||
